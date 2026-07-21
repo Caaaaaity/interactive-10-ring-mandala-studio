@@ -338,14 +338,16 @@
     'use strict';
 
     const PATTERNS = [
-      'Center Seed', 'Petite Petals', 'Rounded Scallops', 'Pointed Scallops',
-      'Lotus Petals', 'Layered Lotus Petals', 'Teardrop Paisleys', 'Mehndi Arches',
-      'Dotted Arches', 'Beaded Dots', 'Leaf Fronds', 'Diamond Chain',
-      'Triangle Band', 'Chevron Band', 'Lace / Mehndi Band', 'Sunburst Halo',
-      'Dot Constellation', 'Floral Arch', 'Peacock Eye', 'Petal-and-Dot Band',
-      'Mughal Rose Rosette', 'Jasmine Vine', 'Marigold Garland', 'Hibiscus Bloom',
-      'Henna Vinework', 'Bridal Mehndi Lace', 'Mango Paisley Garland',
-      'Jaali Flower Lattice', 'Rangoli Blossom', 'Peacock Feather Garland'
+      'Eight-Petal Lotus Center', 'Twelve-Petal Daisy Center', 'Layered Gardenia Rosette',
+      'Double Lotus Crown', 'Scalloped Petal Halo', 'Pointed Leaf Halo',
+      'Fan-Petal Sunburst', 'Nested Teardrop Crown', 'Daisy Vine Garland',
+      'Jasmine Leaf Garland', 'Marigold Bead Garland', 'Henna Rose Garland',
+      'Paisley Leaf Garland', 'Mango Paisley Lace', 'Spiral Paisley Border',
+      'Bridal Mehndi Arch', 'Beaded Henna Scallops', 'Shell Fan Lace',
+      'Heart-Petal Lace', 'Stippled Floral Lace', 'Woven Diamond Jaali',
+      'Chevron Petal Jaali', 'Temple Arch Lattice', 'Lotus Window Lattice',
+      'Peacock Feather Crown', 'Plume-Eye Garland', 'Rangoli Flame Crown',
+      'Mughal Floral Crown', 'Botanical Filigree Vine', 'Droplet Curl Fringe'
     ];
 
     const CURATED_COLORS = [
@@ -360,16 +362,16 @@
 
     function defaultRings() {
       const rows = [
-        ['Center Seed', '#F6E8D0', '#6E3E35', '#C88C91', true, true, 38, 10, 0],
-        ['Petite Petals', '#E7B7AE', '#734E45', '#F8E7D2', true, true, 34, 14, 0],
-        ['Rounded Scallops', '#EFF0DE', '#5E745B', '#B88A37', true, true, 33, 16, 6],
-        ['Lotus Petals', '#A8C0B5', '#345E5B', '#F1E3CC', true, true, 40, 16, 0],
-        ['Teardrop Paisleys', '#C76F55', '#5E3330', '#F4D6B7', true, true, 42, 14, 7],
-        ['Dotted Arches', '#E9D5BC', '#774D68', '#B88A37', true, true, 34, 22, 0],
-        ['Leaf Fronds', '#849B7B', '#324E43', '#F5E6CC', true, true, 43, 18, 4],
-        ['Diamond Chain', '#4A8582', '#173F46', '#D7B566', true, true, 34, 24, 0],
-        ['Lace / Mehndi Band', '#5E496A', '#F1D4BC', '#CFAE62', true, true, 45, 20, 5],
-        ['Sunburst Halo', '#2D3C55', '#E5BC63', '#F8E7D2', true, true, 51, 32, 0]
+        ['Eight-Petal Lotus Center', '#F6E8D0', '#6E3E35', '#C88C91', true, true, 38, 10, 0],
+        ['Scalloped Petal Halo', '#E7B7AE', '#734E45', '#F8E7D2', true, true, 34, 14, 0],
+        ['Double Lotus Crown', '#EFF0DE', '#5E745B', '#B88A37', true, true, 33, 16, 6],
+        ['Daisy Vine Garland', '#A8C0B5', '#345E5B', '#F1E3CC', true, true, 40, 16, 0],
+        ['Bridal Mehndi Arch', '#C76F55', '#5E3330', '#F4D6B7', true, true, 42, 14, 7],
+        ['Mango Paisley Lace', '#E9D5BC', '#774D68', '#B88A37', true, true, 34, 22, 0],
+        ['Mughal Floral Crown', '#849B7B', '#324E43', '#F5E6CC', true, true, 43, 18, 4],
+        ['Woven Diamond Jaali', '#4A8582', '#173F46', '#D7B566', true, true, 34, 24, 0],
+        ['Botanical Filigree Vine', '#5E496A', '#F1D4BC', '#CFAE62', true, true, 45, 20, 5],
+        ['Droplet Curl Fringe', '#2D3C55', '#E5BC63', '#F8E7D2', true, true, 51, 32, 0]
       ];
       return rows.map(function (r) {
         return { pattern: r[0], background: r[1], foreground: r[2], design: r[3], visible: r[4], gold: r[5], width: r[6], density: r[7], rotation: r[8] };
@@ -915,7 +917,7 @@
       });
     }
 
-    const RENDERERS = {
+    const LEGACY_RENDERERS = {
       'Center Seed': renderReferenceRosette,
       'Petite Petals': function (p) { return renderReferencePetalCrown(p, { style: 'rounded', count: 0.76, layers: 2, dots: true }); },
       'Rounded Scallops': function (p) { return renderReferenceScallopLace(p, { count: 0.7, layers: 2, beads: true, shallow: true }); },
@@ -948,12 +950,259 @@
       'Peacock Feather Garland': function (p) { return renderReferencePeacockCrown(p, { count: 0.7, barbs: true }); }
     };
 
+    function boundedBand(p) {
+      const inset = Math.max(2.2, lineWidth(p, true) * 1.35);
+      const outer = Math.max(5, p.outerRadius - inset);
+      const inner = Math.max(0, p.innerRadius + inset);
+      const span = Math.max(5, outer - inner);
+      return { outer: outer, inner: inner, span: span, mid: (outer + inner) / 2, inset: inset };
+    }
+
+    function boundedRepeat(p, scale, minimum, maximum, make) {
+      const b = boundedBand(p);
+      const natural = (Math.PI * 2 * Math.max(b.mid, b.span * 0.62)) / Math.max(8, b.span * 1.55);
+      const densityScale = 0.82 + p.density / 70;
+      const count = clamp(Math.round(natural * (scale || 1) * densityScale), minimum || 6, maximum || 56);
+      let output = '';
+      for (let i = 0; i < count; i += 1) {
+        const angle = p.rotation + i * 360 / count;
+        const cellArc = Math.PI * 2 * Math.max(b.mid, b.span * 0.62) / count;
+        output += '<g transform="rotate(' + fmt(angle) + ' ' + p.cx + ' ' + p.cy + ')">' + make(i, count, cellArc, b) + '</g>';
+      }
+      return output;
+    }
+
+    function closedPetalPath(cx, baseY, tipY, half, style) {
+      const span = baseY - tipY;
+      if (style === 'round') {
+        return 'M ' + cx + ' ' + baseY + ' C ' + fmt(cx - half * 0.92) + ' ' + fmt(baseY - span * 0.18) + ' ' + fmt(cx - half * 0.72) + ' ' + fmt(tipY + span * 0.12) + ' ' + cx + ' ' + tipY + ' C ' + fmt(cx + half * 0.72) + ' ' + fmt(tipY + span * 0.12) + ' ' + fmt(cx + half * 0.92) + ' ' + fmt(baseY - span * 0.18) + ' ' + cx + ' ' + baseY + 'Z';
+      }
+      if (style === 'fan') {
+        return 'M ' + fmt(cx - half * 0.76) + ' ' + baseY + ' C ' + fmt(cx - half * 0.9) + ' ' + fmt(baseY - span * 0.34) + ' ' + fmt(cx - half * 0.55) + ' ' + fmt(tipY + span * 0.06) + ' ' + cx + ' ' + tipY + ' C ' + fmt(cx + half * 0.55) + ' ' + fmt(tipY + span * 0.06) + ' ' + fmt(cx + half * 0.9) + ' ' + fmt(baseY - span * 0.34) + ' ' + fmt(cx + half * 0.76) + ' ' + baseY + ' Q ' + cx + ' ' + fmt(baseY - span * 0.16) + ' ' + fmt(cx - half * 0.76) + ' ' + baseY + 'Z';
+      }
+      if (style === 'heart') {
+        return 'M ' + cx + ' ' + baseY + ' C ' + fmt(cx - half * 1.02) + ' ' + fmt(baseY - span * 0.18) + ' ' + fmt(cx - half * 0.95) + ' ' + fmt(tipY + span * 0.24) + ' ' + fmt(cx - half * 0.34) + ' ' + fmt(tipY + span * 0.2) + ' C ' + fmt(cx - half * 0.12) + ' ' + fmt(tipY + span * 0.2) + ' ' + fmt(cx - half * 0.04) + ' ' + fmt(tipY + span * 0.05) + ' ' + cx + ' ' + tipY + ' C ' + fmt(cx + half * 0.04) + ' ' + fmt(tipY + span * 0.05) + ' ' + fmt(cx + half * 0.12) + ' ' + fmt(tipY + span * 0.2) + ' ' + fmt(cx + half * 0.34) + ' ' + fmt(tipY + span * 0.2) + ' C ' + fmt(cx + half * 0.95) + ' ' + fmt(tipY + span * 0.24) + ' ' + fmt(cx + half * 1.02) + ' ' + fmt(baseY - span * 0.18) + ' ' + cx + ' ' + baseY + 'Z';
+      }
+      if (style === 'flame') {
+        return 'M ' + cx + ' ' + baseY + ' C ' + fmt(cx - half * 0.84) + ' ' + fmt(baseY - span * 0.25) + ' ' + fmt(cx - half * 0.24) + ' ' + fmt(tipY + span * 0.32) + ' ' + cx + ' ' + tipY + ' C ' + fmt(cx + half * 0.15) + ' ' + fmt(tipY + span * 0.34) + ' ' + fmt(cx + half * 0.9) + ' ' + fmt(baseY - span * 0.23) + ' ' + cx + ' ' + baseY + 'Z';
+      }
+      return 'M ' + cx + ' ' + baseY + ' C ' + fmt(cx - half * 0.86) + ' ' + fmt(baseY - span * 0.22) + ' ' + fmt(cx - half * 0.48) + ' ' + fmt(tipY + span * 0.28) + ' ' + cx + ' ' + tipY + ' C ' + fmt(cx + half * 0.48) + ' ' + fmt(tipY + span * 0.28) + ' ' + fmt(cx + half * 0.86) + ' ' + fmt(baseY - span * 0.22) + ' ' + cx + ' ' + baseY + 'Z';
+    }
+
+    function renderCenterRosette(p, options) {
+      const o = options || {};
+      if (p.innerRadius > 3) return renderFlowerGarland(p, { petals: o.outerPetals || 8, layers: o.layers || 2, scale: 0.7, dots: true, leaves: true });
+      const radius = Math.max(7, p.outerRadius - 3); let output = '';
+      function layer(count, startRadius, endRadius, offset, colorName, widthScale) {
+        const cell = Math.PI * 2 * ((startRadius + endRadius) / 2) / count;
+        const half = Math.min(cell * 0.38, radius * widthScale);
+        for (let i = 0; i < count; i += 1) {
+          const angle = p.rotation + offset + i * 360 / count;
+          const baseY = p.cy - startRadius; const tipY = p.cy - endRadius;
+          output += '<g transform="rotate(' + fmt(angle) + ' ' + p.cx + ' ' + p.cy + ')"><path d="' + closedPetalPath(p.cx, baseY, tipY, half, o.style || 'point') + '" fill="' + fillFor(p, colorName) + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/><path d="M ' + p.cx + ' ' + fmt(baseY - (baseY - tipY) * 0.12) + ' Q ' + fmt(p.cx - half * 0.22) + ' ' + fmt((baseY + tipY) / 2) + ' ' + p.cx + ' ' + fmt(tipY + (baseY - tipY) * 0.16) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/></g>';
+        }
+      }
+      layer(o.outerPetals || 12, radius * 0.34, radius * 0.95, 0, 'foreground', 0.2);
+      layer(o.innerPetals || 8, radius * 0.12, radius * 0.6, o.offset || 22.5, 'design', 0.16);
+      if ((o.layers || 2) > 2) layer(6, radius * 0.05, radius * 0.34, 0, 'foreground', 0.11);
+      output += '<circle cx="' + p.cx + '" cy="' + p.cy + '" r="' + fmt(radius * 0.19) + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/><circle cx="' + p.cx + '" cy="' + p.cy + '" r="' + fmt(radius * 0.07) + '" fill="' + fillFor(p, 'foreground') + '"/>';
+      return output;
+    }
+
+    function renderPetalHalo(p, options) {
+      const o = options || {};
+      return boundedRepeat(p, o.scale || 0.82, o.minimum || 6, o.maximum || 60, function (i, count, cellArc, b) {
+        const outerY = p.cy - b.outer; const innerY = p.cy - b.inner;
+        const half = Math.min(cellArc * 0.41, b.span * (o.wide ? 0.78 : 0.64));
+        const style = o.style || 'point'; const baseY = innerY - b.span * 0.03; const tipY = outerY + b.span * 0.03;
+        let motif = '<path d="' + closedPetalPath(p.cx, baseY, tipY, half, style) + '" fill="' + fillFor(p, o.alternate && i % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '" stroke-linejoin="round"/>';
+        const layers = o.layers || 1;
+        for (let layer = 1; layer < layers; layer += 1) {
+          const inset = layer / (layers + 1);
+          const localBase = baseY - b.span * 0.08 * layer; const localTip = tipY + b.span * 0.14 * layer;
+          motif += '<path d="' + closedPetalPath(p.cx, localBase, localTip, half * (1 - inset * 0.48), style) + '" fill="' + fillFor(p, layer % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
+        }
+        const ribs = o.ribs || 0;
+        for (let rib = 1; rib <= ribs; rib += 1) {
+          const side = rib % 2 ? -1 : 1; const rank = Math.ceil(rib / 2);
+          motif += '<path d="M ' + p.cx + ' ' + fmt(baseY - b.span * 0.08) + ' Q ' + fmt(p.cx + side * half * 0.18) + ' ' + fmt(p.cy - b.mid) + ' ' + fmt(p.cx + side * half * Math.min(0.7, 0.24 + rank * 0.16)) + ' ' + fmt(tipY + b.span * (0.38 + rank * 0.05)) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
+        }
+        if (o.baseScallop) motif += '<path d="M ' + fmt(p.cx - cellArc * 0.45) + ' ' + fmt(innerY - b.span * 0.08) + ' Q ' + p.cx + ' ' + fmt(innerY - b.span * 0.25) + ' ' + fmt(p.cx + cellArc * 0.45) + ' ' + fmt(innerY - b.span * 0.08) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
+        if (o.dots) motif += '<circle cx="' + fmt(p.cx - half * 0.7) + '" cy="' + fmt(innerY - b.span * 0.13) + '" r="' + fmt(clamp(b.span * 0.038, 1, 2.5)) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx + half * 0.7) + '" cy="' + fmt(innerY - b.span * 0.13) + '" r="' + fmt(clamp(b.span * 0.038, 1, 2.5)) + '" fill="' + fillFor(p, 'design') + '"/>';
+        return motif;
+      });
+    }
+
+    function smallLeafPath(cx, cy, width, height, direction) {
+      const d = direction || 1;
+      return 'M ' + cx + ' ' + cy + ' q ' + fmt(d * width * 0.52) + ' ' + fmt(-height) + ' ' + fmt(d * width) + ' 0 q ' + fmt(-d * width * 0.48) + ' ' + fmt(height) + ' ' + fmt(-d * width) + ' 0Z';
+    }
+
+    function renderFlowerGarland(p, options) {
+      const o = options || {};
+      return boundedRepeat(p, o.scale || 0.65, o.minimum || 6, o.maximum || 44, function (i, count, cellArc, b) {
+        const y = p.cy - b.mid; const safeRadius = Math.min(b.span * 0.43, cellArc * 0.31);
+        const petals = o.petals || 6; const centerR = safeRadius * 0.2; const petalHalf = Math.max(1.8, safeRadius * Math.sin(Math.PI / petals) * 0.78);
+        let motif = '<path d="M ' + fmt(p.cx - cellArc * 0.46) + ' ' + fmt(y + b.span * 0.3) + ' Q ' + p.cx + ' ' + fmt(y + b.span * 0.43) + ' ' + fmt(p.cx + cellArc * 0.46) + ' ' + fmt(y + b.span * 0.3) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>';
+        for (let k = 0; k < petals; k += 1) {
+          const angle = k * 360 / petals;
+          const baseY = y - centerR * 0.45; const tipY = y - safeRadius;
+          motif += '<g transform="rotate(' + fmt(angle) + ' ' + p.cx + ' ' + y + ')"><path d="' + closedPetalPath(p.cx, baseY, tipY, petalHalf, o.petalStyle || 'round') + '" fill="' + fillFor(p, k % 2 && o.alternate ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/><path d="M ' + p.cx + ' ' + fmt(baseY - safeRadius * 0.05) + ' L ' + p.cx + ' ' + fmt(tipY + safeRadius * 0.2) + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/></g>';
+        }
+        if ((o.layers || 1) > 1) {
+          const innerCount = o.innerPetals || Math.max(5, petals - 2); const innerRadius = safeRadius * 0.58;
+          for (let k = 0; k < innerCount; k += 1) {
+            const angle = 180 / innerCount + k * 360 / innerCount;
+            motif += '<g transform="rotate(' + fmt(angle) + ' ' + p.cx + ' ' + y + ')"><path d="' + closedPetalPath(p.cx, y - centerR * 0.2, y - innerRadius, petalHalf * 0.58, 'point') + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/></g>';
+          }
+        }
+        motif += '<circle cx="' + p.cx + '" cy="' + y + '" r="' + fmt(centerR) + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/><circle cx="' + p.cx + '" cy="' + y + '" r="' + fmt(centerR * 0.36) + '" fill="' + fillFor(p, 'foreground') + '"/>';
+        if (o.dots) {
+          for (let dot = 0; dot < petals; dot += 1) {
+            const angle = dot * Math.PI * 2 / petals;
+            motif += '<circle cx="' + fmt(p.cx + Math.sin(angle) * centerR * 1.5) + '" cy="' + fmt(y - Math.cos(angle) * centerR * 1.5) + '" r="' + fmt(clamp(centerR * 0.16, 0.8, 1.8)) + '" fill="' + fillFor(p, 'foreground') + '"/>';
+          }
+        }
+        if (o.leaves) {
+          const leafW = Math.min(cellArc * 0.13, b.span * 0.22); const leafH = b.span * 0.16;
+          const leftLeaf = smallLeafPath(p.cx - cellArc * 0.29, y + b.span * 0.24, leafW, leafH, 1);
+          const rightLeaf = smallLeafPath(p.cx + cellArc * 0.29, y + b.span * 0.24, leafW, leafH, -1);
+          motif += '<path d="' + leftLeaf + ' ' + rightLeaf + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
+        }
+        if (o.dots) motif += '<circle cx="' + fmt(p.cx - cellArc * 0.34) + '" cy="' + fmt(y - b.span * 0.28) + '" r="' + fmt(clamp(b.span * 0.035, 1, 2.4)) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx + cellArc * 0.34) + '" cy="' + fmt(y - b.span * 0.28) + '" r="' + fmt(clamp(b.span * 0.035, 1, 2.4)) + '" fill="' + fillFor(p, 'design') + '"/>';
+        return motif;
+      });
+    }
+
+    function renderPaisleyBand(p, options) {
+      const o = options || {};
+      return boundedRepeat(p, o.scale || 0.68, o.minimum || 6, o.maximum || 42, function (i, count, cellArc, b) {
+        const y = p.cy - b.mid; const h = b.span * 0.78; const w = Math.min(cellArc * 0.28, b.span * 0.4); const flip = i % 2 ? -1 : 1;
+        let motif = '<g transform="translate(' + p.cx + ' ' + y + ') scale(' + flip + ' 1) translate(' + (-p.cx) + ' ' + (-y) + ')"><path d="M ' + p.cx + ' ' + fmt(y - h * 0.5) + ' C ' + fmt(p.cx + w * 1.02) + ' ' + fmt(y - h * 0.28) + ' ' + fmt(p.cx + w) + ' ' + fmt(y + h * 0.3) + ' ' + fmt(p.cx + w * 0.08) + ' ' + fmt(y + h * 0.5) + ' C ' + fmt(p.cx - w * 0.78) + ' ' + fmt(y + h * 0.43) + ' ' + fmt(p.cx - w * 0.82) + ' ' + fmt(y - h * 0.02) + ' ' + fmt(p.cx - w * 0.08) + ' ' + fmt(y - h * 0.02) + ' C ' + fmt(p.cx + w * 0.4) + ' ' + fmt(y - h * 0.02) + ' ' + fmt(p.cx + w * 0.42) + ' ' + fmt(y - h * 0.3) + ' ' + p.cx + ' ' + fmt(y - h * 0.5) + 'Z" fill="' + fillFor(p, o.filled && i % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/><path d="M ' + fmt(p.cx - w * 0.18) + ' ' + fmt(y + h * 0.28) + ' C ' + fmt(p.cx + w * 0.62) + ' ' + fmt(y + h * 0.2) + ' ' + fmt(p.cx + w * 0.6) + ' ' + fmt(y - h * 0.05) + ' ' + fmt(p.cx + w * 0.07) + ' ' + y + ' C ' + fmt(p.cx - w * 0.28) + ' ' + fmt(y + h * 0.02) + ' ' + fmt(p.cx - w * 0.23) + ' ' + fmt(y + h * 0.2) + ' ' + fmt(p.cx + w * 0.04) + ' ' + fmt(y + h * 0.14) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
+        if (o.nested) motif += '<path d="' + smallLeafPath(p.cx - w * 0.42, y + h * 0.1, w * 0.72, h * 0.23, 1) + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/><path d="M ' + fmt(p.cx - w * 0.46) + ' ' + fmt(y - h * 0.02) + ' Q ' + fmt(p.cx - w * 0.04) + ' ' + fmt(y - h * 0.28) + ' ' + fmt(p.cx + w * 0.26) + ' ' + fmt(y - h * 0.16) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
+        if (o.dots) motif += '<circle cx="' + fmt(p.cx + w * 0.02) + '" cy="' + fmt(y + h * 0.33) + '" r="' + fmt(clamp(b.span * 0.045, 1.1, 2.8)) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx - w * 0.28) + '" cy="' + fmt(y + h * 0.3) + '" r="' + fmt(clamp(b.span * 0.025, 0.9, 1.8)) + '" fill="' + fillFor(p, 'foreground') + '"/><circle cx="' + fmt(p.cx + w * 0.3) + '" cy="' + fmt(y + h * 0.21) + '" r="' + fmt(clamp(b.span * 0.022, 0.8, 1.6)) + '" fill="' + fillFor(p, 'foreground') + '"/><circle cx="' + fmt(p.cx + w * 0.42) + '" cy="' + fmt(y + h * 0.11) + '" r="' + fmt(clamp(b.span * 0.018, 0.7, 1.4)) + '" fill="' + fillFor(p, 'design') + '"/>';
+        motif += '</g><path d="M ' + fmt(p.cx - cellArc * 0.47) + ' ' + fmt(y + b.span * 0.38) + ' Q ' + p.cx + ' ' + fmt(y + b.span * 0.46) + ' ' + fmt(p.cx + cellArc * 0.47) + ' ' + fmt(y + b.span * 0.38) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
+        return motif;
+      });
+    }
+
+    function renderMehndiLace(p, options) {
+      const o = options || {};
+      return boundedRepeat(p, o.scale || 0.74, o.minimum || 6, o.maximum || 52, function (i, count, cellArc, b) {
+        const outerY = p.cy - b.outer; const innerY = p.cy - b.inner; const half = Math.min(cellArc * 0.46, b.span * 0.88); let motif = '';
+        const outer = 'M ' + fmt(p.cx - half) + ' ' + fmt(innerY - b.span * 0.04) + ' Q ' + p.cx + ' ' + fmt(outerY + b.span * 0.04) + ' ' + fmt(p.cx + half) + ' ' + fmt(innerY - b.span * 0.04);
+        motif += '<path d="' + outer + (o.filled ? ' Q ' + p.cx + ' ' + fmt(innerY - b.span * 0.18) + ' ' + fmt(p.cx - half) + ' ' + fmt(innerY - b.span * 0.04) + 'Z' : '') + '" fill="' + (o.filled ? fillFor(p, i % 2 ? 'design' : 'foreground') : 'none') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>';
+        const layers = o.layers || 2;
+        for (let layer = 1; layer <= layers; layer += 1) {
+          const inset = layer / (layers + 2);
+          motif += '<path d="M ' + fmt(p.cx - half * (1 - inset * 0.34)) + ' ' + fmt(innerY - b.span * (0.05 + inset * 0.04)) + ' Q ' + p.cx + ' ' + fmt(outerY + b.span * (0.06 + inset * 0.32)) + ' ' + fmt(p.cx + half * (1 - inset * 0.34)) + ' ' + fmt(innerY - b.span * (0.05 + inset * 0.04)) + '" fill="none" stroke="' + strokeFor(p, layer % 2 ? 'design' : 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
+        }
+        if (o.fan) {
+          [-0.62,-0.31,0,0.31,0.62].forEach(function (ratio) {
+            motif += '<path d="M ' + p.cx + ' ' + fmt(innerY - b.span * 0.1) + ' L ' + fmt(p.cx + half * ratio) + ' ' + fmt(outerY + b.span * (0.36 + Math.abs(ratio) * 0.18)) + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
+          });
+        }
+        if (o.pendant) motif += '<path d="' + closedPetalPath(p.cx, outerY + b.span * 0.7, outerY + b.span * 0.2, half * 0.22, o.heart ? 'heart' : 'point') + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
+        if (o.beads) {
+          motif += '<path d="M ' + fmt(p.cx - half * 0.84) + ' ' + fmt(innerY - b.span * 0.14) + ' Q ' + fmt(p.cx - half * 0.56) + ' ' + fmt(innerY - b.span * 0.27) + ' ' + fmt(p.cx - half * 0.28) + ' ' + fmt(innerY - b.span * 0.14) + ' Q ' + p.cx + ' ' + fmt(innerY - b.span * 0.3) + ' ' + fmt(p.cx + half * 0.28) + ' ' + fmt(innerY - b.span * 0.14) + ' Q ' + fmt(p.cx + half * 0.56) + ' ' + fmt(innerY - b.span * 0.27) + ' ' + fmt(p.cx + half * 0.84) + ' ' + fmt(innerY - b.span * 0.14) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
+          [-0.72,-0.36,0,0.36,0.72].forEach(function (ratio, index) {
+            motif += '<circle cx="' + fmt(p.cx + half * ratio) + '" cy="' + fmt(innerY - b.span * (0.2 + (1 - Math.abs(ratio)) * 0.1)) + '" r="' + fmt(clamp(b.span * (index === 2 ? 0.045 : 0.03), 1, 2.6)) + '" fill="' + fillFor(p, index % 2 ? 'foreground' : 'design') + '"/>';
+          });
+        }
+        return motif;
+      });
+    }
+
+    function renderJaliBand(p, options) {
+      const o = options || {};
+      return boundedRepeat(p, o.scale || 0.82, o.minimum || 6, o.maximum || 60, function (i, count, cellArc, b) {
+        const y = p.cy - b.mid; const half = Math.min(cellArc * 0.44, b.span * 0.84); const h = b.span * 0.44; let motif = '';
+        if (o.style === 'chevron') {
+          motif = '<path d="M ' + fmt(p.cx - half) + ' ' + fmt(y + h) + ' L ' + p.cx + ' ' + fmt(y - h) + ' L ' + fmt(p.cx + half) + ' ' + fmt(y + h) + ' M ' + fmt(p.cx - half * 0.68) + ' ' + fmt(y + h) + ' L ' + p.cx + ' ' + fmt(y - h * 0.45) + ' L ' + fmt(p.cx + half * 0.68) + ' ' + fmt(y + h) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>';
+        } else if (o.style === 'temple') {
+          motif = '<path d="M ' + fmt(p.cx - half) + ' ' + fmt(y + h) + ' L ' + fmt(p.cx - half * 0.84) + ' ' + fmt(y - h * 0.08) + ' Q ' + p.cx + ' ' + fmt(y - h * 1.1) + ' ' + fmt(p.cx + half * 0.84) + ' ' + fmt(y - h * 0.08) + ' L ' + fmt(p.cx + half) + ' ' + fmt(y + h) + 'Z" fill="' + fillFor(p, i % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/><path d="M ' + fmt(p.cx - half * 0.58) + ' ' + fmt(y + h * 0.7) + ' Q ' + p.cx + ' ' + fmt(y - h * 0.64) + ' ' + fmt(p.cx + half * 0.58) + ' ' + fmt(y + h * 0.7) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
+        } else {
+          motif = '<path d="M ' + p.cx + ' ' + fmt(y - h) + ' L ' + fmt(p.cx + half) + ' ' + y + ' L ' + p.cx + ' ' + fmt(y + h) + ' L ' + fmt(p.cx - half) + ' ' + y + 'Z" fill="' + fillFor(p, o.filled && i % 2 ? 'foreground' : 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/><path d="M ' + p.cx + ' ' + fmt(y - h * 0.66) + ' L ' + fmt(p.cx + half * 0.64) + ' ' + y + ' L ' + p.cx + ' ' + fmt(y + h * 0.66) + ' L ' + fmt(p.cx - half * 0.64) + ' ' + y + 'Z" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
+          if (o.lotus) motif += '<path d="' + closedPetalPath(p.cx, y + h * 0.48, y - h * 0.54, half * 0.28, 'round') + '" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
+        }
+        if (o.hatch) [-0.46,-0.16,0.16,0.46].forEach(function (ratio) { motif += '<path d="M ' + fmt(p.cx + half * ratio) + ' ' + fmt(y - h * (0.72 - Math.abs(ratio))) + ' L ' + fmt(p.cx + half * (ratio + 0.22)) + ' ' + fmt(y + h * (0.62 - Math.abs(ratio))) + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>'; });
+        return motif;
+      });
+    }
+
+    function renderPeacockBand(p, options) {
+      const o = options || {};
+      return boundedRepeat(p, o.scale || 0.68, o.minimum || 6, o.maximum || 44, function (i, count, cellArc, b) {
+        const outerY = p.cy - b.outer; const innerY = p.cy - b.inner; const y = p.cy - b.mid; const half = Math.min(cellArc * 0.4, b.span * 0.68); const span = innerY - outerY;
+        let motif = '<path d="' + closedPetalPath(p.cx, innerY - b.span * 0.04, outerY + b.span * 0.04, half, 'point') + '" fill="' + fillFor(p, i % 2 && o.alternate ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/><path d="M ' + p.cx + ' ' + fmt(innerY - b.span * 0.06) + ' L ' + p.cx + ' ' + fmt(outerY + b.span * 0.18) + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/><ellipse cx="' + p.cx + '" cy="' + fmt(y - span * 0.05) + '" rx="' + fmt(half * 0.34) + '" ry="' + fmt(span * 0.17) + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/><ellipse cx="' + p.cx + '" cy="' + fmt(y - span * 0.05) + '" rx="' + fmt(half * 0.16) + '" ry="' + fmt(span * 0.08) + '" fill="' + fillFor(p, 'foreground') + '"/>';
+        if (o.barbs) motif += '<path d="M ' + fmt(p.cx - half * 0.28) + ' ' + fmt(y - span * 0.25) + ' L ' + fmt(p.cx - half * 0.7) + ' ' + fmt(y - span * 0.34) + ' M ' + fmt(p.cx + half * 0.28) + ' ' + fmt(y - span * 0.25) + ' L ' + fmt(p.cx + half * 0.7) + ' ' + fmt(y - span * 0.34) + ' M ' + fmt(p.cx - half * 0.3) + ' ' + fmt(y + span * 0.2) + ' L ' + fmt(p.cx - half * 0.66) + ' ' + fmt(y + span * 0.3) + ' M ' + fmt(p.cx + half * 0.3) + ' ' + fmt(y + span * 0.2) + ' L ' + fmt(p.cx + half * 0.66) + ' ' + fmt(y + span * 0.3) + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
+        return motif;
+      });
+    }
+
+    function renderBotanicalVine(p, options) {
+      const o = options || {};
+      return boundedRepeat(p, o.scale || 0.76, o.minimum || 6, o.maximum || 54, function (i, count, cellArc, b) {
+        const y = p.cy - b.mid; const half = cellArc * 0.47; const rise = b.span * 0.24; const leafW = Math.min(cellArc * 0.12, b.span * 0.2); const leafH = b.span * 0.17;
+        let motif = '<path d="M ' + fmt(p.cx - half) + ' ' + fmt(y + rise * 0.25) + ' C ' + fmt(p.cx - half * 0.52) + ' ' + fmt(y - rise * 1.1) + ' ' + fmt(p.cx + half * 0.42) + ' ' + fmt(y + rise * 1.08) + ' ' + fmt(p.cx + half) + ' ' + fmt(y - rise * 0.25) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '" stroke-linecap="round"/>';
+        [[-0.5,-0.15,1],[0,-0.3,-1],[0.48,0.16,1]].forEach(function (leaf, index) {
+          const lx = p.cx + half * leaf[0]; const ly = y + rise * leaf[1];
+          motif += '<path d="' + smallLeafPath(lx, ly, leafW, leafH, leaf[2]) + '" fill="' + fillFor(p, index % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
+        });
+        if (o.curls) motif += '<path d="M ' + fmt(p.cx + half * 0.57) + ' ' + fmt(y - rise * 0.28) + ' c ' + fmt(half * 0.25) + ' ' + fmt(-rise * 0.58) + ' ' + fmt(half * 0.43) + ' ' + fmt(rise * 0.16) + ' ' + fmt(half * 0.15) + ' ' + fmt(rise * 0.22) + ' c ' + fmt(-half * 0.2) + ' ' + fmt(rise * 0.04) + ' ' + fmt(-half * 0.22) + ' ' + fmt(-rise * 0.23) + ' ' + fmt(-half * 0.05) + ' ' + fmt(-rise * 0.24) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
+        if (o.dots) motif += '<circle cx="' + fmt(p.cx - half * 0.72) + '" cy="' + fmt(y - rise * 0.78) + '" r="' + fmt(clamp(b.span * 0.035, 1, 2.3)) + '" fill="' + fillFor(p, 'design') + '"/>';
+        return motif;
+      });
+    }
+
+    function renderDropletFringe(p, options) {
+      const o = options || {};
+      return boundedRepeat(p, o.scale || 0.72, o.minimum || 6, o.maximum || 48, function (i, count, cellArc, b) {
+        const y = p.cy - b.mid; const half = Math.min(cellArc * 0.38, b.span * 0.62); const dropH = b.span * 0.36;
+        let motif = '<path d="' + closedPetalPath(p.cx, y + dropH, y - dropH, half * 0.48, 'flame') + '" fill="' + fillFor(p, i % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/><path d="' + closedPetalPath(p.cx, y + dropH * 0.62, y - dropH * 0.58, half * 0.24, 'flame') + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/><path d="M ' + fmt(p.cx - half * 0.2) + ' ' + fmt(y + dropH * 0.72) + ' C ' + fmt(p.cx + half * 0.42) + ' ' + fmt(y + dropH * 0.52) + ' ' + fmt(p.cx + half * 0.38) + ' ' + fmt(y - dropH * 0.04) + ' ' + p.cx + ' ' + fmt(y + dropH * 0.08) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
+        if (o.curls) motif += '<path d="M ' + fmt(p.cx - half) + ' ' + fmt(y + b.span * 0.25) + ' q ' + fmt(half * 0.42) + ' ' + fmt(-b.span * 0.42) + ' ' + fmt(half * 0.76) + ' ' + fmt(-b.span * 0.08) + ' M ' + fmt(p.cx + half) + ' ' + fmt(y + b.span * 0.25) + ' q ' + fmt(-half * 0.42) + ' ' + fmt(-b.span * 0.42) + ' ' + fmt(-half * 0.76) + ' ' + fmt(-b.span * 0.08) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
+        if (o.dots) motif += '<circle cx="' + fmt(p.cx - half * 0.78) + '" cy="' + fmt(y - b.span * 0.28) + '" r="' + fmt(clamp(b.span * 0.032, 1, 2.2)) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx + half * 0.78) + '" cy="' + fmt(y - b.span * 0.28) + '" r="' + fmt(clamp(b.span * 0.032, 1, 2.2)) + '" fill="' + fillFor(p, 'design') + '"/>';
+        return motif;
+      });
+    }
+
+    const RENDERERS = {
+      'Eight-Petal Lotus Center': function (p) { return renderCenterRosette(p, { outerPetals: 8, innerPetals: 8, layers: 2, style: 'point', offset: 22.5 }); },
+      'Twelve-Petal Daisy Center': function (p) { return renderCenterRosette(p, { outerPetals: 12, innerPetals: 6, layers: 2, style: 'round', offset: 30 }); },
+      'Layered Gardenia Rosette': function (p) { return renderCenterRosette(p, { outerPetals: 14, innerPetals: 9, layers: 3, style: 'round', offset: 20 }); },
+      'Double Lotus Crown': function (p) { return renderPetalHalo(p, { style: 'point', scale: 0.78, layers: 2, ribs: 2, wide: true, baseScallop: true }); },
+      'Scalloped Petal Halo': function (p) { return renderPetalHalo(p, { style: 'round', scale: 0.88, layers: 2, baseScallop: true, dots: true }); },
+      'Pointed Leaf Halo': function (p) { return renderPetalHalo(p, { style: 'point', scale: 0.94, layers: 1, ribs: 2, alternate: true }); },
+      'Fan-Petal Sunburst': function (p) { return renderPetalHalo(p, { style: 'fan', scale: 1.04, layers: 1, ribs: 4, alternate: true, dots: true }); },
+      'Nested Teardrop Crown': function (p) { return renderPetalHalo(p, { style: 'flame', scale: 0.72, layers: 3, ribs: 2, wide: true, dots: true }); },
+      'Daisy Vine Garland': function (p) { return renderFlowerGarland(p, { petals: 8, layers: 1, scale: 0.7, leaves: true, dots: true }); },
+      'Jasmine Leaf Garland': function (p) { return renderFlowerGarland(p, { petals: 5, layers: 1, scale: 0.78, leaves: true, petalStyle: 'point' }); },
+      'Marigold Bead Garland': function (p) { return renderFlowerGarland(p, { petals: 12, layers: 2, innerPetals: 8, scale: 0.62, dots: true }); },
+      'Henna Rose Garland': function (p) { return renderFlowerGarland(p, { petals: 9, layers: 2, innerPetals: 5, scale: 0.66, leaves: true, dots: true, alternate: true }); },
+      'Paisley Leaf Garland': function (p) { return renderPaisleyBand(p, { scale: 0.76, nested: true }); },
+      'Mango Paisley Lace': function (p) { return renderPaisleyBand(p, { scale: 0.68, nested: true, dots: true, filled: true }); },
+      'Spiral Paisley Border': function (p) { return renderPaisleyBand(p, { scale: 0.84, nested: false, dots: true }); },
+      'Bridal Mehndi Arch': function (p) { return renderMehndiLace(p, { scale: 0.72, layers: 3, fan: true, pendant: true, beads: true }); },
+      'Beaded Henna Scallops': function (p) { return renderMehndiLace(p, { scale: 0.9, layers: 2, beads: true }); },
+      'Shell Fan Lace': function (p) { return renderMehndiLace(p, { scale: 0.78, layers: 2, fan: true, filled: true }); },
+      'Heart-Petal Lace': function (p) { return renderMehndiLace(p, { scale: 0.7, layers: 3, pendant: true, heart: true, beads: true }); },
+      'Stippled Floral Lace': function (p) { return renderMehndiLace(p, { scale: 0.86, layers: 4, pendant: true, beads: true, filled: true }); },
+      'Woven Diamond Jaali': function (p) { return renderJaliBand(p, { scale: 0.86, filled: true, hatch: true }); },
+      'Chevron Petal Jaali': function (p) { return renderJaliBand(p, { style: 'chevron', scale: 1.02, hatch: true }); },
+      'Temple Arch Lattice': function (p) { return renderJaliBand(p, { style: 'temple', scale: 0.76, hatch: true }); },
+      'Lotus Window Lattice': function (p) { return renderJaliBand(p, { scale: 0.72, lotus: true, filled: true }); },
+      'Peacock Feather Crown': function (p) { return renderPeacockBand(p, { scale: 0.72, barbs: true }); },
+      'Plume-Eye Garland': function (p) { return renderPeacockBand(p, { scale: 0.86, barbs: false, alternate: true }); },
+      'Rangoli Flame Crown': function (p) { return renderPetalHalo(p, { style: 'flame', scale: 0.86, layers: 2, ribs: 4, alternate: true, dots: true, baseScallop: true }); },
+      'Mughal Floral Crown': function (p) { return renderPetalHalo(p, { style: 'heart', scale: 0.7, layers: 3, ribs: 2, wide: true, dots: true }); },
+      'Botanical Filigree Vine': function (p) { return renderBotanicalVine(p, { scale: 0.82, curls: true, dots: true }); },
+      'Droplet Curl Fringe': function (p) { return renderDropletFringe(p, { scale: 0.8, curls: true, dots: true }); }
+    };
+
     function renderGoldDetails(p) {
       if (p.mode !== 'color' || !p.goldEnabled) return '';
-      const m = bandMetrics(p);
       let rings = '<circle cx="' + p.cx + '" cy="' + p.cy + '" r="' + fmt(Math.max(1, p.outerRadius - 1.5)) + '" fill="none" stroke="url(#' + p.mode + '-gold)" stroke-width="2"/>';
       if (p.innerRadius > 2) rings += '<circle cx="' + p.cx + '" cy="' + p.cy + '" r="' + fmt(p.innerRadius + 1.5) + '" fill="none" stroke="url(#' + p.mode + '-gold)" stroke-width="1.4"/>';
-      rings += repeated(p, 1.5, function () { return '<circle cx="' + p.cx + '" cy="' + fmt(p.cy - m.mid) + '" r="' + fmt(clamp(m.width * 0.045, 1.3, 3)) + '" fill="url(#' + p.mode + '-gold)"/>'; });
       return rings;
     }
 
@@ -1028,27 +1277,27 @@
 
     const PRESETS = {
       'modern-boho': {
-        patterns: ['Center Seed','Petite Petals','Rounded Scallops','Lotus Petals','Teardrop Paisleys','Dotted Arches','Leaf Fronds','Diamond Chain','Lace / Mehndi Band','Sunburst Halo'],
+        patterns: ['Eight-Petal Lotus Center','Scalloped Petal Halo','Double Lotus Crown','Daisy Vine Garland','Bridal Mehndi Arch','Mango Paisley Lace','Mughal Floral Crown','Woven Diamond Jaali','Botanical Filigree Vine','Droplet Curl Fringe'],
         palette: ['#F6E8D0','#6E3E35','#C88C91','#E7B7AE','#734E45','#F8E7D2','#EFF0DE','#5E745B','#B88A37','#A8C0B5','#345E5B','#F1E3CC','#C76F55','#5E3330','#F4D6B7']
       },
       'jewel-temple': {
-        patterns: ['Peacock Eye','Layered Lotus Petals','Diamond Chain','Floral Arch','Teardrop Paisleys','Mehndi Arches','Beaded Dots','Lotus Petals','Lace / Mehndi Band','Sunburst Halo'],
+        patterns: ['Layered Gardenia Rosette','Nested Teardrop Crown','Temple Arch Lattice','Henna Rose Garland','Paisley Leaf Garland','Bridal Mehndi Arch','Beaded Henna Scallops','Peacock Feather Crown','Stippled Floral Lace','Rangoli Flame Crown'],
         palette: ['#26364E','#E0BA5C','#7A345B','#376D69','#F0D17B','#26364E','#6D294E','#E7C063','#2E385A','#345D59','#D1A94E','#F4E7D1','#4C315F','#E3BD64','#28364F']
       },
       'soft-desert': {
-        patterns: ['Center Seed','Rounded Scallops','Petite Petals','Floral Arch','Lotus Petals','Dotted Arches','Dot Constellation','Leaf Fronds','Pointed Scallops','Sunburst Halo'],
+        patterns: ['Twelve-Petal Daisy Center','Scalloped Petal Halo','Jasmine Leaf Garland','Daisy Vine Garland','Double Lotus Crown','Beaded Henna Scallops','Shell Fan Lace','Botanical Filigree Vine','Pointed Leaf Halo','Fan-Petal Sunburst'],
         palette: ['#FFF4E3','#9C6552','#D7A388','#F2DDC6','#A96552','#E7B5A4','#E8C7AC','#7F695B','#C88C78','#F6E8D2','#8A6C5D','#D9AA8C','#E1B0A3','#744F47','#F9EAD4']
       },
       'teal-terracotta': {
-        patterns: ['Center Seed','Chevron Band','Rounded Scallops','Teardrop Paisleys','Diamond Chain','Dotted Arches','Leaf Fronds','Peacock Eye','Lace / Mehndi Band','Sunburst Halo'],
+        patterns: ['Eight-Petal Lotus Center','Chevron Petal Jaali','Scalloped Petal Halo','Mango Paisley Lace','Woven Diamond Jaali','Bridal Mehndi Arch','Botanical Filigree Vine','Plume-Eye Garland','Heart-Petal Lace','Rangoli Flame Crown'],
         palette: ['#F5E7CF','#3E7773','#C66C4F','#B5C9BA','#315E5C','#E8C486','#D27B5D','#5A302C','#F2D8B5','#6F9890','#1E5052','#C79A49','#E9C2A8','#3B716F','#7F3F35']
       },
       'plum-gold': {
-        patterns: ['Center Seed','Layered Lotus Petals','Beaded Dots','Floral Arch','Diamond Chain','Peacock Eye','Mehndi Arches','Petal-and-Dot Band','Lace / Mehndi Band','Sunburst Halo'],
+        patterns: ['Layered Gardenia Rosette','Double Lotus Crown','Marigold Bead Garland','Henna Rose Garland','Lotus Window Lattice','Peacock Feather Crown','Bridal Mehndi Arch','Nested Teardrop Crown','Stippled Floral Lace','Droplet Curl Fringe'],
         palette: ['#F5E7D5','#69445B','#C5A04E','#D8B4B0','#754C68','#F5DEB6','#4C354F','#DBB75F','#EBD6C4','#886179','#F4DDAF','#A77E34','#E2C1B5','#5F3D55','#CEAA59']
       },
       'black-gold': {
-        patterns: ['Center Seed','Diamond Chain','Pointed Scallops','Peacock Eye','Chevron Band','Dotted Arches','Triangle Band','Floral Arch','Lace / Mehndi Band','Sunburst Halo'],
+        patterns: ['Eight-Petal Lotus Center','Woven Diamond Jaali','Pointed Leaf Halo','Peacock Feather Crown','Chevron Petal Jaali','Beaded Henna Scallops','Temple Arch Lattice','Mughal Floral Crown','Shell Fan Lace','Fan-Petal Sunburst'],
         palette: ['#F7EEDB','#1E1B1A','#B88A37','#2A2623','#E2C16E','#F7EEDB','#D8BD7E','#24201E','#A6792E','#F5E6C2','#161515','#D5AF58','#332D28','#F9EFD8','#B88A37']
       }
     };
