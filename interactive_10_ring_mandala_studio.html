@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7eddd">
+  <title>Modern Boho / Indian Mandala Studio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ivory: #fbf5e9;
+      --paper: #fffaf0;
+      --sand: #ead7b7;
+      --gold: #b88a37;
+      --gold-light: #dcc17a;
+      --ink: #49362f;
+      --muted: #7c675c;
+      --rose: #c88c91;
+      --sage: #879b7b;
+      --teal: #3f7e7a;
+      --terracotta: #b96345;
+      --plum: #70475f;
+      --navy: #28364f;
+      --line: rgba(154, 112, 54, 0.35);
+      --shadow: 0 16px 38px rgba(91, 62, 43, 0.11);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-width: 320px; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 14% 5%, rgba(200, 140, 145, 0.12), transparent 24rem),
+        radial-gradient(circle at 92% 20%, rgba(63, 126, 122, 0.10), transparent 28rem),
+        repeating-linear-gradient(0deg, rgba(113, 75, 47, 0.018) 0, rgba(113, 75, 47, 0.018) 1px, transparent 1px, transparent 5px),
+        var(--ivory);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      padding: max(18px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    }
+
+    button, input, select { font: inherit; }
+    button, select, input[type="color"], input[type="range"], input[type="checkbox"], label { touch-action: manipulation; }
+    button, select, input[type="text"], input[type="file"] { min-height: 44px; }
+    button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 3px solid rgba(63, 126, 122, 0.42);
+      outline-offset: 2px;
+    }
+
+    .page-shell { width: min(1480px, 100%); margin: 0 auto; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(24px, 5vw, 54px);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: linear-gradient(135deg, rgba(255, 250, 240, 0.97), rgba(244, 226, 203, 0.92));
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .hero::before, .hero::after {
+      content: "❈";
+      position: absolute;
+      color: rgba(184, 138, 55, 0.22);
+      font-size: clamp(90px, 16vw, 210px);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .hero::before { left: -0.15em; top: -0.24em; }
+    .hero::after { right: -0.15em; bottom: -0.42em; transform: rotate(22deg); }
+    .eyebrow { margin: 0 0 9px; color: var(--gold); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+    h1 { position: relative; margin: 0; font-size: clamp(2rem, 6vw, 4.45rem); letter-spacing: -0.03em; }
+    .subtitle { position: relative; max-width: 760px; margin: 12px auto 0; color: var(--muted); font-size: clamp(0.98rem, 2vw, 1.16rem); line-height: 1.6; }
+    .hero-divider { width: 150px; height: 18px; margin: 18px auto 0; color: var(--gold); }
+
+    .section { margin-top: 24px; }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 250, 240, 0.92);
+      box-shadow: var(--shadow);
+    }
+    .section-heading { margin: 0 0 6px; font-size: clamp(1.45rem, 3vw, 2.15rem); }
+    .section-copy { margin: 0; color: var(--muted); line-height: 1.5; }
+
+    .toolbar { padding: 20px; }
+    .toolbar-group + .toolbar-group { margin-top: 17px; padding-top: 17px; border-top: 1px solid var(--line); }
+    .toolbar-label { display: block; margin-bottom: 9px; color: var(--muted); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    button, .file-button {
+      appearance: none;
+      -webkit-appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 15px;
+      border: 1px solid rgba(154, 112, 54, 0.48);
+      border-radius: 999px;
+      background: #fffaf0;
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(91, 62, 43, 0.06);
+    }
+    button:hover { background: #f6ead8; }
+    button:active { transform: translateY(1px); }
+    button.primary { border-color: #8e672c; background: linear-gradient(135deg, #c7a354, #a77a2f); color: #fffdf7; }
+    button.primary:hover { background: linear-gradient(135deg, #b99342, #926624); }
+    button.danger { border-color: rgba(152, 74, 57, 0.38); color: #8c483b; }
+    button:disabled { cursor: not-allowed; opacity: 0.48; }
+
+    .preview-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+    .preview-card { min-width: 0; padding: clamp(14px, 2.3vw, 25px); }
+    .preview-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .preview-title { margin: 0; font-size: clamp(1.25rem, 3vw, 1.8rem); }
+    .preview-kicker { color: var(--gold); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+    .preview-surface {
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid rgba(154, 112, 54, 0.28);
+      border-radius: 18px;
+      background: #fffaf0;
+      box-shadow: inset 0 0 45px rgba(130, 89, 55, 0.06);
+    }
+    .preview-surface svg { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+    .preview-note { margin: 10px 3px 0; color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+
+    .editor-shell { padding: clamp(16px, 3vw, 28px); }
+    .editor-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+    .editor-header h2 { margin: 0 0 5px; }
+    .ring-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+      margin: 0 0 18px;
+    }
+    .ring-tab { border-radius: 13px; padding: 8px 7px; font-size: 0.83rem; }
+    .ring-tab[aria-selected="true"] { border-color: #98712f; background: var(--ink); color: #fffaf0; box-shadow: 0 5px 14px rgba(73, 54, 47, 0.18); }
+
+    .ring-panel {
+      padding: clamp(16px, 3vw, 27px);
+      border: 1px solid rgba(154, 112, 54, 0.3);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.54), rgba(242,225,200,0.34));
+    }
+    .ring-panel[hidden] { display: none !important; }
+    .ring-panel-title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .ring-panel-title h3 { margin: 0; font-size: clamp(1.25rem, 2.4vw, 1.65rem); }
+    .ring-number-medallion {
+      display: inline-grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-right: 9px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      background: #fff8e9;
+      color: #8d672c;
+      font-family: Georgia, "Times New Roman", serif;
+      vertical-align: middle;
+    }
+    .control-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .control-group { min-width: 0; }
+    .control-group.full { grid-column: 1 / -1; }
+    .control-label { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 8px; font-weight: 750; }
+    .control-value { color: var(--teal); font-size: 0.86rem; font-weight: 800; }
+    select, input[type="text"] {
+      width: 100%;
+      border: 1px solid rgba(125, 91, 52, 0.42);
+      border-radius: 12px;
+      background: #fffdf7;
+      color: var(--ink);
+      padding: 10px 12px;
+    }
+    select { padding-right: 34px; }
+    input[aria-invalid="true"] { border-color: #a24c42; box-shadow: 0 0 0 2px rgba(162,76,66,0.13); }
+    .color-control { display: grid; grid-template-columns: 52px minmax(0, 1fr) 28px; gap: 9px; align-items: center; }
+    input[type="color"] {
+      width: 52px;
+      height: 44px;
+      padding: 3px;
+      border: 1px solid rgba(125, 91, 52, 0.42);
+      border-radius: 11px;
+      background: #fffdf7;
+      cursor: pointer;
+    }
+    .swatch { width: 28px; height: 28px; border: 1px solid rgba(73,54,47,0.32); border-radius: 50%; box-shadow: inset 0 0 0 3px rgba(255,255,255,0.55); }
+    .field-error { min-height: 1.25em; margin: 5px 0 0; color: #94483d; font-size: 0.78rem; }
+    input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--teal); cursor: pointer; }
+
+    .toggle-row { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .toggle {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 50px;
+      padding: 8px 12px;
+      border: 1px solid rgba(154,112,54,0.3);
+      border-radius: 13px;
+      background: rgba(255, 250, 240, 0.7);
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .toggle input { width: 24px; height: 24px; margin: 0; accent-color: var(--teal); }
+    .copy-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+
+    .export-panel { padding: 20px; }
+    .export-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    .file-button { position: relative; overflow: hidden; }
+    .file-button input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+    .status {
+      min-height: 1.4em;
+      margin: 13px 2px 0;
+      color: var(--teal);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .status.error { color: #94483d; }
+    .footer { padding: 25px 12px 8px; color: var(--muted); text-align: center; font-size: 0.83rem; line-height: 1.6; }
+
+    @media (min-width: 620px) {
+      .ring-tabs { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+      .ring-tab { font-size: 0.76rem; }
+      .control-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toggle-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1200px) {
+      .preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ring-tab { font-size: 0.82rem; }
+      .control-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 460px) {
+      body { padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
+      .hero { border-radius: 22px; }
+      .button-row > button, .export-grid > button, .export-grid > .file-button { width: 100%; }
+      .preview-title-row { display: block; }
+      .preview-kicker { display: block; margin-top: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="hero">
+      <p class="eyebrow">Ten-ring creative reference tool</p>
+      <h1>Modern Boho / Indian Mandala Studio</h1>
+      <p class="subtitle">Shape every concentric ring independently, compare a graphite guide with the finished color composition, and preserve or export the complete design.</p>
+      <svg class="hero-divider" viewBox="0 0 150 18" aria-hidden="true"><path d="M1 9h48m52 0h48M55 9c8-11 32-11 40 0-8 11-32 11-40 0Z" fill="none" stroke="currentColor"/><circle cx="75" cy="9" r="3" fill="currentColor"/></svg>
+    </header>
+
+    <section class="section panel toolbar" aria-label="Mandala presets and design actions">
+      <div class="toolbar-group">
+        <span class="toolbar-label">Complete design presets</span>
+        <div class="button-row" id="presetButtons">
+          <button type="button" data-preset="modern-boho">Modern Boho</button>
+          <button type="button" data-preset="jewel-temple">Jewel Temple</button>
+          <button type="button" data-preset="soft-desert">Soft Desert</button>
+          <button type="button" data-preset="teal-terracotta">Teal + Terracotta</button>
+          <button type="button" data-preset="plum-gold">Plum + Gold</button>
+          <button type="button" data-preset="black-gold">Black + Gold</button>
+        </div>
+      </div>
+      <div class="toolbar-group">
+        <span class="toolbar-label">Creative actions</span>
+        <div class="button-row">
+          <button type="button" id="randomPatterns">Randomize Patterns</button>
+          <button type="button" id="randomColors">Randomize Colors</button>
+          <button type="button" id="resetRing">Reset Current Ring</button>
+          <button type="button" id="resetAll" class="danger">Reset Entire Mandala</button>
+          <button type="button" id="resetSaved" class="danger">Reset Saved Design</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section preview-grid" aria-label="Live mandala previews">
+      <article class="panel preview-card">
+        <div class="preview-title-row">
+          <h2 class="preview-title">Basic Pencil Item</h2>
+          <span class="preview-kicker">Graphite guide</span>
+        </div>
+        <div class="preview-surface">
+          <svg id="pencilPreview" viewBox="0 0 1000 1000" role="img" aria-label="Black-and-white pencil mandala preview"></svg>
+        </div>
+        <p class="preview-note">The exact ten-ring geometry with clean graphite construction lines and no color or gold.</p>
+      </article>
+
+      <article class="panel preview-card">
+        <div class="preview-title-row">
+          <h2 class="preview-title">Complete Colored Masterpiece</h2>
+          <span class="preview-kicker">Color + filigree</span>
+        </div>
+        <div class="preview-surface">
+          <svg id="colorPreview" viewBox="0 0 1000 1000" role="img" aria-label="Full-color ten-ring mandala preview"></svg>
+        </div>
+        <p class="preview-note">The same pattern layout finished in each ring’s three chosen colors and optional gold details.</p>
+      </article>
+    </section>
+
+    <section class="section panel editor-shell" id="editorSection">
+      <div class="editor-header">
+        <div>
+          <h2 class="section-heading">Edit Each Concentric Ring</h2>
+          <p class="section-copy">Choose any numbered ring; every setting changes only that band in both live previews.</p>
+        </div>
+      </div>
+      <div class="ring-tabs" id="ringTabs" role="tablist" aria-label="Select a concentric ring"></div>
+      <div id="ringPanels"></div>
+    </section>
+
+    <section class="section panel export-panel" aria-labelledby="exportHeading">
+      <h2 class="section-heading" id="exportHeading">Save, Load &amp; Export</h2>
+      <p class="section-copy" style="margin-bottom:14px">PNG files render at 2400 × 2400 pixels. SVG and JSON preserve the complete editable structure.</p>
+      <div class="export-grid">
+        <button type="button" class="primary" id="exportPencil">Export Pencil PNG</button>
+        <button type="button" class="primary" id="exportColor">Export Masterpiece PNG</button>
+        <button type="button" id="exportSvg">Export Both as SVG</button>
+        <button type="button" id="saveJson">Save Configuration JSON</button>
+        <label class="file-button">Load Configuration JSON<input id="loadJson" type="file" accept="application/json,.json" aria-label="Load Configuration JSON"></label>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <footer class="footer">Self-contained and offline-ready. Your current design is saved in this browser after every change.</footer>
+  </main>
+
+  <script>
+    'use strict';
+
+    const PATTERNS = [
+      'Center Seed', 'Petite Petals', 'Rounded Scallops', 'Pointed Scallops',
+      'Lotus Petals', 'Layered Lotus Petals', 'Teardrop Paisleys', 'Mehndi Arches',
+      'Dotted Arches', 'Beaded Dots', 'Leaf Fronds', 'Diamond Chain',
+      'Triangle Band', 'Chevron Band', 'Lace / Mehndi Band', 'Sunburst Halo',
+      'Dot Constellation', 'Floral Arch', 'Peacock Eye', 'Petal-and-Dot Band'
+    ];
+
+    const CURATED_COLORS = [
+      '#FFF8E8', '#F1E3CC', '#DFA07D', '#C98B8F', '#E2B6A7', '#D87863',
+      '#94A784', '#6F9488', '#437F7C', '#63A3A0', '#C69A3C', '#754C68',
+      '#3E466D', '#26364E', '#B88A37'
+    ];
+    const STORAGE_KEY = 'modern-boho-mandala-studio-v1';
+    const GOLD = '#B88A37';
+    let copiedRing = null;
+    let statusTimer = null;
+
+    function defaultRings() {
+      const rows = [
+        ['Center Seed', '#F6E8D0', '#6E3E35', '#C88C91', true, true, 38, 10, 0],
+        ['Petite Petals', '#E7B7AE', '#734E45', '#F8E7D2', true, true, 34, 14, 0],
+        ['Rounded Scallops', '#EFF0DE', '#5E745B', '#B88A37', true, true, 33, 16, 6],
+        ['Lotus Petals', '#A8C0B5', '#345E5B', '#F1E3CC', true, true, 40, 16, 0],
+        ['Teardrop Paisleys', '#C76F55', '#5E3330', '#F4D6B7', true, true, 42, 14, 7],
+        ['Dotted Arches', '#E9D5BC', '#774D68', '#B88A37', true, true, 34, 22, 0],
+        ['Leaf Fronds', '#849B7B', '#324E43', '#F5E6CC', true, true, 43, 18, 4],
+        ['Diamond Chain', '#4A8582', '#173F46', '#D7B566', true, true, 34, 24, 0],
+        ['Lace / Mehndi Band', '#5E496A', '#F1D4BC', '#CFAE62', true, true, 45, 20, 5],
+        ['Sunburst Halo', '#2D3C55', '#E5BC63', '#F8E7D2', true, true, 51, 32, 0]
+      ];
+      return rows.map(function (r) {
+        return { pattern: r[0], background: r[1], foreground: r[2], design: r[3], visible: r[4], gold: r[5], width: r[6], density: r[7], rotation: r[8] };
+      });
+    }
+
+    function clone(value) { return JSON.parse(JSON.stringify(value)); }
+    function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
+    function normalizeHex(value) {
+      const clean = String(value || '').trim().toUpperCase();
+      if (/^#[0-9A-F]{6}$/.test(clean)) return clean;
+      if (/^#[0-9A-F]{3}$/.test(clean)) return '#' + clean.slice(1).split('').map(function (c) { return c + c; }).join('');
+      return null;
+    }
+    function isRingShape(ring) {
+      return ring && PATTERNS.indexOf(ring.pattern) >= 0 && normalizeHex(ring.background) && normalizeHex(ring.foreground) && normalizeHex(ring.design);
+    }
+    function sanitizeRing(ring, fallback) {
+      const base = clone(fallback);
+      if (!ring || typeof ring !== 'object') return base;
+      base.pattern = PATTERNS.indexOf(ring.pattern) >= 0 ? ring.pattern : base.pattern;
+      base.background = normalizeHex(ring.background) || base.background;
+      base.foreground = normalizeHex(ring.foreground) || base.foreground;
+      base.design = normalizeHex(ring.design) || base.design;
+      base.visible = ring.visible !== false;
+      base.gold = ring.gold !== false;
+      base.width = clamp(Number(ring.width) || base.width, 24, 56);
+      base.density = clamp(Math.round(Number(ring.density) || base.density), 6, 40);
+      base.rotation = clamp(Number(ring.rotation) || 0, -180, 180);
+      return base;
+    }
+    function readSavedState() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (!parsed || !Array.isArray(parsed.rings) || parsed.rings.length !== 10) return null;
+        const defaults = defaultRings();
+        return {
+          selectedRing: clamp(Math.round(Number(parsed.selectedRing) || 0), 0, 9),
+          rings: parsed.rings.map(function (ring, i) { return sanitizeRing(ring, defaults[i]); })
+        };
+      } catch (error) { return null; }
+    }
+
+    const savedState = readSavedState();
+    const state = savedState || { selectedRing: 0, rings: defaultRings() };
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (error) { /* local persistence can be unavailable in private contexts */ }
+    }
+
+    function ringLabel(index) {
+      if (index === 0) return 'Ring 1 — Center';
+      if (index === 9) return 'Ring 10 — Outer';
+      return 'Ring ' + (index + 1);
+    }
+
+    function patternOptions(active) {
+      return PATTERNS.map(function (pattern) {
+        return '<option value="' + pattern.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"' + (pattern === active ? ' selected' : '') + '>' + pattern.replace(/&/g, '&amp;') + '</option>';
+      }).join('');
+    }
+
+    function colorControl(index, field, label, value) {
+      const id = 'ring-' + index + '-' + field;
+      return '<div class="control-group">' +
+        '<label class="control-label" for="' + id + '-hex">' + label + '</label>' +
+        '<div class="color-control">' +
+          '<input id="' + id + '-picker" type="color" value="' + value + '" data-index="' + index + '" data-color="' + field + '" aria-label="' + ringLabel(index) + ' ' + label + ' color picker">' +
+          '<input id="' + id + '-hex" type="text" value="' + value + '" inputmode="text" maxlength="7" spellcheck="false" data-index="' + index + '" data-hex="' + field + '" aria-describedby="' + id + '-error">' +
+          '<span class="swatch" id="' + id + '-swatch" style="background:' + value + '" aria-hidden="true"></span>' +
+        '</div>' +
+        '<p class="field-error" id="' + id + '-error" aria-live="polite"></p>' +
+      '</div>';
+    }
+
+    function buildEditor() {
+      const tabs = document.getElementById('ringTabs');
+      const panels = document.getElementById('ringPanels');
+      tabs.innerHTML = state.rings.map(function (_, index) {
+        return '<button type="button" class="ring-tab" id="ring-tab-' + index + '" role="tab" aria-controls="ring-panel-' + index + '" aria-selected="' + (index === state.selectedRing) + '" data-ring-tab="' + index + '">' + ringLabel(index) + '</button>';
+      }).join('');
+
+      panels.innerHTML = state.rings.map(function (ring, index) {
+        return '<section class="ring-panel" id="ring-panel-' + index + '" role="tabpanel" aria-labelledby="ring-tab-' + index + '"' + (index === state.selectedRing ? '' : ' hidden') + '>' +
+          '<div class="ring-panel-title"><h3><span class="ring-number-medallion">' + (index + 1) + '</span>' + ringLabel(index) + '</h3><span class="preview-kicker">Independent ring controls</span></div>' +
+          '<div class="control-grid">' +
+            '<div class="control-group full"><label class="control-label" for="ring-' + index + '-pattern">Pattern Selector</label><select id="ring-' + index + '-pattern" data-index="' + index + '" data-field="pattern">' + patternOptions(ring.pattern) + '</select></div>' +
+            colorControl(index, 'background', 'Background Color', ring.background) +
+            colorControl(index, 'foreground', 'Foreground Color', ring.foreground) +
+            colorControl(index, 'design', 'Design Color', ring.design) +
+            '<div class="control-group full toggle-row">' +
+              '<label class="toggle" for="ring-' + index + '-visible"><input id="ring-' + index + '-visible" type="checkbox" data-index="' + index + '" data-field="visible"' + (ring.visible ? ' checked' : '') + '>Show Ring</label>' +
+              '<label class="toggle" for="ring-' + index + '-gold"><input id="ring-' + index + '-gold" type="checkbox" data-index="' + index + '" data-field="gold"' + (ring.gold ? ' checked' : '') + '>Gold Filigree</label>' +
+            '</div>' +
+            '<div class="control-group"><label class="control-label" for="ring-' + index + '-width"><span>Ring Width</span><output class="control-value" id="ring-' + index + '-width-output">' + ring.width + '</output></label><input id="ring-' + index + '-width" type="range" min="24" max="56" step="1" value="' + ring.width + '" data-index="' + index + '" data-field="width"></div>' +
+            '<div class="control-group"><label class="control-label" for="ring-' + index + '-density"><span>Pattern Density</span><output class="control-value" id="ring-' + index + '-density-output">' + ring.density + '</output></label><input id="ring-' + index + '-density" type="range" min="6" max="40" step="1" value="' + ring.density + '" data-index="' + index + '" data-field="density"></div>' +
+            '<div class="control-group"><label class="control-label" for="ring-' + index + '-rotation"><span>Rotation</span><output class="control-value" id="ring-' + index + '-rotation-output">' + ring.rotation + '°</output></label><input id="ring-' + index + '-rotation" type="range" min="-180" max="180" step="1" value="' + ring.rotation + '" data-index="' + index + '" data-field="rotation"></div>' +
+          '</div>' +
+          '<div class="copy-actions"><button type="button" data-copy-ring="' + index + '">Copy Ring Settings</button><button type="button" data-paste-ring="' + index + '"' + (copiedRing ? '' : ' disabled') + '>Paste to Ring</button></div>' +
+        '</section>';
+      }).join('');
+    }
+
+    function computeGeometry() {
+      const gap = 3.2;
+      const available = 426 - gap * 9;
+      const total = state.rings.reduce(function (sum, ring) { return sum + Number(ring.width); }, 0);
+      const scale = available / total;
+      let cursor = 0;
+      return state.rings.map(function (ring, index) {
+        if (index > 0) cursor += gap;
+        const innerRadius = index === 0 ? 0 : cursor;
+        const outerRadius = cursor + ring.width * scale;
+        cursor = outerRadius;
+        return { innerRadius: innerRadius, outerRadius: outerRadius };
+      });
+    }
+
+    function fmt(number) { return Number(number.toFixed(2)); }
+    function annulusPath(cx, cy, innerRadius, outerRadius) {
+      if (innerRadius <= 0) return 'M ' + fmt(cx - outerRadius) + ' ' + cy + ' a ' + fmt(outerRadius) + ' ' + fmt(outerRadius) + ' 0 1 0 ' + fmt(outerRadius * 2) + ' 0 a ' + fmt(outerRadius) + ' ' + fmt(outerRadius) + ' 0 1 0 ' + fmt(-outerRadius * 2) + ' 0';
+      return 'M ' + fmt(cx - outerRadius) + ' ' + cy + ' a ' + fmt(outerRadius) + ' ' + fmt(outerRadius) + ' 0 1 0 ' + fmt(outerRadius * 2) + ' 0 a ' + fmt(outerRadius) + ' ' + fmt(outerRadius) + ' 0 1 0 ' + fmt(-outerRadius * 2) + ' 0 M ' + fmt(cx - innerRadius) + ' ' + cy + ' a ' + fmt(innerRadius) + ' ' + fmt(innerRadius) + ' 0 1 1 ' + fmt(innerRadius * 2) + ' 0 a ' + fmt(innerRadius) + ' ' + fmt(innerRadius) + ' 0 1 1 ' + fmt(-innerRadius * 2) + ' 0';
+    }
+    function fillFor(p, name) { return p.mode === 'pencil' ? 'none' : p.colors[name]; }
+    function strokeFor(p, name) { return p.mode === 'pencil' ? '#4D4A47' : p.colors[name]; }
+    function lineWidth(p, strong) { return p.mode === 'pencil' ? (strong ? 2.05 : 1.35) : (strong ? 2.5 : 1.65); }
+    function repeated(p, countMultiplier, make) {
+      const count = clamp(Math.round(p.density * (countMultiplier || 1)), 4, 80);
+      let output = '';
+      for (let i = 0; i < count; i += 1) {
+        const angle = p.rotation + i * 360 / count;
+        output += '<g transform="rotate(' + fmt(angle) + ' ' + p.cx + ' ' + p.cy + ')">' + make(i, count, angle) + '</g>';
+      }
+      return output;
+    }
+    function bandMetrics(p) {
+      const width = p.outerRadius - p.innerRadius;
+      return { width: width, mid: (p.innerRadius + p.outerRadius) / 2, half: width / 2 };
+    }
+
+    function renderCenterSeed(p) {
+      const m = bandMetrics(p); const petalW = clamp(m.width * 0.22, 3, 16); const petalH = clamp(m.width * 0.46, 7, 30);
+      return '<circle cx="' + p.cx + '" cy="' + p.cy + '" r="' + fmt(Math.max(4, Math.min(p.outerRadius * 0.22, 15))) + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>' +
+        repeated(p, 0.65, function () { return '<ellipse cx="' + p.cx + '" cy="' + fmt(p.cy - m.mid) + '" rx="' + fmt(petalW) + '" ry="' + fmt(petalH) + '" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>'; });
+    }
+    function renderPetitePetals(p) {
+      const m = bandMetrics(p); const w = clamp(m.width * 0.22, 3, 12); const h = clamp(m.width * 0.38, 6, 22);
+      return repeated(p, 1, function () { return '<ellipse cx="' + p.cx + '" cy="' + fmt(p.cy - m.mid) + '" rx="' + fmt(w) + '" ry="' + fmt(h) + '" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/><circle cx="' + p.cx + '" cy="' + fmt(p.cy - m.mid) + '" r="' + fmt(Math.max(1.8, w * 0.22)) + '" fill="' + fillFor(p, 'design') + '"/>'; });
+    }
+    function renderRoundedScallops(p) {
+      const m = bandMetrics(p); const r = clamp(m.width * 0.43, 7, 25);
+      return repeated(p, 1, function () { return '<circle cx="' + p.cx + '" cy="' + fmt(p.cy - p.outerRadius + r * 0.15) + '" r="' + fmt(r) + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>'; });
+    }
+    function renderPointedScallops(p) {
+      const m = bandMetrics(p); const half = clamp(m.width * 0.34, 5, 20); const yO = p.cy - p.outerRadius; const yI = p.cy - p.innerRadius;
+      return repeated(p, 1, function () { return '<path d="M ' + fmt(p.cx - half) + ' ' + fmt(yI) + ' Q ' + p.cx + ' ' + fmt(yI - m.width * 0.2) + ' ' + p.cx + ' ' + fmt(yO) + ' Q ' + p.cx + ' ' + fmt(yI - m.width * 0.2) + ' ' + fmt(p.cx + half) + ' ' + fmt(yI) + ' Z" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>'; });
+    }
+    function renderLotusPetals(p) {
+      const m = bandMetrics(p); const half = clamp(m.width * 0.38, 6, 22); const baseY = p.cy - p.innerRadius - m.width * 0.07; const tipY = p.cy - p.outerRadius + 2;
+      return repeated(p, 1, function () { return '<path d="M ' + fmt(p.cx - half) + ' ' + fmt(baseY) + ' Q ' + fmt(p.cx - half * 0.55) + ' ' + fmt(tipY + m.width * 0.28) + ' ' + p.cx + ' ' + fmt(tipY) + ' Q ' + fmt(p.cx + half * 0.55) + ' ' + fmt(tipY + m.width * 0.28) + ' ' + fmt(p.cx + half) + ' ' + fmt(baseY) + ' Q ' + p.cx + ' ' + fmt(baseY - m.width * 0.22) + ' ' + fmt(p.cx - half) + ' ' + fmt(baseY) + 'Z" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p, true) + '"/>'; });
+    }
+    function renderLayeredLotusPetals(p) {
+      const m = bandMetrics(p); const half = clamp(m.width * 0.4, 6, 22); const baseY = p.cy - p.innerRadius; const tipY = p.cy - p.outerRadius + 1;
+      return repeated(p, 1, function (i) { const shift = i % 2 ? 0.78 : 0; return '<path d="M ' + fmt(p.cx - half) + ' ' + fmt(baseY) + ' Q ' + fmt(p.cx - half * 0.35) + ' ' + fmt(tipY + m.width * 0.32) + ' ' + p.cx + ' ' + fmt(tipY) + ' Q ' + fmt(p.cx + half * 0.35) + ' ' + fmt(tipY + m.width * 0.32) + ' ' + fmt(p.cx + half) + ' ' + fmt(baseY) + 'Z" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/><path d="M ' + fmt(p.cx - half * 0.62) + ' ' + fmt(baseY - m.width * 0.04) + ' Q ' + p.cx + ' ' + fmt(tipY + m.width * (0.34 + shift * 0.06)) + ' ' + fmt(p.cx + half * 0.62) + ' ' + fmt(baseY - m.width * 0.04) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p, true) + '"/>'; });
+    }
+    function renderPaisleys(p) {
+      const m = bandMetrics(p); const w = clamp(m.width * 0.34, 6, 20); const h = clamp(m.width * 0.72, 12, 39); const y = p.cy - m.mid;
+      return repeated(p, 0.82, function () { return '<path d="M ' + p.cx + ' ' + fmt(y - h * 0.48) + ' C ' + fmt(p.cx + w) + ' ' + fmt(y - h * 0.15) + ' ' + fmt(p.cx + w * 0.9) + ' ' + fmt(y + h * 0.42) + ' ' + p.cx + ' ' + fmt(y + h * 0.5) + ' C ' + fmt(p.cx - w * 0.75) + ' ' + fmt(y + h * 0.35) + ' ' + fmt(p.cx - w * 0.45) + ' ' + fmt(y - h * 0.05) + ' ' + fmt(p.cx + w * 0.2) + ' ' + fmt(y - h * 0.02) + ' C ' + fmt(p.cx + w * 0.5) + ' ' + fmt(y - h * 0.02) + ' ' + fmt(p.cx + w * 0.4) + ' ' + fmt(y - h * 0.3) + ' ' + p.cx + ' ' + fmt(y - h * 0.48) + 'Z" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/><circle cx="' + p.cx + '" cy="' + fmt(y + h * 0.15) + '" r="' + fmt(Math.max(2, w * 0.18)) + '" fill="' + fillFor(p, 'design') + '"/>'; });
+    }
+    function renderMehndiArches(p) {
+      const m = bandMetrics(p); const w = clamp(m.width * 0.45, 7, 24); const y = p.cy - m.mid;
+      return repeated(p, 1, function () { return '<path d="M ' + fmt(p.cx - w) + ' ' + fmt(y + m.width * 0.28) + ' Q ' + p.cx + ' ' + fmt(y - m.width * 0.65) + ' ' + fmt(p.cx + w) + ' ' + fmt(y + m.width * 0.28) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/><path d="M ' + fmt(p.cx - w * 0.55) + ' ' + fmt(y + m.width * 0.23) + ' Q ' + p.cx + ' ' + fmt(y - m.width * 0.28) + ' ' + fmt(p.cx + w * 0.55) + ' ' + fmt(y + m.width * 0.23) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>'; });
+    }
+    function renderDottedArches(p) {
+      const m = bandMetrics(p); const w = clamp(m.width * 0.43, 7, 23); const y = p.cy - m.mid;
+      return repeated(p, 0.9, function () { return '<path d="M ' + fmt(p.cx - w) + ' ' + fmt(y + m.width * 0.24) + ' Q ' + p.cx + ' ' + fmt(y - m.width * 0.6) + ' ' + fmt(p.cx + w) + ' ' + fmt(y + m.width * 0.24) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/><circle cx="' + p.cx + '" cy="' + fmt(y - m.width * 0.31) + '" r="' + fmt(clamp(m.width * 0.09, 2, 5)) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx - w * 0.72) + '" cy="' + fmt(y + m.width * 0.03) + '" r="' + fmt(clamp(m.width * 0.055, 1.4, 3.5)) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx + w * 0.72) + '" cy="' + fmt(y + m.width * 0.03) + '" r="' + fmt(clamp(m.width * 0.055, 1.4, 3.5)) + '" fill="' + fillFor(p, 'design') + '"/>'; });
+    }
+    function renderBeadedDots(p) {
+      const m = bandMetrics(p); const r = clamp(m.width * 0.2, 3, 10);
+      return repeated(p, 1.35, function (i) { const radius = i % 2 ? r * 0.56 : r; return '<circle cx="' + p.cx + '" cy="' + fmt(p.cy - m.mid) + '" r="' + fmt(radius) + '" fill="' + fillFor(p, i % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>'; });
+    }
+    function renderLeafFronds(p) {
+      const m = bandMetrics(p); const y = p.cy - m.mid; const h = clamp(m.width * 0.62, 10, 34); const w = clamp(m.width * 0.18, 3, 10);
+      return repeated(p, 0.78, function () { return '<path d="M ' + p.cx + ' ' + fmt(y + h * 0.55) + ' Q ' + fmt(p.cx - w * 0.45) + ' ' + y + ' ' + p.cx + ' ' + fmt(y - h * 0.55) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/><ellipse cx="' + fmt(p.cx - w * 0.58) + '" cy="' + fmt(y + h * 0.12) + '" rx="' + fmt(w * 0.75) + '" ry="' + fmt(h * 0.19) + '" transform="rotate(-35 ' + fmt(p.cx - w * 0.58) + ' ' + fmt(y + h * 0.12) + ')" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/><ellipse cx="' + fmt(p.cx + w * 0.58) + '" cy="' + fmt(y - h * 0.15) + '" rx="' + fmt(w * 0.75) + '" ry="' + fmt(h * 0.19) + '" transform="rotate(35 ' + fmt(p.cx + w * 0.58) + ' ' + fmt(y - h * 0.15) + ')" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>'; });
+    }
+    function renderDiamondChain(p) {
+      const m = bandMetrics(p); const w = clamp(m.width * 0.34, 5, 17); const y = p.cy - m.mid; const h = clamp(m.width * 0.42, 7, 23);
+      return repeated(p, 1.12, function () { return '<path d="M ' + p.cx + ' ' + fmt(y - h) + ' L ' + fmt(p.cx + w) + ' ' + y + ' L ' + p.cx + ' ' + fmt(y + h) + ' L ' + fmt(p.cx - w) + ' ' + y + 'Z" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p, true) + '"/><circle cx="' + p.cx + '" cy="' + y + '" r="' + fmt(Math.max(1.5, w * 0.16)) + '" fill="' + fillFor(p, 'design') + '"/>'; });
+    }
+    function renderTriangleBand(p) {
+      const m = bandMetrics(p); const half = clamp(m.width * 0.34, 5, 18); const outerY = p.cy - p.outerRadius + 2; const innerY = p.cy - p.innerRadius - 2;
+      return repeated(p, 1.1, function (i) { return '<path d="M ' + fmt(p.cx - half) + ' ' + innerY + ' L ' + p.cx + ' ' + (i % 2 ? innerY : outerY) + ' L ' + fmt(p.cx + half) + ' ' + innerY + 'Z" fill="' + fillFor(p, i % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>'; });
+    }
+    function renderChevronBand(p) {
+      const m = bandMetrics(p); const half = clamp(m.width * 0.36, 6, 20); const y = p.cy - m.mid; const rise = clamp(m.width * 0.32, 5, 16);
+      return repeated(p, 1, function () { return '<path d="M ' + fmt(p.cx - half) + ' ' + fmt(y + rise) + ' L ' + p.cx + ' ' + fmt(y - rise) + ' L ' + fmt(p.cx + half) + ' ' + fmt(y + rise) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '" stroke-linejoin="round"/><path d="M ' + fmt(p.cx - half * 0.72) + ' ' + fmt(y + rise) + ' L ' + p.cx + ' ' + fmt(y - rise * 0.28) + ' L ' + fmt(p.cx + half * 0.72) + ' ' + fmt(y + rise) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>'; });
+    }
+    function renderLaceBand(p) {
+      const m = bandMetrics(p); const w = clamp(m.width * 0.42, 7, 23); const y = p.cy - m.mid;
+      return repeated(p, 0.9, function () { return '<path d="M ' + fmt(p.cx - w) + ' ' + fmt(y + m.width * 0.32) + ' Q ' + fmt(p.cx - w * 0.56) + ' ' + fmt(y - m.width * 0.4) + ' ' + p.cx + ' ' + fmt(y - m.width * 0.1) + ' Q ' + fmt(p.cx + w * 0.56) + ' ' + fmt(y - m.width * 0.4) + ' ' + fmt(p.cx + w) + ' ' + fmt(y + m.width * 0.32) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/><path d="M ' + p.cx + ' ' + fmt(y - m.width * 0.12) + ' q ' + fmt(-w * 0.35) + ' ' + fmt(m.width * 0.32) + ' 0 ' + fmt(m.width * 0.56) + ' q ' + fmt(w * 0.35) + ' ' + fmt(-m.width * 0.24) + ' 0 ' + fmt(-m.width * 0.56) + 'Z" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx - w * 0.72) + '" cy="' + fmt(y + m.width * 0.24) + '" r="' + fmt(clamp(m.width * 0.06, 1.5, 3.5)) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx + w * 0.72) + '" cy="' + fmt(y + m.width * 0.24) + '" r="' + fmt(clamp(m.width * 0.06, 1.5, 3.5)) + '" fill="' + fillFor(p, 'design') + '"/>'; });
+    }
+    function renderSunburst(p) {
+      const m = bandMetrics(p); const innerY = p.cy - p.innerRadius - 2; const outerY = p.cy - p.outerRadius + 1; const half = clamp(m.width * 0.15, 2.5, 8);
+      return repeated(p, 1.25, function (i) { return '<path d="M ' + fmt(p.cx - half) + ' ' + innerY + ' L ' + p.cx + ' ' + outerY + ' L ' + fmt(p.cx + half) + ' ' + innerY + 'Z" fill="' + fillFor(p, i % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>'; });
+    }
+    function renderDotConstellation(p) {
+      const m = bandMetrics(p); const r = clamp(m.width * 0.12, 2, 6); const y = p.cy - m.mid;
+      return repeated(p, 1.45, function (i) { const offset = i % 3 === 0 ? -m.width * 0.22 : (i % 3 === 1 ? m.width * 0.18 : 0); const rr = i % 3 === 2 ? r * 1.45 : r; return '<circle cx="' + p.cx + '" cy="' + fmt(y + offset) + '" r="' + fmt(rr) + '" fill="' + fillFor(p, i % 2 ? 'design' : 'foreground') + '"/><circle cx="' + fmt(p.cx + r * 2.4) + '" cy="' + fmt(y - offset * 0.5) + '" r="' + fmt(r * 0.48) + '" fill="' + fillFor(p, 'foreground') + '"/>'; });
+    }
+    function renderFloralArch(p) {
+      const m = bandMetrics(p); const w = clamp(m.width * 0.42, 7, 22); const y = p.cy - m.mid; const r = clamp(m.width * 0.105, 2, 5.5);
+      return repeated(p, 0.85, function () { return '<path d="M ' + fmt(p.cx - w) + ' ' + fmt(y + m.width * 0.28) + ' Q ' + p.cx + ' ' + fmt(y - m.width * 0.62) + ' ' + fmt(p.cx + w) + ' ' + fmt(y + m.width * 0.28) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/><g fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"><circle cx="' + p.cx + '" cy="' + fmt(y - m.width * 0.31) + '" r="' + fmt(r) + '"/><circle cx="' + fmt(p.cx - r * 1.65) + '" cy="' + fmt(y - m.width * 0.31) + '" r="' + fmt(r) + '"/><circle cx="' + fmt(p.cx + r * 1.65) + '" cy="' + fmt(y - m.width * 0.31) + '" r="' + fmt(r) + '"/><circle cx="' + p.cx + '" cy="' + fmt(y - m.width * 0.31 - r * 1.65) + '" r="' + fmt(r) + '"/></g>'; });
+    }
+    function renderPeacockEye(p) {
+      const m = bandMetrics(p); const y = p.cy - m.mid; const w = clamp(m.width * 0.3, 5, 16); const h = clamp(m.width * 0.55, 9, 30);
+      return repeated(p, 0.8, function () { return '<path d="M ' + p.cx + ' ' + fmt(y - h) + ' C ' + fmt(p.cx + w * 1.3) + ' ' + fmt(y - h * 0.3) + ' ' + fmt(p.cx + w * 1.15) + ' ' + fmt(y + h * 0.62) + ' ' + p.cx + ' ' + fmt(y + h) + ' C ' + fmt(p.cx - w * 1.15) + ' ' + fmt(y + h * 0.62) + ' ' + fmt(p.cx - w * 1.3) + ' ' + fmt(y - h * 0.3) + ' ' + p.cx + ' ' + fmt(y - h) + 'Z" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p, true) + '"/><ellipse cx="' + p.cx + '" cy="' + fmt(y + h * 0.08) + '" rx="' + fmt(w * 0.48) + '" ry="' + fmt(h * 0.24) + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/><circle cx="' + p.cx + '" cy="' + fmt(y + h * 0.08) + '" r="' + fmt(Math.max(1.7, w * 0.17)) + '" fill="' + fillFor(p, 'foreground') + '"/>'; });
+    }
+    function renderPetalDotBand(p) {
+      const m = bandMetrics(p); const y = p.cy - m.mid; const w = clamp(m.width * 0.18, 3, 10); const h = clamp(m.width * 0.35, 6, 19);
+      return repeated(p, 1.12, function (i) { return i % 2 === 0 ? '<ellipse cx="' + p.cx + '" cy="' + y + '" rx="' + fmt(w) + '" ry="' + fmt(h) + '" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>' : '<circle cx="' + p.cx + '" cy="' + y + '" r="' + fmt(w * 0.72) + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>'; });
+    }
+
+    const RENDERERS = {
+      'Center Seed': renderCenterSeed,
+      'Petite Petals': renderPetitePetals,
+      'Rounded Scallops': renderRoundedScallops,
+      'Pointed Scallops': renderPointedScallops,
+      'Lotus Petals': renderLotusPetals,
+      'Layered Lotus Petals': renderLayeredLotusPetals,
+      'Teardrop Paisleys': renderPaisleys,
+      'Mehndi Arches': renderMehndiArches,
+      'Dotted Arches': renderDottedArches,
+      'Beaded Dots': renderBeadedDots,
+      'Leaf Fronds': renderLeafFronds,
+      'Diamond Chain': renderDiamondChain,
+      'Triangle Band': renderTriangleBand,
+      'Chevron Band': renderChevronBand,
+      'Lace / Mehndi Band': renderLaceBand,
+      'Sunburst Halo': renderSunburst,
+      'Dot Constellation': renderDotConstellation,
+      'Floral Arch': renderFloralArch,
+      'Peacock Eye': renderPeacockEye,
+      'Petal-and-Dot Band': renderPetalDotBand
+    };
+
+    function renderGoldDetails(p) {
+      if (p.mode !== 'color' || !p.goldEnabled) return '';
+      const m = bandMetrics(p);
+      let rings = '<circle cx="' + p.cx + '" cy="' + p.cy + '" r="' + fmt(Math.max(1, p.outerRadius - 1.5)) + '" fill="none" stroke="url(#' + p.mode + '-gold)" stroke-width="2"/>';
+      if (p.innerRadius > 2) rings += '<circle cx="' + p.cx + '" cy="' + p.cy + '" r="' + fmt(p.innerRadius + 1.5) + '" fill="none" stroke="url(#' + p.mode + '-gold)" stroke-width="1.4"/>';
+      rings += repeated(p, 1.5, function () { return '<circle cx="' + p.cx + '" cy="' + fmt(p.cy - m.mid) + '" r="' + fmt(clamp(m.width * 0.045, 1.3, 3)) + '" fill="url(#' + p.mode + '-gold)"/>'; });
+      return rings;
+    }
+
+    function buildSvgContent(mode) {
+      const cx = 500; const cy = 500; const geometry = computeGeometry();
+      const title = mode === 'pencil' ? 'Pencil guide for the current ten-ring mandala' : 'Colored masterpiece for the current ten-ring mandala';
+      let defs = '<defs>' +
+        '<linearGradient id="' + mode + '-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8F6425"/><stop offset="0.42" stop-color="#E3C66F"/><stop offset="0.72" stop-color="#B88935"/><stop offset="1" stop-color="#F0D990"/></linearGradient>' +
+        '<radialGradient id="' + mode + '-paper" cx="48%" cy="42%" r="68%"><stop offset="0" stop-color="#FFFCF5"/><stop offset="1" stop-color="#F4EBDD"/></radialGradient>';
+      geometry.forEach(function (g, index) { defs += '<clipPath id="' + mode + '-clip-' + index + '"><path d="' + annulusPath(cx, cy, g.innerRadius, g.outerRadius) + '" fill-rule="evenodd" clip-rule="evenodd"/></clipPath>'; });
+      defs += '</defs>';
+      let svg = '<title>' + title + '</title>' + defs + '<rect width="1000" height="1000" fill="' + (mode === 'pencil' ? 'url(#' + mode + '-paper)' : '#FFF8E8') + '"/>';
+      if (mode === 'pencil') {
+        svg += '<g opacity="0.2" stroke="#6F6A64" stroke-width="1" stroke-dasharray="8 8"><line x1="55" y1="500" x2="945" y2="500"/><line x1="500" y1="55" x2="500" y2="945"/></g>';
+      }
+      geometry.forEach(function (g, index) {
+        const ring = state.rings[index];
+        if (!ring.visible) return;
+        const p = { cx: cx, cy: cy, innerRadius: g.innerRadius, outerRadius: g.outerRadius, density: ring.density, rotation: ring.rotation, mode: mode, colors: { background: ring.background, foreground: ring.foreground, design: ring.design }, goldEnabled: ring.gold };
+        const band = annulusPath(cx, cy, g.innerRadius, g.outerRadius);
+        svg += '<g id="' + mode + '-ring-' + (index + 1) + '" data-pattern="' + ring.pattern.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '">';
+        svg += '<path d="' + band + '" fill="' + (mode === 'pencil' ? 'none' : ring.background) + '" fill-rule="evenodd" stroke="' + (mode === 'pencil' ? '#5A5652' : ring.foreground) + '" stroke-width="' + (mode === 'pencil' ? '1.35' : '1.2') + '"/>';
+        svg += '<g clip-path="url(#' + mode + '-clip-' + index + ')">' + RENDERERS[ring.pattern](p) + renderGoldDetails(p) + '</g></g>';
+      });
+      svg += '<circle cx="500" cy="500" r="430" fill="none" stroke="' + (mode === 'pencil' ? '#4D4A47' : 'url(#' + mode + '-gold)') + '" stroke-width="2"/>';
+      return svg;
+    }
+
+    function renderPreviews() {
+      document.getElementById('pencilPreview').innerHTML = buildSvgContent('pencil');
+      document.getElementById('colorPreview').innerHTML = buildSvgContent('color');
+      saveState();
+    }
+
+    function syncRingControls(index) {
+      const ring = state.rings[index];
+      const panel = document.getElementById('ring-panel-' + index);
+      if (!panel) return;
+      panel.querySelector('[data-field="pattern"]').value = ring.pattern;
+      ['background', 'foreground', 'design'].forEach(function (field) {
+        panel.querySelector('[data-color="' + field + '"]').value = ring[field];
+        panel.querySelector('[data-hex="' + field + '"]').value = ring[field];
+        document.getElementById('ring-' + index + '-' + field + '-swatch').style.background = ring[field];
+        document.getElementById('ring-' + index + '-' + field + '-error').textContent = '';
+      });
+      panel.querySelector('[data-field="visible"]').checked = ring.visible;
+      panel.querySelector('[data-field="gold"]').checked = ring.gold;
+      ['width', 'density', 'rotation'].forEach(function (field) {
+        panel.querySelector('[data-field="' + field + '"]').value = ring[field];
+        document.getElementById('ring-' + index + '-' + field + '-output').textContent = ring[field] + (field === 'rotation' ? '°' : '');
+      });
+    }
+    function syncAllControls() { state.rings.forEach(function (_, index) { syncRingControls(index); }); }
+
+    function selectRing(index) {
+      state.selectedRing = clamp(index, 0, 9);
+      document.querySelectorAll('[data-ring-tab]').forEach(function (tab) {
+        const active = Number(tab.dataset.ringTab) === state.selectedRing;
+        tab.setAttribute('aria-selected', String(active));
+      });
+      document.querySelectorAll('.ring-panel').forEach(function (panel, i) { panel.hidden = i !== state.selectedRing; });
+      saveState();
+    }
+
+    function showStatus(message, isError) {
+      const el = document.getElementById('status');
+      el.textContent = message;
+      el.classList.toggle('error', Boolean(isError));
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(function () { el.textContent = ''; el.classList.remove('error'); }, 6000);
+    }
+
+    const PRESETS = {
+      'modern-boho': {
+        patterns: ['Center Seed','Petite Petals','Rounded Scallops','Lotus Petals','Teardrop Paisleys','Dotted Arches','Leaf Fronds','Diamond Chain','Lace / Mehndi Band','Sunburst Halo'],
+        palette: ['#F6E8D0','#6E3E35','#C88C91','#E7B7AE','#734E45','#F8E7D2','#EFF0DE','#5E745B','#B88A37','#A8C0B5','#345E5B','#F1E3CC','#C76F55','#5E3330','#F4D6B7']
+      },
+      'jewel-temple': {
+        patterns: ['Peacock Eye','Layered Lotus Petals','Diamond Chain','Floral Arch','Teardrop Paisleys','Mehndi Arches','Beaded Dots','Lotus Petals','Lace / Mehndi Band','Sunburst Halo'],
+        palette: ['#26364E','#E0BA5C','#7A345B','#376D69','#F0D17B','#26364E','#6D294E','#E7C063','#2E385A','#345D59','#D1A94E','#F4E7D1','#4C315F','#E3BD64','#28364F']
+      },
+      'soft-desert': {
+        patterns: ['Center Seed','Rounded Scallops','Petite Petals','Floral Arch','Lotus Petals','Dotted Arches','Dot Constellation','Leaf Fronds','Pointed Scallops','Sunburst Halo'],
+        palette: ['#FFF4E3','#9C6552','#D7A388','#F2DDC6','#A96552','#E7B5A4','#E8C7AC','#7F695B','#C88C78','#F6E8D2','#8A6C5D','#D9AA8C','#E1B0A3','#744F47','#F9EAD4']
+      },
+      'teal-terracotta': {
+        patterns: ['Center Seed','Chevron Band','Rounded Scallops','Teardrop Paisleys','Diamond Chain','Dotted Arches','Leaf Fronds','Peacock Eye','Lace / Mehndi Band','Sunburst Halo'],
+        palette: ['#F5E7CF','#3E7773','#C66C4F','#B5C9BA','#315E5C','#E8C486','#D27B5D','#5A302C','#F2D8B5','#6F9890','#1E5052','#C79A49','#E9C2A8','#3B716F','#7F3F35']
+      },
+      'plum-gold': {
+        patterns: ['Center Seed','Layered Lotus Petals','Beaded Dots','Floral Arch','Diamond Chain','Peacock Eye','Mehndi Arches','Petal-and-Dot Band','Lace / Mehndi Band','Sunburst Halo'],
+        palette: ['#F5E7D5','#69445B','#C5A04E','#D8B4B0','#754C68','#F5DEB6','#4C354F','#DBB75F','#EBD6C4','#886179','#F4DDAF','#A77E34','#E2C1B5','#5F3D55','#CEAA59']
+      },
+      'black-gold': {
+        patterns: ['Center Seed','Diamond Chain','Pointed Scallops','Peacock Eye','Chevron Band','Dotted Arches','Triangle Band','Floral Arch','Lace / Mehndi Band','Sunburst Halo'],
+        palette: ['#F7EEDB','#1E1B1A','#B88A37','#2A2623','#E2C16E','#F7EEDB','#D8BD7E','#24201E','#A6792E','#F5E6C2','#161515','#D5AF58','#332D28','#F9EFD8','#B88A37']
+      }
+    };
+
+    function applyPreset(name) {
+      const preset = PRESETS[name];
+      if (!preset) return;
+      state.rings = state.rings.map(function (ring, index) {
+        const offset = (index * 3) % preset.palette.length;
+        return Object.assign({}, ring, {
+          pattern: preset.patterns[index],
+          background: preset.palette[offset],
+          foreground: preset.palette[(offset + 1) % preset.palette.length],
+          design: preset.palette[(offset + 2) % preset.palette.length],
+          visible: true,
+          gold: true
+        });
+      });
+      syncAllControls(); renderPreviews(); showStatus('Applied the ' + name.replace(/-/g, ' ') + ' preset to all ten rings.');
+    }
+
+    function randomPattern(exclude) {
+      let next = PATTERNS[Math.floor(Math.random() * PATTERNS.length)];
+      while (next === exclude && PATTERNS.length > 1) next = PATTERNS[Math.floor(Math.random() * PATTERNS.length)];
+      return next;
+    }
+    function randomColor(exclude) {
+      let next = CURATED_COLORS[Math.floor(Math.random() * CURATED_COLORS.length)];
+      while (next === exclude && CURATED_COLORS.length > 1) next = CURATED_COLORS[Math.floor(Math.random() * CURATED_COLORS.length)];
+      return next;
+    }
+
+    function svgDocument(mode, size) {
+      return '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 1000 1000">' + buildSvgContent(mode) + '</svg>';
+    }
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url; anchor.download = filename; anchor.rel = 'noopener';
+      document.body.appendChild(anchor);
+      if ('download' in anchor) anchor.click(); else window.open(url, '_blank', 'noopener');
+      anchor.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 45000);
+    }
+    function exportPng(mode, filename) {
+      showStatus('Rendering the high-resolution ' + (mode === 'pencil' ? 'pencil' : 'masterpiece') + ' PNG…');
+      const source = svgDocument(mode, 2400);
+      const sourceUrl = URL.createObjectURL(new Blob([source], { type: 'image/svg+xml;charset=utf-8' }));
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement('canvas'); canvas.width = 2400; canvas.height = 2400;
+        const context = canvas.getContext('2d');
+        context.drawImage(image, 0, 0, 2400, 2400);
+        URL.revokeObjectURL(sourceUrl);
+        canvas.toBlob(function (blob) {
+          if (!blob) { showStatus('This browser could not finish the PNG. Try the SVG export instead.', true); return; }
+          triggerDownload(blob, filename); showStatus('Exported ' + filename + ' at 2400 × 2400 pixels.');
+        }, 'image/png');
+      };
+      image.onerror = function () { URL.revokeObjectURL(sourceUrl); showStatus('The PNG renderer could not read the SVG preview.', true); };
+      image.src = sourceUrl;
+    }
+    function exportBothSvg() {
+      const content = '<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1000" viewBox="0 0 2000 1000"><title>Pencil and colored versions of the current ten-ring mandala</title><svg x="0" y="0" width="1000" height="1000" viewBox="0 0 1000 1000">' + buildSvgContent('pencil') + '</svg><svg x="1000" y="0" width="1000" height="1000" viewBox="0 0 1000 1000">' + buildSvgContent('color') + '</svg></svg>';
+      triggerDownload(new Blob([content], { type: 'image/svg+xml;charset=utf-8' }), 'mandala-pencil-and-masterpiece.svg');
+      showStatus('Exported both editable vector previews in one SVG file.');
+    }
+    function exportJson() {
+      const payload = JSON.stringify({ app: 'Modern Boho / Indian Mandala Studio', version: 1, rings: state.rings }, null, 2);
+      triggerDownload(new Blob([payload], { type: 'application/json;charset=utf-8' }), 'mandala-configuration.json');
+      showStatus('Saved all ten ring settings to JSON.');
+    }
+    function importJson(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!parsed || !Array.isArray(parsed.rings) || parsed.rings.length !== 10 || !parsed.rings.every(isRingShape)) throw new Error('The file must contain exactly ten valid rings.');
+          const defaults = defaultRings();
+          state.rings = parsed.rings.map(function (ring, i) { return sanitizeRing(ring, defaults[i]); });
+          syncAllControls(); renderPreviews(); showStatus('Loaded all ten rings from ' + file.name + '.');
+        } catch (error) { showStatus('Could not load configuration: ' + error.message, true); }
+        document.getElementById('loadJson').value = '';
+      };
+      reader.onerror = function () { showStatus('The configuration file could not be read.', true); };
+      reader.readAsText(file);
+    }
+
+    function attachEvents() {
+      document.getElementById('ringTabs').addEventListener('click', function (event) {
+        const tab = event.target.closest('[data-ring-tab]'); if (!tab) return; selectRing(Number(tab.dataset.ringTab));
+      });
+      document.getElementById('ringPanels').addEventListener('input', function (event) {
+        const target = event.target; const index = Number(target.dataset.index); if (!Number.isInteger(index)) return;
+        if (target.dataset.color) {
+          const field = target.dataset.color; const value = normalizeHex(target.value); if (!value) return;
+          state.rings[index][field] = value;
+          document.querySelector('[data-index="' + index + '"][data-hex="' + field + '"]').value = value;
+          document.getElementById('ring-' + index + '-' + field + '-swatch').style.background = value;
+          document.getElementById('ring-' + index + '-' + field + '-error').textContent = '';
+          renderPreviews(); return;
+        }
+        if (target.dataset.hex) {
+          const field = target.dataset.hex; target.value = target.value.toUpperCase(); const value = normalizeHex(target.value);
+          const error = document.getElementById('ring-' + index + '-' + field + '-error');
+          if (!value) { target.setAttribute('aria-invalid', 'true'); error.textContent = 'Enter #RGB or #RRGGBB.'; return; }
+          target.removeAttribute('aria-invalid'); error.textContent = ''; state.rings[index][field] = value;
+          document.querySelector('[data-index="' + index + '"][data-color="' + field + '"]').value = value;
+          document.getElementById('ring-' + index + '-' + field + '-swatch').style.background = value;
+          renderPreviews(); return;
+        }
+        const field = target.dataset.field;
+        if (field === 'width' || field === 'density' || field === 'rotation') {
+          state.rings[index][field] = Number(target.value);
+          document.getElementById('ring-' + index + '-' + field + '-output').textContent = target.value + (field === 'rotation' ? '°' : '');
+          renderPreviews();
+        }
+      });
+      document.getElementById('ringPanels').addEventListener('change', function (event) {
+        const target = event.target; const index = Number(target.dataset.index); if (!Number.isInteger(index)) return;
+        const field = target.dataset.field;
+        if (field === 'pattern') { state.rings[index].pattern = target.value; renderPreviews(); }
+        else if (field === 'visible' || field === 'gold') { state.rings[index][field] = target.checked; renderPreviews(); }
+      });
+      document.getElementById('ringPanels').addEventListener('focusout', function (event) {
+        const target = event.target; if (!target.dataset.hex) return;
+        const index = Number(target.dataset.index); const field = target.dataset.hex; const value = normalizeHex(target.value);
+        if (value) { target.value = value; target.removeAttribute('aria-invalid'); }
+        else { target.value = state.rings[index][field]; target.removeAttribute('aria-invalid'); document.getElementById('ring-' + index + '-' + field + '-error').textContent = ''; }
+      });
+      document.getElementById('ringPanels').addEventListener('click', function (event) {
+        const copy = event.target.closest('[data-copy-ring]');
+        const paste = event.target.closest('[data-paste-ring]');
+        if (copy) {
+          copiedRing = clone(state.rings[Number(copy.dataset.copyRing)]);
+          document.querySelectorAll('[data-paste-ring]').forEach(function (button) { button.disabled = false; });
+          showStatus('Copied settings from ' + ringLabel(Number(copy.dataset.copyRing)) + '.');
+        }
+        if (paste && copiedRing) {
+          const index = Number(paste.dataset.pasteRing); state.rings[index] = clone(copiedRing); syncRingControls(index); renderPreviews(); showStatus('Pasted settings into ' + ringLabel(index) + '.');
+        }
+      });
+      document.getElementById('presetButtons').addEventListener('click', function (event) { const button = event.target.closest('[data-preset]'); if (button) applyPreset(button.dataset.preset); });
+      document.getElementById('randomPatterns').addEventListener('click', function () {
+        let previous = null; state.rings.forEach(function (ring) { ring.pattern = randomPattern(previous); previous = ring.pattern; }); syncAllControls(); renderPreviews(); showStatus('Randomized all patterns without identical adjacent rings.');
+      });
+      document.getElementById('randomColors').addEventListener('click', function () {
+        state.rings.forEach(function (ring) { ring.background = randomColor(null); ring.foreground = randomColor(ring.background); ring.design = randomColor(ring.foreground); }); syncAllControls(); renderPreviews(); showStatus('Randomized all ring colors from the curated palette.');
+      });
+      document.getElementById('resetRing').addEventListener('click', function () { state.rings[state.selectedRing] = defaultRings()[state.selectedRing]; syncRingControls(state.selectedRing); renderPreviews(); showStatus('Reset ' + ringLabel(state.selectedRing) + ' to its original design.'); });
+      document.getElementById('resetAll').addEventListener('click', function () { state.rings = defaultRings(); syncAllControls(); renderPreviews(); showStatus('Reset the complete ten-ring mandala.'); });
+      document.getElementById('resetSaved').addEventListener('click', function () { try { localStorage.removeItem(STORAGE_KEY); } catch (error) {} state.rings = defaultRings(); state.selectedRing = 0; syncAllControls(); selectRing(0); renderPreviews(); showStatus('Cleared the saved design and restored the original mandala.'); });
+      document.getElementById('exportPencil').addEventListener('click', function () { exportPng('pencil', 'mandala-pencil-2400.png'); });
+      document.getElementById('exportColor').addEventListener('click', function () { exportPng('color', 'mandala-masterpiece-2400.png'); });
+      document.getElementById('exportSvg').addEventListener('click', exportBothSvg);
+      document.getElementById('saveJson').addEventListener('click', exportJson);
+      document.getElementById('loadJson').addEventListener('change', function (event) { importJson(event.target.files && event.target.files[0]); });
+    }
+
+    buildEditor();
+    attachEvents();
+    renderPreviews();
+  </script>
+</body>
+</html>
