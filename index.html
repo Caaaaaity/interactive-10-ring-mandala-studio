@@ -1,1466 +1,9 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7eddd">
-  <title>Modern Boho / Indian Mandala Studio</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ivory: #fbf5e9;
-      --paper: #fffaf0;
-      --sand: #ead7b7;
-      --gold: #b88a37;
-      --gold-light: #dcc17a;
-      --ink: #49362f;
-      --muted: #7c675c;
-      --rose: #c88c91;
-      --sage: #879b7b;
-      --teal: #3f7e7a;
-      --terracotta: #b96345;
-      --plum: #70475f;
-      --navy: #28364f;
-      --line: rgba(154, 112, 54, 0.35);
-      --shadow: 0 16px 38px rgba(91, 62, 43, 0.11);
-      --radius: 22px;
-    }
-
-    * { box-sizing: border-box; }
-    html { min-width: 320px; scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-width: 320px;
-      overflow-x: hidden;
-      background:
-        radial-gradient(circle at 14% 5%, rgba(200, 140, 145, 0.12), transparent 24rem),
-        radial-gradient(circle at 92% 20%, rgba(63, 126, 122, 0.10), transparent 28rem),
-        repeating-linear-gradient(0deg, rgba(113, 75, 47, 0.018) 0, rgba(113, 75, 47, 0.018) 1px, transparent 1px, transparent 5px),
-        var(--ivory);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      padding: max(18px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-    }
-
-    button, input, select { font: inherit; }
-    button, select, input[type="color"], input[type="range"], input[type="checkbox"], label { touch-action: manipulation; }
-    button, select, input[type="text"], input[type="file"] { min-height: 44px; }
-    button:focus-visible, select:focus-visible, input:focus-visible {
-      outline: 3px solid rgba(63, 126, 122, 0.42);
-      outline-offset: 2px;
-    }
-
-    .page-shell { width: min(1480px, 100%); margin: 0 auto; }
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: clamp(24px, 5vw, 54px);
-      border: 1px solid var(--line);
-      border-radius: 30px;
-      background: linear-gradient(135deg, rgba(255, 250, 240, 0.97), rgba(244, 226, 203, 0.92));
-      box-shadow: var(--shadow);
-      text-align: center;
-    }
-    .hero::before, .hero::after {
-      content: "âˆ";
-      position: absolute;
-      color: rgba(184, 138, 55, 0.22);
-      font-size: clamp(90px, 16vw, 210px);
-      line-height: 1;
-      pointer-events: none;
-    }
-    .hero::before { left: -0.15em; top: -0.24em; }
-    .hero::after { right: -0.15em; bottom: -0.42em; transform: rotate(22deg); }
-    .eyebrow { margin: 0 0 9px; color: var(--gold); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
-    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
-    h1 { position: relative; margin: 0; font-size: clamp(2rem, 6vw, 4.45rem); letter-spacing: -0.03em; }
-    .subtitle { position: relative; max-width: 760px; margin: 12px auto 0; color: var(--muted); font-size: clamp(0.98rem, 2vw, 1.16rem); line-height: 1.6; }
-    .hero-divider { width: 150px; height: 18px; margin: 18px auto 0; color: var(--gold); }
-
-    .section { margin-top: 24px; }
-    .panel {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(255, 250, 240, 0.92);
-      box-shadow: var(--shadow);
-    }
-    .section-heading { margin: 0 0 6px; font-size: clamp(1.45rem, 3vw, 2.15rem); }
-    .section-copy { margin: 0; color: var(--muted); line-height: 1.5; }
-
-    .toolbar { padding: 20px; }
-    .toolbar-group + .toolbar-group { margin-top: 17px; padding-top: 17px; border-top: 1px solid var(--line); }
-    .toolbar-label { display: block; margin-bottom: 9px; color: var(--muted); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase; }
-    .button-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    button, .file-button {
-      appearance: none;
-      -webkit-appearance: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 10px 15px;
-      border: 1px solid rgba(154, 112, 54, 0.48);
-      border-radius: 999px;
-      background: #fffaf0;
-      color: var(--ink);
-      cursor: pointer;
-      font-weight: 700;
-      line-height: 1.2;
-      text-align: center;
-      box-shadow: 0 3px 10px rgba(91, 62, 43, 0.06);
-    }
-    button:hover { background: #f6ead8; }
-    button:active { transform: translateY(1px); }
-    button.primary { border-color: #8e672c; background: linear-gradient(135deg, #c7a354, #a77a2f); color: #fffdf7; }
-    button.primary:hover { background: linear-gradient(135deg, #b99342, #926624); }
-    button.danger { border-color: rgba(152, 74, 57, 0.38); color: #8c483b; }
-    button:disabled { cursor: not-allowed; opacity: 0.48; }
-
-    .preview-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
-    .preview-card { min-width: 0; padding: clamp(14px, 2.3vw, 25px); }
-    .preview-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-    .preview-title { margin: 0; font-size: clamp(1.25rem, 3vw, 1.8rem); }
-    .preview-kicker { color: var(--gold); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
-    .preview-surface {
-      width: 100%;
-      overflow: hidden;
-      border: 1px solid rgba(154, 112, 54, 0.28);
-      border-radius: 18px;
-      background: #fffaf0;
-      box-shadow: inset 0 0 45px rgba(130, 89, 55, 0.06);
-    }
-    .preview-surface svg { display: block; width: 100%; height: auto; aspect-ratio: 1; }
-    .preview-note { margin: 10px 3px 0; color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
-
-    .editor-shell { padding: clamp(16px, 3vw, 28px); }
-    .editor-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
-    .editor-header h2 { margin: 0 0 5px; }
-    .ring-tabs {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 9px;
-      margin: 0 0 18px;
-    }
-    .ring-tab { border-radius: 13px; padding: 8px 7px; font-size: 0.83rem; }
-    .ring-tab[aria-selected="true"] { border-color: #98712f; background: var(--ink); color: #fffaf0; box-shadow: 0 5px 14px rgba(73, 54, 47, 0.18); }
-
-    .ring-panel {
-      padding: clamp(16px, 3vw, 27px);
-      border: 1px solid rgba(154, 112, 54, 0.3);
-      border-radius: 18px;
-      background: linear-gradient(145deg, rgba(255,255,255,0.54), rgba(242,225,200,0.34));
-    }
-    .ring-panel[hidden] { display: none !important; }
-    .ring-panel-title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
-    .ring-panel-title h3 { margin: 0; font-size: clamp(1.25rem, 2.4vw, 1.65rem); }
-    .ring-number-medallion {
-      display: inline-grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      margin-right: 9px;
-      border: 1px solid var(--gold);
-      border-radius: 50%;
-      background: #fff8e9;
-      color: #8d672c;
-      font-family: Georgia, "Times New Roman", serif;
-      vertical-align: middle;
-    }
-    .control-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    .control-group { min-width: 0; }
-    .control-group.full { grid-column: 1 / -1; }
-    .control-label { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 8px; font-weight: 750; }
-    .control-value { color: var(--teal); font-size: 0.86rem; font-weight: 800; }
-    select, input[type="text"] {
-      width: 100%;
-      border: 1px solid rgba(125, 91, 52, 0.42);
-      border-radius: 12px;
-      background: #fffdf7;
-      color: var(--ink);
-      padding: 10px 12px;
-    }
-    select { padding-right: 34px; }
-    input[aria-invalid="true"] { border-color: #a24c42; box-shadow: 0 0 0 2px rgba(162,76,66,0.13); }
-    .color-control { display: grid; grid-template-columns: 52px minmax(0, 1fr) 28px; gap: 9px; align-items: center; }
-    input[type="color"] {
-      width: 52px;
-      height: 44px;
-      padding: 3px;
-      border: 1px solid rgba(125, 91, 52, 0.42);
-      border-radius: 11px;
-      background: #fffdf7;
-      cursor: pointer;
-    }
-    .swatch { width: 28px; height: 28px; border: 1px solid rgba(73,54,47,0.32); border-radius: 50%; box-shadow: inset 0 0 0 3px rgba(255,255,255,0.55); }
-    .field-error { min-height: 1.25em; margin: 5px 0 0; color: #94483d; font-size: 0.78rem; }
-    input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--teal); cursor: pointer; }
-
-    .toggle-row { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .toggle {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-height: 50px;
-      padding: 8px 12px;
-      border: 1px solid rgba(154,112,54,0.3);
-      border-radius: 13px;
-      background: rgba(255, 250, 240, 0.7);
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .toggle input { width: 24px; height: 24px; margin: 0; accent-color: var(--teal); }
-    .copy-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
-
-    .export-panel { padding: 20px; }
-    .export-grid { display: flex; flex-wrap: wrap; gap: 10px; }
-    .file-button { position: relative; overflow: hidden; }
-    .file-button input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
-    .status {
-      min-height: 1.4em;
-      margin: 13px 2px 0;
-      color: var(--teal);
-      font-weight: 700;
-      line-height: 1.4;
-    }
-    .status.error { color: #94483d; }
-    .footer { padding: 25px 12px 8px; color: var(--muted); text-align: center; font-size: 0.83rem; line-height: 1.6; }
-
-    @media (min-width: 620px) {
-      .ring-tabs { grid-template-columns: repeat(10, minmax(0, 1fr)); }
-      .ring-tab { font-size: 0.76rem; }
-      .control-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .toggle-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (min-width: 1200px) {
-      .preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .ring-tab { font-size: 0.82rem; }
-      .control-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-    @media (max-width: 460px) {
-      body { padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
-      .hero { border-radius: 22px; }
-      .button-row > button, .export-grid > button, .export-grid > .file-button { width: 100%; }
-      .preview-title-row { display: block; }
-      .preview-kicker { display: block; margin-top: 4px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
-    }
-  </style>
-</head>
-<body>
-  <main class="page-shell">
-    <header class="hero">
-      <p class="eyebrow">Ten-ring creative reference tool</p>
-      <h1>Modern Boho / Indian Mandala Studio</h1>
-      <p class="subtitle">Shape every concentric ring independently, compare a graphite guide with the finished color composition, and preserve or export the complete design.</p>
-      <svg class="hero-divider" viewBox="0 0 150 18" aria-hidden="true"><path d="M1 9h48m52 0h48M55 9c8-11 32-11 40 0-8 11-32 11-40 0Z" fill="none" stroke="currentColor"/><circle cx="75" cy="9" r="3" fill="currentColor"/></svg>
-    </header>
-
-    <section class="section panel toolbar" aria-label="Mandala presets and design actions">
-      <div class="toolbar-group">
-        <span class="toolbar-label">Complete design presets</span>
-        <div class="button-row" id="presetButtons">
-          <button type="button" data-preset="modern-boho">Modern Boho</button>
-          <button type="button" data-preset="jewel-temple">Jewel Temple</button>
-          <button type="button" data-preset="soft-desert">Soft Desert</button>
-          <button type="button" data-preset="teal-terracotta">Teal + Terracotta</button>
-          <button type="button" data-preset="plum-gold">Plum + Gold</button>
-          <button type="button" data-preset="black-gold">Black + Gold</button>
-        </div>
-      </div>
-      <div class="toolbar-group">
-        <span class="toolbar-label">Creative actions</span>
-        <div class="button-row">
-          <button type="button" id="randomPatterns">Randomize Patterns</button>
-          <button type="button" id="randomColors">Randomize Colors</button>
-          <button type="button" id="resetRing">Reset Current Ring</button>
-          <button type="button" id="resetAll" class="danger">Reset Entire Mandala</button>
-          <button type="button" id="resetSaved" class="danger">Reset Saved Design</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="section preview-grid" aria-label="Live mandala previews">
-      <article class="panel preview-card">
-        <div class="preview-title-row">
-          <h2 class="preview-title">Basic Pencil Item</h2>
-          <span class="preview-kicker">Graphite guide</span>
-        </div>
-        <div class="preview-surface">
-          <svg id="pencilPreview" viewBox="0 0 1000 1000" role="img" aria-label="Black-and-white pencil mandala preview"></svg>
-        </div>
-        <p class="preview-note">The exact ten-ring geometry with clean graphite construction lines and no color or gold.</p>
-      </article>
-
-      <article class="panel preview-card">
-        <div class="preview-title-row">
-          <h2 class="preview-title">Complete Colored Masterpiece</h2>
-          <span class="preview-kicker">Color + filigree</span>
-        </div>
-        <div class="preview-surface">
-          <svg id="colorPreview" viewBox="0 0 1000 1000" role="img" aria-label="Full-color ten-ring mandala preview"></svg>
-        </div>
-        <p class="preview-note">The same pattern layout finished in each ringâ€™s three chosen colors and optional gold details.</p>
-      </article>
-    </section>
-
-    <section class="section panel editor-shell" id="editorSection">
-      <div class="editor-header">
-        <div>
-          <h2 class="section-heading">Edit Each Concentric Ring</h2>
-          <p class="section-copy">Choose any numbered ring; every setting changes only that band in both live previews.</p>
-        </div>
-      </div>
-      <div class="ring-tabs" id="ringTabs" role="tablist" aria-label="Select a concentric ring"></div>
-      <div id="ringPanels"></div>
-    </section>
-
-    <section class="section panel export-panel" aria-labelledby="exportHeading">
-      <h2 class="section-heading" id="exportHeading">Save, Load &amp; Export</h2>
-      <p class="section-copy" style="margin-bottom:14px">PNG files render at 2400 Ã— 2400 pixels. SVG and JSON preserve the complete editable structure.</p>
-      <div class="export-grid">
-        <button type="button" class="primary" id="exportPencil">Export Pencil PNG</button>
-        <button type="button" class="primary" id="exportColor">Export Masterpiece PNG</button>
-        <button type="button" id="exportSvg">Export Both as SVG</button>
-        <button type="button" id="saveJson">Save Configuration JSON</button>
-        <label class="file-button">Load Configuration JSON<input id="loadJson" type="file" accept="application/json,.json" aria-label="Load Configuration JSON"></label>
-      </div>
-      <p class="status" id="status" role="status" aria-live="polite"></p>
-    </section>
-
-    <footer class="footer">Self-contained and offline-ready. Your current design is saved in this browser after every change.</footer>
-  </main>
-
-  <script>
-    'use strict';
-
-    const PATTERNS = [
-      'Eight-Petal Lotus Center', 'Twelve-Petal Daisy Center', 'Layered Gardenia Rosette',
-      'Double Lotus Crown', 'Scalloped Petal Halo', 'Pointed Leaf Halo',
-      'Fan-Petal Sunburst', 'Nested Teardrop Crown', 'Daisy Vine Garland',
-      'Jasmine Leaf Garland', 'Marigold Bead Garland', 'Henna Rose Garland',
-      'Paisley Leaf Garland', 'Mango Paisley Lace', 'Spiral Paisley Border',
-      'Bridal Mehndi Arch', 'Beaded Henna Scallops', 'Shell Fan Lace',
-      'Heart-Petal Lace', 'Stippled Floral Lace', 'Woven Diamond Jaali',
-      'Chevron Petal Jaali', 'Temple Arch Lattice', 'Lotus Window Lattice',
-      'Peacock Feather Crown', 'Plume-Eye Garland', 'Rangoli Flame Crown',
-      'Mughal Floral Crown', 'Botanical Filigree Vine', 'Droplet Curl Fringe'
-    ];
-
-    const CURATED_COLORS = [
-      '#FFF8E8', '#F1E3CC', '#DFA07D', '#C98B8F', '#E2B6A7', '#D87863',
-      '#94A784', '#6F9488', '#437F7C', '#63A3A0', '#C69A3C', '#754C68',
-      '#3E466D', '#26364E', '#B88A37'
-    ];
-    const STORAGE_KEY = 'modern-boho-mandala-studio-v1';
-    const GOLD = '#B88A37';
-    let copiedRing = null;
-    let statusTimer = null;
-
-    function defaultRings() {
-      const rows = [
-        ['Eight-Petal Lotus Center', '#F6E8D0', '#6E3E35', '#C88C91', true, true, 38, 10, 0],
-        ['Scalloped Petal Halo', '#E7B7AE', '#734E45', '#F8E7D2', true, true, 34, 14, 0],
-        ['Double Lotus Crown', '#EFF0DE', '#5E745B', '#B88A37', true, true, 33, 16, 6],
-        ['Daisy Vine Garland', '#A8C0B5', '#345E5B', '#F1E3CC', true, true, 40, 16, 0],
-        ['Bridal Mehndi Arch', '#C76F55', '#5E3330', '#F4D6B7', true, true, 42, 14, 7],
-        ['Mango Paisley Lace', '#E9D5BC', '#774D68', '#B88A37', true, true, 34, 22, 0],
-        ['Mughal Floral Crown', '#849B7B', '#324E43', '#F5E6CC', true, true, 43, 18, 4],
-        ['Woven Diamond Jaali', '#4A8582', '#173F46', '#D7B566', true, true, 34, 24, 0],
-        ['Botanical Filigree Vine', '#5E496A', '#F1D4BC', '#CFAE62', true, true, 45, 20, 5],
-        ['Droplet Curl Fringe', '#2D3C55', '#E5BC63', '#F8E7D2', true, true, 51, 32, 0]
-      ];
-      return rows.map(function (r) {
-        return { pattern: r[0], background: r[1], foreground: r[2], design: r[3], visible: r[4], gold: r[5], width: r[6], density: r[7], rotation: r[8] };
-      });
-    }
-
-    function clone(value) { return JSON.parse(JSON.stringify(value)); }
-    function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
-    function normalizeHex(value) {
-      const clean = String(value || '').trim().toUpperCase();
-      if (/^#[0-9A-F]{6}$/.test(clean)) return clean;
-      if (/^#[0-9A-F]{3}$/.test(clean)) return '#' + clean.slice(1).split('').map(function (c) { return c + c; }).join('');
-      return null;
-    }
-    function isRingShape(ring) {
-      return ring && PATTERNS.indexOf(ring.pattern) >= 0 && normalizeHex(ring.background) && normalizeHex(ring.foreground) && normalizeHex(ring.design);
-    }
-    function sanitizeRing(ring, fallback) {
-      const base = clone(fallback);
-      if (!ring || typeof ring !== 'object') return base;
-      base.pattern = PATTERNS.indexOf(ring.pattern) >= 0 ? ring.pattern : base.pattern;
-      base.background = normalizeHex(ring.background) || base.background;
-      base.foreground = normalizeHex(ring.foreground) || base.foreground;
-      base.design = normalizeHex(ring.design) || base.design;
-      base.visible = ring.visible !== false;
-      base.gold = ring.gold !== false;
-      base.width = clamp(Number(ring.width) || base.width, 24, 56);
-      base.density = clamp(Math.round(Number(ring.density) || base.density), 6, 40);
-      base.rotation = clamp(Number(ring.rotation) || 0, -180, 180);
-      return base;
-    }
-    function readSavedState() {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        if (!parsed || !Array.isArray(parsed.rings) || parsed.rings.length !== 10) return null;
-        const defaults = defaultRings();
-        return {
-          selectedRing: clamp(Math.round(Number(parsed.selectedRing) || 0), 0, 9),
-          rings: parsed.rings.map(function (ring, i) { return sanitizeRing(ring, defaults[i]); })
-        };
-      } catch (error) { return null; }
-    }
-
-    const savedState = readSavedState();
-    const state = savedState || { selectedRing: 0, rings: defaultRings() };
-
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (error) { /* local persistence can be unavailable in private contexts */ }
-    }
-
-    function ringLabel(index) {
-      if (index === 0) return 'Ring 1 â€” Center';
-      if (index === 9) return 'Ring 10 â€” Outer';
-      return 'Ring ' + (index + 1);
-    }
-
-    function patternOptions(active) {
-      return PATTERNS.map(function (pattern) {
-        return '<option value="' + pattern.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"' + (pattern === active ? ' selected' : '') + '>' + pattern.replace(/&/g, '&amp;') + '</option>';
-      }).join('');
-    }
-
-    function colorControl(index, field, label, value) {
-      const id = 'ring-' + index + '-' + field;
-      return '<div class="control-group">' +
-        '<label class="control-label" for="' + id + '-hex">' + label + '</label>' +
-        '<div class="color-control">' +
-          '<input id="' + id + '-picker" type="color" value="' + value + '" data-index="' + index + '" data-color="' + field + '" aria-label="' + ringLabel(index) + ' ' + label + ' color picker">' +
-          '<input id="' + id + '-hex" type="text" value="' + value + '" inputmode="text" maxlength="7" spellcheck="false" data-index="' + index + '" data-hex="' + field + '" aria-describedby="' + id + '-error">' +
-          '<span class="swatch" id="' + id + '-swatch" style="background:' + value + '" aria-hidden="true"></span>' +
-        '</div>' +
-        '<p class="field-error" id="' + id + '-error" aria-live="polite"></p>' +
-      '</div>';
-    }
-
-    function buildEditor() {
-      const tabs = document.getElementById('ringTabs');
-      const panels = document.getElementById('ringPanels');
-      tabs.innerHTML = state.rings.map(function (_, index) {
-        return '<button type="button" class="ring-tab" id="ring-tab-' + index + '" role="tab" aria-controls="ring-panel-' + index + '" aria-selected="' + (index === state.selectedRing) + '" data-ring-tab="' + index + '">' + ringLabel(index) + '</button>';
-      }).join('');
-
-      panels.innerHTML = state.rings.map(function (ring, index) {
-        return '<section class="ring-panel" id="ring-panel-' + index + '" role="tabpanel" aria-labelledby="ring-tab-' + index + '"' + (index === state.selectedRing ? '' : ' hidden') + '>' +
-          '<div class="ring-panel-title"><h3><span class="ring-number-medallion">' + (index + 1) + '</span>' + ringLabel(index) + '</h3><span class="preview-kicker">Independent ring controls</span></div>' +
-          '<div class="control-grid">' +
-            '<div class="control-group full"><label class="control-label" for="ring-' + index + '-pattern">Pattern Selector</label><select id="ring-' + index + '-pattern" data-index="' + index + '" data-field="pattern">' + patternOptions(ring.pattern) + '</select></div>' +
-            colorControl(index, 'background', 'Background Color', ring.background) +
-            colorControl(index, 'foreground', 'Foreground Color', ring.foreground) +
-            colorControl(index, 'design', 'Design Color', ring.design) +
-            '<div class="control-group full toggle-row">' +
-              '<label class="toggle" for="ring-' + index + '-visible"><input id="ring-' + index + '-visible" type="checkbox" data-index="' + index + '" data-field="visible"' + (ring.visible ? ' checked' : '') + '>Show Ring</label>' +
-              '<label class="toggle" for="ring-' + index + '-gold"><input id="ring-' + index + '-gold" type="checkbox" data-index="' + index + '" data-field="gold"' + (ring.gold ? ' checked' : '') + '>Gold Filigree</label>' +
-            '</div>' +
-            '<div class="control-group"><label class="control-label" for="ring-' + index + '-width"><span>Ring Width</span><output class="control-value" id="ring-' + index + '-width-output">' + ring.width + '</output></label><input id="ring-' + index + '-width" type="range" min="24" max="56" step="1" value="' + ring.width + '" data-index="' + index + '" data-field="width"></div>' +
-            '<div class="control-group"><label class="control-label" for="ring-' + index + '-density"><span>Pattern Density</span><output class="control-value" id="ring-' + index + '-density-output">' + ring.density + '</output></label><input id="ring-' + index + '-density" type="range" min="6" max="40" step="1" value="' + ring.density + '" data-index="' + index + '" data-field="density"></div>' +
-            '<div class="control-group"><label class="control-label" for="ring-' + index + '-rotation"><span>Rotation</span><output class="control-value" id="ring-' + index + '-rotation-output">' + ring.rotation + 'Â°</output></label><input id="ring-' + index + '-rotation" type="range" min="-180" max="180" step="1" value="' + ring.rotation + '" data-index="' + index + '" data-field="rotation"></div>' +
-          '</div>' +
-          '<div class="copy-actions"><button type="button" data-copy-ring="' + index + '">Copy Ring Settings</button><button type="button" data-paste-ring="' + index + '"' + (copiedRing ? '' : ' disabled') + '>Paste to Ring</button></div>' +
-        '</section>';
-      }).join('');
-    }
-
-    function computeGeometry() {
-      const gap = 3.2;
-      const available = 426 - gap * 9;
-      const total = state.rings.reduce(function (sum, ring) { return sum + Number(ring.width); }, 0);
-      const scale = available / total;
-      let cursor = 0;
-      return state.rings.map(function (ring, index) {
-        if (index > 0) cursor += gap;
-        const innerRadius = index === 0 ? 0 : cursor;
-        const outerRadius = cursor + ring.width * scale;
-        cursor = outerRadius;
-        return { innerRadius: innerRadius, outerRadius: outerRadius };
-      });
-    }
-
-    function fmt(number) { return Number(number.toFixed(2)); }
-    function annulusPath(cx, cy, innerRadius, outerRadius) {
-      if (innerRadius <= 0) return 'M ' + fmt(cx - outerRadius) + ' ' + cy + ' a ' + fmt(outerRadius) + ' ' + fmt(outerRadius) + ' 0 1 0 ' + fmt(outerRadius * 2) + ' 0 a ' + fmt(outerRadius) + ' ' + fmt(outerRadius) + ' 0 1 0 ' + fmt(-outerRadius * 2) + ' 0';
-      return 'M ' + fmt(cx - outerRadius) + ' ' + cy + ' a ' + fmt(outerRadius) + ' ' + fmt(outerRadius) + ' 0 1 0 ' + fmt(outerRadius * 2) + ' 0 a ' + fmt(outerRadius) + ' ' + fmt(outerRadius) + ' 0 1 0 ' + fmt(-outerRadius * 2) + ' 0 M ' + fmt(cx - innerRadius) + ' ' + cy + ' a ' + fmt(innerRadius) + ' ' + fmt(innerRadius) + ' 0 1 1 ' + fmt(innerRadius * 2) + ' 0 a ' + fmt(innerRadius) + ' ' + fmt(innerRadius) + ' 0 1 1 ' + fmt(-innerRadius * 2) + ' 0';
-    }
-    function fillFor(p, name) { return p.mode === 'pencil' ? 'none' : p.colors[name]; }
-    function strokeFor(p, name) { return p.mode === 'pencil' ? '#4D4A47' : p.colors[name]; }
-    function lineWidth(p, strong) { return p.mode === 'pencil' ? (strong ? 2.05 : 1.35) : (strong ? 2.5 : 1.65); }
-    function repeated(p, countMultiplier, make) {
-      const metrics = bandMetrics(p);
-      const naturalCount = Math.max(6, (Math.PI * 2 * Math.max(metrics.mid, metrics.half)) / Math.max(8, metrics.width * 2.05));
-      const densityScale = 0.78 + p.density / 65;
-      const count = clamp(Math.round(naturalCount * (countMultiplier || 1) * densityScale), 6, 72);
-      let output = '';
-      for (let i = 0; i < count; i += 1) {
-        const angle = p.rotation + i * 360 / count;
-        output += '<g transform="rotate(' + fmt(angle) + ' ' + p.cx + ' ' + p.cy + ')">' + make(i, count, angle) + '</g>';
-      }
-      return output;
-    }
-    function bandMetrics(p) {
-      const width = p.outerRadius - p.innerRadius;
-      return { width: width, mid: (p.innerRadius + p.outerRadius) / 2, half: width / 2 };
-    }
-
-    function renderCenterSeed(p) {
-      const m = bandMetrics(p); const petalW = clamp(m.width * 0.22, 3, 16); const petalH = clamp(m.width * 0.46, 7, 30);
-      return '<circle cx="' + p.cx + '" cy="' + p.cy + '" r="' + fmt(Math.max(4, Math.min(p.outerRadius * 0.22, 15))) + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>' +
-        repeated(p, 0.65, function () { return '<ellipse cx="' + p.cx + '" cy="' + fmt(p.cy - m.mid) + '" rx="' + fmt(petalW) + '" ry="' + fmt(petalH) + '" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>'; });
-    }
-    function renderPetitePetals(p) {
-      const m = bandMetrics(p); const w = clamp(m.width * 0.22, 3, 12); const h = clamp(m.width * 0.38, 6, 22);
-      return repeated(p, 1, function () { return '<ellipse cx="' + p.cx + '" cy="' + fmt(p.cy - m.mid) + '" rx="' + fmt(w) + '" ry="' + fmt(h) + '" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/><circle cx="' + p.cx + '" cy="' + fmt(p.cy - m.mid) + '" r="' + fmt(Math.max(1.8, w * 0.22)) + '" fill="' + fillFor(p, 'design') + '"/>'; });
-    }
-    function renderRoundedScallops(p) {
-      const m = bandMetrics(p); const w = clamp(m.width * 0.44, 7, 24); const y = p.cy - m.mid; const rise = m.width * 0.42;
-      return repeated(p, 0.92, function () {
-        return '<path d="M ' + fmt(p.cx - w) + ' ' + fmt(y + rise * 0.7) + ' Q ' + fmt(p.cx - w * 0.76) + ' ' + fmt(y - rise * 0.35) + ' ' + p.cx + ' ' + fmt(y - rise) + ' Q ' + fmt(p.cx + w * 0.76) + ' ' + fmt(y - rise * 0.35) + ' ' + fmt(p.cx + w) + ' ' + fmt(y + rise * 0.7) + ' Q ' + p.cx + ' ' + fmt(y + rise * 0.18) + ' ' + fmt(p.cx - w) + ' ' + fmt(y + rise * 0.7) + 'Z" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>' +
-          '<path d="M ' + fmt(p.cx - w * 0.57) + ' ' + fmt(y + rise * 0.43) + ' Q ' + p.cx + ' ' + fmt(y - rise * 0.48) + ' ' + fmt(p.cx + w * 0.57) + ' ' + fmt(y + rise * 0.43) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>' +
-          '<circle cx="' + p.cx + '" cy="' + fmt(y - rise * 0.16) + '" r="' + fmt(clamp(m.width * 0.07, 1.5, 4)) + '" fill="' + fillFor(p, 'foreground') + '"/>';
-      });
-    }
-    function renderPointedScallops(p) {
-      const m = bandMetrics(p); const half = clamp(m.width * 0.34, 5, 20); const yO = p.cy - p.outerRadius; const yI = p.cy - p.innerRadius;
-      return repeated(p, 0.94, function () {
-        return '<path d="M ' + fmt(p.cx - half) + ' ' + fmt(yI) + ' C ' + fmt(p.cx - half * 0.72) + ' ' + fmt(yI - m.width * 0.42) + ' ' + fmt(p.cx - half * 0.22) + ' ' + fmt(yO + m.width * 0.28) + ' ' + p.cx + ' ' + fmt(yO) + ' C ' + fmt(p.cx + half * 0.22) + ' ' + fmt(yO + m.width * 0.28) + ' ' + fmt(p.cx + half * 0.72) + ' ' + fmt(yI - m.width * 0.42) + ' ' + fmt(p.cx + half) + ' ' + fmt(yI) + ' Q ' + p.cx + ' ' + fmt(yI - m.width * 0.2) + ' ' + fmt(p.cx - half) + ' ' + fmt(yI) + 'Z" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p, true) + '"/>' +
-          '<path d="M ' + p.cx + ' ' + fmt(yO + m.width * 0.16) + ' Q ' + fmt(p.cx - half * 0.14) + ' ' + fmt(yI - m.width * 0.38) + ' ' + p.cx + ' ' + fmt(yI - m.width * 0.12) + ' Q ' + fmt(p.cx + half * 0.14) + ' ' + fmt(yI - m.width * 0.38) + ' ' + p.cx + ' ' + fmt(yO + m.width * 0.16) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>' +
-          '<circle cx="' + p.cx + '" cy="' + fmt(yI - m.width * 0.08) + '" r="' + fmt(clamp(m.width * 0.055, 1.4, 3.4)) + '" fill="' + fillFor(p, 'design') + '"/>';
-      });
-    }
-    function renderLotusPetals(p) {
-      const m = bandMetrics(p); const half = clamp(m.width * 0.38, 6, 22); const baseY = p.cy - p.innerRadius - m.width * 0.07; const tipY = p.cy - p.outerRadius + 2;
-      return repeated(p, 1, function () { return '<path d="M ' + fmt(p.cx - half) + ' ' + fmt(baseY) + ' Q ' + fmt(p.cx - half * 0.55) + ' ' + fmt(tipY + m.width * 0.28) + ' ' + p.cx + ' ' + fmt(tipY) + ' Q ' + fmt(p.cx + half * 0.55) + ' ' + fmt(tipY + m.width * 0.28) + ' ' + fmt(p.cx + half) + ' ' + fmt(baseY) + ' Q ' + p.cx + ' ' + fmt(baseY - m.width * 0.22) + ' ' + fmt(p.cx - half) + ' ' + fmt(baseY) + 'Z" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p, true) + '"/>'; });
-    }
-    function renderLayeredLotusPetals(p) {
-      const m = bandMetrics(p); const half = clamp(m.width * 0.4, 6, 22); const baseY = p.cy - p.innerRadius; const tipY = p.cy - p.outerRadius + 1;
-      return repeated(p, 1, function (i) { const shift = i % 2 ? 0.78 : 0; return '<path d="M ' + fmt(p.cx - half) + ' ' + fmt(baseY) + ' Q ' + fmt(p.cx - half * 0.35) + ' ' + fmt(tipY + m.width * 0.32) + ' ' + p.cx + ' ' + fmt(tipY) + ' Q ' + fmt(p.cx + half * 0.35) + ' ' + fmt(tipY + m.width * 0.32) + ' ' + fmt(p.cx + half) + ' ' + fmt(baseY) + 'Z" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/><path d="M ' + fmt(p.cx - half * 0.62) + ' ' + fmt(baseY - m.width * 0.04) + ' Q ' + p.cx + ' ' + fmt(tipY + m.width * (0.34 + shift * 0.06)) + ' ' + fmt(p.cx + half * 0.62) + ' ' + fmt(baseY - m.width * 0.04) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p, true) + '"/>'; });
-    }
-    function renderPaisleys(p) {
-      const m = bandMetrics(p); const w = clamp(m.width * 0.34, 6, 20); const h = clamp(m.width * 0.72, 12, 39); const y = p.cy - m.mid;
-      return repeated(p, 0.68, function (i) {
-        const flip = i % 2 ? -1 : 1;
-        return '<g transform="translate(' + p.cx + ' ' + y + ') scale(' + flip + ' 1) translate(' + (-p.cx) + ' ' + (-y) + ')">' +
-          '<path d="M ' + p.cx + ' ' + fmt(y - h * 0.54) + ' C ' + fmt(p.cx + w * 1.05) + ' ' + fmt(y - h * 0.32) + ' ' + fmt(p.cx + w * 1.18) + ' ' + fmt(y + h * 0.32) + ' ' + fmt(p.cx + w * 0.12) + ' ' + fmt(y + h * 0.52) + ' C ' + fmt(p.cx - w * 0.75) + ' ' + fmt(y + h * 0.5) + ' ' + fmt(p.cx - w * 0.92) + ' ' + fmt(y - h * 0.02) + ' ' + fmt(p.cx - w * 0.14) + ' ' + fmt(y - h * 0.06) + ' C ' + fmt(p.cx + w * 0.36) + ' ' + fmt(y - h * 0.08) + ' ' + fmt(p.cx + w * 0.45) + ' ' + fmt(y - h * 0.34) + ' ' + p.cx + ' ' + fmt(y - h * 0.54) + 'Z" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p, true) + '"/>' +
-          '<path d="M ' + fmt(p.cx - w * 0.16) + ' ' + fmt(y + h * 0.29) + ' C ' + fmt(p.cx + w * 0.56) + ' ' + fmt(y + h * 0.2) + ' ' + fmt(p.cx + w * 0.58) + ' ' + fmt(y - h * 0.03) + ' ' + fmt(p.cx + w * 0.08) + ' ' + fmt(y - h * 0.02) + ' C ' + fmt(p.cx - w * 0.3) + ' ' + fmt(y - h * 0.02) + ' ' + fmt(p.cx - w * 0.24) + ' ' + fmt(y + h * 0.16) + ' ' + fmt(p.cx + w * 0.04) + ' ' + fmt(y + h * 0.14) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>' +
-          '<path d="M ' + fmt(p.cx - w * 0.34) + ' ' + fmt(y + h * 0.18) + ' q ' + fmt(w * 0.34) + ' ' + fmt(-h * 0.32) + ' ' + fmt(w * 0.67) + ' 0 q ' + fmt(-w * 0.32) + ' ' + fmt(h * 0.35) + ' ' + fmt(-w * 0.67) + ' 0Z" fill="' + fillFor(p, 'design') + '"/>' +
-          '<circle cx="' + fmt(p.cx + w * 0.04) + '" cy="' + fmt(y + h * 0.28) + '" r="' + fmt(Math.max(1.5, w * 0.12)) + '" fill="' + fillFor(p, 'design') + '"/>' +
-          '</g>';
-      });
-    }
-    function renderMehndiArches(p) {
-      const m = bandMetrics(p); const w = clamp(m.width * 0.45, 7, 24); const y = p.cy - m.mid;
-      return repeated(p, 0.78, function () {
-        const dot = clamp(m.width * 0.052, 1.3, 3.2);
-        return '<path d="M ' + fmt(p.cx - w) + ' ' + fmt(y + m.width * 0.34) + ' Q ' + p.cx + ' ' + fmt(y - m.width * 0.76) + ' ' + fmt(p.cx + w) + ' ' + fmt(y + m.width * 0.34) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>' +
-          '<path d="M ' + fmt(p.cx - w * 0.73) + ' ' + fmt(y + m.width * 0.28) + ' Q ' + p.cx + ' ' + fmt(y - m.width * 0.5) + ' ' + fmt(p.cx + w * 0.73) + ' ' + fmt(y + m.width * 0.28) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>' +
-          '<path d="M ' + p.cx + ' ' + fmt(y - m.width * 0.42) + ' C ' + fmt(p.cx - w * 0.24) + ' ' + fmt(y - m.width * 0.12) + ' ' + fmt(p.cx - w * 0.18) + ' ' + fmt(y + m.width * 0.2) + ' ' + p.cx + ' ' + fmt(y + m.width * 0.32) + ' C ' + fmt(p.cx + w * 0.18) + ' ' + fmt(y + m.width * 0.2) + ' ' + fmt(p.cx + w * 0.24) + ' ' + fmt(y - m.width * 0.12) + ' ' + p.cx + ' ' + fmt(y - m.width * 0.42) + 'Z" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>' +
-          '<path d="M ' + fmt(p.cx - w * 0.75) + ' ' + fmt(y + m.width * 0.2) + ' q ' + fmt(w * 0.15) + ' ' + fmt(-m.width * 0.25) + ' ' + fmt(w * 0.31) + ' 0 q ' + fmt(-w * 0.16) + ' ' + fmt(m.width * 0.27) + ' ' + fmt(-w * 0.31) + ' 0Z M ' + fmt(p.cx + w * 0.75) + ' ' + fmt(y + m.width * 0.2) + ' q ' + fmt(-w * 0.15) + ' ' + fmt(-m.width * 0.25) + ' ' + fmt(-w * 0.31) + ' 0 q ' + fmt(w * 0.16) + ' ' + fmt(m.width * 0.27) + ' ' + fmt(w * 0.31) + ' 0Z" fill="' + fillFor(p, 'foreground') + '"/>' +
-          '<circle cx="' + fmt(p.cx - w * 0.48) + '" cy="' + fmt(y - m.width * 0.28) + '" r="' + fmt(dot) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx + w * 0.48) + '" cy="' + fmt(y - m.width * 0.28) + '" r="' + fmt(dot) + '" fill="' + fillFor(p, 'design') + '"/>';
-      });
-    }
-    function renderDottedArches(p) {
-      const m = bandMetrics(p); const w = clamp(m.width * 0.43, 7, 23); const y = p.cy - m.mid;
-      return repeated(p, 0.9, function () { return '<path d="M ' + fmt(p.cx - w) + ' ' + fmt(y + m.width * 0.24) + ' Q ' + p.cx + ' ' + fmt(y - m.width * 0.6) + ' ' + fmt(p.cx + w) + ' ' + fmt(y + m.width * 0.24) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/><circle cx="' + p.cx + '" cy="' + fmt(y - m.width * 0.31) + '" r="' + fmt(clamp(m.width * 0.09, 2, 5)) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx - w * 0.72) + '" cy="' + fmt(y + m.width * 0.03) + '" r="' + fmt(clamp(m.width * 0.055, 1.4, 3.5)) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx + w * 0.72) + '" cy="' + fmt(y + m.width * 0.03) + '" r="' + fmt(clamp(m.width * 0.055, 1.4, 3.5)) + '" fill="' + fillFor(p, 'design') + '"/>'; });
-    }
-    function renderBeadedDots(p) {
-      const m = bandMetrics(p); const r = clamp(m.width * 0.2, 3, 10);
-      return repeated(p, 1.35, function (i) { const radius = i % 2 ? r * 0.56 : r; return '<circle cx="' + p.cx + '" cy="' + fmt(p.cy - m.mid) + '" r="' + fmt(radius) + '" fill="' + fillFor(p, i % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>'; });
-    }
-    function renderLeafFronds(p) {
-      const m = bandMetrics(p); const y = p.cy - m.mid; const h = clamp(m.width * 0.62, 10, 34); const w = clamp(m.width * 0.18, 3, 10);
-      return repeated(p, 0.78, function () { return '<path d="M ' + p.cx + ' ' + fmt(y + h * 0.55) + ' Q ' + fmt(p.cx - w * 0.45) + ' ' + y + ' ' + p.cx + ' ' + fmt(y - h * 0.55) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/><ellipse cx="' + fmt(p.cx - w * 0.58) + '" cy="' + fmt(y + h * 0.12) + '" rx="' + fmt(w * 0.75) + '" ry="' + fmt(h * 0.19) + '" transform="rotate(-35 ' + fmt(p.cx - w * 0.58) + ' ' + fmt(y + h * 0.12) + ')" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/><ellipse cx="' + fmt(p.cx + w * 0.58) + '" cy="' + fmt(y - h * 0.15) + '" rx="' + fmt(w * 0.75) + '" ry="' + fmt(h * 0.19) + '" transform="rotate(35 ' + fmt(p.cx + w * 0.58) + ' ' + fmt(y - h * 0.15) + ')" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>'; });
-    }
-    function renderDiamondChain(p) {
-      const m = bandMetrics(p); const w = clamp(m.width * 0.34, 5, 17); const y = p.cy - m.mid; const h = clamp(m.width * 0.42, 7, 23);
-      return repeated(p, 1.12, function () { return '<path d="M ' + p.cx + ' ' + fmt(y - h) + ' L ' + fmt(p.cx + w) + ' ' + y + ' L ' + p.cx + ' ' + fmt(y + h) + ' L ' + fmt(p.cx - w) + ' ' + y + 'Z" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p, true) + '"/><circle cx="' + p.cx + '" cy="' + y + '" r="' + fmt(Math.max(1.5, w * 0.16)) + '" fill="' + fillFor(p, 'design') + '"/>'; });
-    }
-    function renderTriangleBand(p) {
-      const m = bandMetrics(p); const half = clamp(m.width * 0.34, 5, 18); const outerY = p.cy - p.outerRadius + 2; const innerY = p.cy - p.innerRadius - 2;
-      return repeated(p, 1.1, function (i) { return '<path d="M ' + fmt(p.cx - half) + ' ' + innerY + ' L ' + p.cx + ' ' + (i % 2 ? innerY : outerY) + ' L ' + fmt(p.cx + half) + ' ' + innerY + 'Z" fill="' + fillFor(p, i % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>'; });
-    }
-    function renderChevronBand(p) {
-      const m = bandMetrics(p); const half = clamp(m.width * 0.36, 6, 20); const y = p.cy - m.mid; const rise = clamp(m.width * 0.32, 5, 16);
-      return repeated(p, 1, function () { return '<path d="M ' + fmt(p.cx - half) + ' ' + fmt(y + rise) + ' L ' + p.cx + ' ' + fmt(y - rise) + ' L ' + fmt(p.cx + half) + ' ' + fmt(y + rise) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '" stroke-linejoin="round"/><path d="M ' + fmt(p.cx - half * 0.72) + ' ' + fmt(y + rise) + ' L ' + p.cx + ' ' + fmt(y - rise * 0.28) + ' L ' + fmt(p.cx + half * 0.72) + ' ' + fmt(y + rise) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>'; });
-    }
-    function renderLaceBand(p) {
-      const m = bandMetrics(p); const w = clamp(m.width * 0.42, 7, 23); const y = p.cy - m.mid;
-      return repeated(p, 0.72, function () {
-        const dot = clamp(m.width * 0.05, 1.2, 3);
-        return '<path d="M ' + fmt(p.cx - w) + ' ' + fmt(y + m.width * 0.35) + ' Q ' + fmt(p.cx - w * 0.56) + ' ' + fmt(y - m.width * 0.52) + ' ' + p.cx + ' ' + fmt(y - m.width * 0.14) + ' Q ' + fmt(p.cx + w * 0.56) + ' ' + fmt(y - m.width * 0.52) + ' ' + fmt(p.cx + w) + ' ' + fmt(y + m.width * 0.35) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>' +
-          '<path d="M ' + fmt(p.cx - w * 0.78) + ' ' + fmt(y + m.width * 0.3) + ' Q ' + fmt(p.cx - w * 0.48) + ' ' + fmt(y - m.width * 0.26) + ' ' + p.cx + ' ' + fmt(y + m.width * 0.02) + ' Q ' + fmt(p.cx + w * 0.48) + ' ' + fmt(y - m.width * 0.26) + ' ' + fmt(p.cx + w * 0.78) + ' ' + fmt(y + m.width * 0.3) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>' +
-          '<path d="M ' + p.cx + ' ' + fmt(y - m.width * 0.12) + ' C ' + fmt(p.cx - w * 0.34) + ' ' + fmt(y + m.width * 0.14) + ' ' + fmt(p.cx - w * 0.22) + ' ' + fmt(y + m.width * 0.48) + ' ' + p.cx + ' ' + fmt(y + m.width * 0.52) + ' C ' + fmt(p.cx + w * 0.22) + ' ' + fmt(y + m.width * 0.48) + ' ' + fmt(p.cx + w * 0.34) + ' ' + fmt(y + m.width * 0.14) + ' ' + p.cx + ' ' + fmt(y - m.width * 0.12) + 'Z" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>' +
-          '<path d="M ' + fmt(p.cx - w * 0.62) + ' ' + fmt(y + m.width * 0.08) + ' q ' + fmt(w * 0.18) + ' ' + fmt(-m.width * 0.22) + ' ' + fmt(w * 0.35) + ' 0 q ' + fmt(-w * 0.17) + ' ' + fmt(m.width * 0.24) + ' ' + fmt(-w * 0.35) + ' 0Z M ' + fmt(p.cx + w * 0.62) + ' ' + fmt(y + m.width * 0.08) + ' q ' + fmt(-w * 0.18) + ' ' + fmt(-m.width * 0.22) + ' ' + fmt(-w * 0.35) + ' 0 q ' + fmt(w * 0.17) + ' ' + fmt(m.width * 0.24) + ' ' + fmt(w * 0.35) + ' 0Z" fill="' + fillFor(p, 'foreground') + '"/>' +
-          '<circle cx="' + fmt(p.cx - w * 0.86) + '" cy="' + fmt(y + m.width * 0.28) + '" r="' + fmt(dot) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx + w * 0.86) + '" cy="' + fmt(y + m.width * 0.28) + '" r="' + fmt(dot) + '" fill="' + fillFor(p, 'design') + '"/>';
-      });
-    }
-    function renderSunburst(p) {
-      const m = bandMetrics(p); const innerY = p.cy - p.innerRadius - 2; const outerY = p.cy - p.outerRadius + 1; const half = clamp(m.width * 0.15, 2.5, 8);
-      return repeated(p, 1.25, function (i) { return '<path d="M ' + fmt(p.cx - half) + ' ' + innerY + ' L ' + p.cx + ' ' + outerY + ' L ' + fmt(p.cx + half) + ' ' + innerY + 'Z" fill="' + fillFor(p, i % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>'; });
-    }
-    function renderDotConstellation(p) {
-      const m = bandMetrics(p); const r = clamp(m.width * 0.12, 2, 6); const y = p.cy - m.mid;
-      return repeated(p, 1.45, function (i) { const offset = i % 3 === 0 ? -m.width * 0.22 : (i % 3 === 1 ? m.width * 0.18 : 0); const rr = i % 3 === 2 ? r * 1.45 : r; return '<circle cx="' + p.cx + '" cy="' + fmt(y + offset) + '" r="' + fmt(rr) + '" fill="' + fillFor(p, i % 2 ? 'design' : 'foreground') + '"/><circle cx="' + fmt(p.cx + r * 2.4) + '" cy="' + fmt(y - offset * 0.5) + '" r="' + fmt(r * 0.48) + '" fill="' + fillFor(p, 'foreground') + '"/>'; });
-    }
-    function renderFloralArch(p) {
-      const m = bandMetrics(p); const w = clamp(m.width * 0.42, 7, 22); const y = p.cy - m.mid; const r = clamp(m.width * 0.105, 2, 5.5);
-      return repeated(p, 0.64, function () {
-        const bloomY = y - m.width * 0.28; let petals = '';
-        for (let k = 0; k < 5; k += 1) petals += '<ellipse cx="' + p.cx + '" cy="' + fmt(bloomY - r * 1.45) + '" rx="' + fmt(r * 0.78) + '" ry="' + fmt(r * 1.55) + '" transform="rotate(' + (k * 72) + ' ' + p.cx + ' ' + bloomY + ')" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
-        return '<path d="M ' + fmt(p.cx - w) + ' ' + fmt(y + m.width * 0.35) + ' C ' + fmt(p.cx - w * 0.62) + ' ' + fmt(y - m.width * 0.28) + ' ' + fmt(p.cx - w * 0.26) + ' ' + fmt(bloomY) + ' ' + p.cx + ' ' + bloomY + ' C ' + fmt(p.cx + w * 0.26) + ' ' + fmt(bloomY) + ' ' + fmt(p.cx + w * 0.62) + ' ' + fmt(y - m.width * 0.28) + ' ' + fmt(p.cx + w) + ' ' + fmt(y + m.width * 0.35) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>' +
-          '<path d="M ' + fmt(p.cx - w * 0.56) + ' ' + fmt(y - m.width * 0.02) + ' q ' + fmt(w * 0.17) + ' ' + fmt(-m.width * 0.3) + ' ' + fmt(w * 0.36) + ' ' + fmt(-m.width * 0.06) + ' q ' + fmt(-w * 0.2) + ' ' + fmt(m.width * 0.25) + ' ' + fmt(-w * 0.36) + ' ' + fmt(m.width * 0.06) + 'Z M ' + fmt(p.cx + w * 0.56) + ' ' + fmt(y - m.width * 0.02) + ' q ' + fmt(-w * 0.17) + ' ' + fmt(-m.width * 0.3) + ' ' + fmt(-w * 0.36) + ' ' + fmt(-m.width * 0.06) + ' q ' + fmt(w * 0.2) + ' ' + fmt(m.width * 0.25) + ' ' + fmt(w * 0.36) + ' ' + fmt(m.width * 0.06) + 'Z" fill="' + fillFor(p, 'foreground') + '"/>' + petals +
-          '<circle cx="' + p.cx + '" cy="' + bloomY + '" r="' + fmt(r * 0.68) + '" fill="' + fillFor(p, 'foreground') + '"/><circle cx="' + p.cx + '" cy="' + bloomY + '" r="' + fmt(r * 0.27) + '" fill="' + fillFor(p, 'design') + '"/>';
-      });
-    }
-    function renderPeacockEye(p) {
-      const m = bandMetrics(p); const y = p.cy - m.mid; const w = clamp(m.width * 0.3, 5, 16); const h = clamp(m.width * 0.55, 9, 30);
-      return repeated(p, 0.58, function () {
-        const eyeY = y + h * 0.06;
-        return '<path d="M ' + p.cx + ' ' + fmt(y - h) + ' C ' + fmt(p.cx + w * 1.42) + ' ' + fmt(y - h * 0.52) + ' ' + fmt(p.cx + w * 1.25) + ' ' + fmt(y + h * 0.62) + ' ' + p.cx + ' ' + fmt(y + h) + ' C ' + fmt(p.cx - w * 1.25) + ' ' + fmt(y + h * 0.62) + ' ' + fmt(p.cx - w * 1.42) + ' ' + fmt(y - h * 0.52) + ' ' + p.cx + ' ' + fmt(y - h) + 'Z" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p, true) + '"/>' +
-          '<path d="M ' + p.cx + ' ' + fmt(y - h * 0.82) + ' C ' + fmt(p.cx + w * 0.7) + ' ' + fmt(y - h * 0.34) + ' ' + fmt(p.cx + w * 0.72) + ' ' + fmt(y + h * 0.48) + ' ' + p.cx + ' ' + fmt(y + h * 0.72) + ' C ' + fmt(p.cx - w * 0.72) + ' ' + fmt(y + h * 0.48) + ' ' + fmt(p.cx - w * 0.7) + ' ' + fmt(y - h * 0.34) + ' ' + p.cx + ' ' + fmt(y - h * 0.82) + 'Z" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>' +
-          '<ellipse cx="' + p.cx + '" cy="' + fmt(eyeY) + '" rx="' + fmt(w * 0.55) + '" ry="' + fmt(h * 0.27) + '" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>' +
-          '<ellipse cx="' + p.cx + '" cy="' + fmt(eyeY) + '" rx="' + fmt(w * 0.3) + '" ry="' + fmt(h * 0.16) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + p.cx + '" cy="' + fmt(eyeY) + '" r="' + fmt(Math.max(1.5, w * 0.14)) + '" fill="' + fillFor(p, 'foreground') + '"/>' +
-          '<path d="M ' + fmt(p.cx - w * 0.82) + ' ' + fmt(y - h * 0.2) + ' L ' + fmt(p.cx - w * 1.18) + ' ' + fmt(y - h * 0.46) + ' M ' + fmt(p.cx + w * 0.82) + ' ' + fmt(y - h * 0.2) + ' L ' + fmt(p.cx + w * 1.18) + ' ' + fmt(y - h * 0.46) + ' M ' + fmt(p.cx - w * 0.78) + ' ' + fmt(y + h * 0.3) + ' L ' + fmt(p.cx - w * 1.12) + ' ' + fmt(y + h * 0.5) + ' M ' + fmt(p.cx + w * 0.78) + ' ' + fmt(y + h * 0.3) + ' L ' + fmt(p.cx + w * 1.12) + ' ' + fmt(y + h * 0.5) + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-      });
-    }
-    function renderPetalDotBand(p) {
-      const m = bandMetrics(p); const y = p.cy - m.mid; const w = clamp(m.width * 0.18, 3, 10); const h = clamp(m.width * 0.35, 6, 19);
-      return repeated(p, 1.12, function (i) { return i % 2 === 0 ? '<ellipse cx="' + p.cx + '" cy="' + y + '" rx="' + fmt(w) + '" ry="' + fmt(h) + '" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>' : '<circle cx="' + p.cx + '" cy="' + y + '" r="' + fmt(w * 0.72) + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>'; });
-    }
-
-    function renderMughalRoseRosette(p) {
-      const m = bandMetrics(p); const y = p.cy - m.mid; const r = clamp(m.width * 0.13, 2.5, 7); const petalH = clamp(m.width * 0.27, 5, 15);
-      return repeated(p, 0.42, function () {
-        let petals = '';
-        for (let k = 0; k < 8; k += 1) {
-          petals += '<ellipse cx="' + p.cx + '" cy="' + fmt(y - petalH * 0.76) + '" rx="' + fmt(r * 0.82) + '" ry="' + fmt(petalH) + '" transform="rotate(' + (k * 45) + ' ' + p.cx + ' ' + y + ')" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-        }
-        for (let k = 0; k < 5; k += 1) {
-          petals += '<ellipse cx="' + p.cx + '" cy="' + fmt(y - petalH * 0.42) + '" rx="' + fmt(r * 0.58) + '" ry="' + fmt(petalH * 0.57) + '" transform="rotate(' + (k * 72 + 18) + ' ' + p.cx + ' ' + y + ')" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
-        }
-        return petals +
-          '<circle cx="' + p.cx + '" cy="' + y + '" r="' + fmt(r * 0.92) + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>' +
-          '<circle cx="' + p.cx + '" cy="' + y + '" r="' + fmt(r * 0.36) + '" fill="' + fillFor(p, 'foreground') + '"/>' +
-          '<path d="M ' + fmt(p.cx - r * 2.7) + ' ' + fmt(y + petalH * 0.8) + ' Q ' + p.cx + ' ' + fmt(y + petalH * 1.35) + ' ' + fmt(p.cx + r * 2.7) + ' ' + fmt(y + petalH * 0.8) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
-      });
-    }
-
-    function renderJasmineVine(p) {
-      const m = bandMetrics(p); const y = p.cy - m.mid; const w = clamp(m.width * 0.43, 7, 23); const r = clamp(m.width * 0.09, 1.8, 5);
-      return repeated(p, 0.5, function (i) {
-        const bloomX = p.cx + (i % 2 ? -w * 0.14 : w * 0.14); const bloomY = y - m.width * 0.11; let petals = '';
-        for (let k = 0; k < 5; k += 1) {
-          petals += '<ellipse cx="' + bloomX + '" cy="' + fmt(bloomY - r * 1.7) + '" rx="' + fmt(r * 0.72) + '" ry="' + fmt(r * 1.75) + '" transform="rotate(' + (k * 72) + ' ' + bloomX + ' ' + bloomY + ')" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
-        }
-        return '<path d="M ' + fmt(p.cx - w) + ' ' + fmt(y + m.width * 0.28) + ' C ' + fmt(p.cx - w * 0.42) + ' ' + fmt(y - m.width * 0.42) + ' ' + fmt(p.cx + w * 0.3) + ' ' + fmt(y + m.width * 0.36) + ' ' + fmt(p.cx + w) + ' ' + fmt(y - m.width * 0.25) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>' +
-          '<path d="M ' + fmt(p.cx - w * 0.5) + ' ' + fmt(y - m.width * 0.04) + ' q ' + fmt(w * 0.2) + ' ' + fmt(-m.width * 0.38) + ' ' + fmt(w * 0.43) + ' ' + fmt(-m.width * 0.1) + ' q ' + fmt(-w * 0.23) + ' ' + fmt(m.width * 0.36) + ' ' + fmt(-w * 0.43) + ' ' + fmt(m.width * 0.1) + 'Z M ' + fmt(p.cx + w * 0.42) + ' ' + fmt(y + m.width * 0.08) + ' q ' + fmt(w * 0.19) + ' ' + fmt(m.width * 0.34) + ' ' + fmt(w * 0.4) + ' ' + fmt(m.width * 0.04) + ' q ' + fmt(-w * 0.21) + ' ' + fmt(-m.width * 0.33) + ' ' + fmt(-w * 0.4) + ' ' + fmt(-m.width * 0.04) + 'Z" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>' + petals +
-          '<circle cx="' + bloomX + '" cy="' + bloomY + '" r="' + fmt(r * 0.72) + '" fill="' + fillFor(p, 'foreground') + '"/><circle cx="' + bloomX + '" cy="' + bloomY + '" r="' + fmt(r * 0.26) + '" fill="' + fillFor(p, 'design') + '"/>';
-      });
-    }
-
-    function renderMarigoldGarland(p) {
-      const m = bandMetrics(p); const y = p.cy - m.mid; const r = clamp(m.width * 0.1, 2, 5.5); const petalH = clamp(m.width * 0.21, 4, 12); const w = clamp(m.width * 0.44, 7, 24);
-      return repeated(p, 0.46, function (i) {
-        let bloom = '';
-        for (let k = 0; k < 10; k += 1) bloom += '<ellipse cx="' + p.cx + '" cy="' + fmt(y - petalH * 0.66) + '" rx="' + fmt(r * 0.6) + '" ry="' + fmt(petalH) + '" transform="rotate(' + (k * 36) + ' ' + p.cx + ' ' + y + ')" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-        for (let k = 0; k < 8; k += 1) bloom += '<ellipse cx="' + p.cx + '" cy="' + fmt(y - petalH * 0.34) + '" rx="' + fmt(r * 0.44) + '" ry="' + fmt(petalH * 0.54) + '" transform="rotate(' + (k * 45 + 18) + ' ' + p.cx + ' ' + y + ')" fill="' + fillFor(p, 'design') + '"/>';
-        return '<path d="M ' + fmt(p.cx - w) + ' ' + fmt(y - m.width * 0.08) + ' Q ' + p.cx + ' ' + fmt(y + m.width * 0.58) + ' ' + fmt(p.cx + w) + ' ' + fmt(y - m.width * 0.08) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>' + bloom +
-          '<circle cx="' + p.cx + '" cy="' + y + '" r="' + fmt(r * 0.86) + '" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>' +
-          '<circle cx="' + p.cx + '" cy="' + y + '" r="' + fmt(r * 0.3) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + p.cx + '" cy="' + fmt(y + m.width * 0.42) + '" r="' + fmt(r * 0.45) + '" fill="' + fillFor(p, i % 2 ? 'design' : 'foreground') + '"/>';
-      });
-    }
-
-    function renderHibiscusBloom(p) {
-      const m = bandMetrics(p); const y = p.cy - m.mid; const r = clamp(m.width * 0.13, 2.5, 7); const petalH = clamp(m.width * 0.31, 6, 17); const w = clamp(m.width * 0.4, 7, 22);
-      return repeated(p, 0.38, function (i) {
-        let petals = '';
-        for (let k = 0; k < 5; k += 1) petals += '<path d="M ' + p.cx + ' ' + y + ' C ' + fmt(p.cx - r * 0.45) + ' ' + fmt(y - petalH * 0.34) + ' ' + fmt(p.cx - r * 1.35) + ' ' + fmt(y - petalH * 0.82) + ' ' + p.cx + ' ' + fmt(y - petalH) + ' C ' + fmt(p.cx + r * 1.35) + ' ' + fmt(y - petalH * 0.82) + ' ' + fmt(p.cx + r * 0.45) + ' ' + fmt(y - petalH * 0.34) + ' ' + p.cx + ' ' + y + 'Z" transform="rotate(' + (k * 72) + ' ' + p.cx + ' ' + y + ')" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-        const direction = i % 2 ? -1 : 1;
-        return petals + '<circle cx="' + p.cx + '" cy="' + y + '" r="' + fmt(r * 0.6) + '" fill="' + fillFor(p, 'design') + '"/>' +
-          '<path d="M ' + p.cx + ' ' + y + ' Q ' + fmt(p.cx + direction * w * 0.3) + ' ' + fmt(y - m.width * 0.12) + ' ' + fmt(p.cx + direction * w * 0.78) + ' ' + fmt(y - m.width * 0.34) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '" stroke-linecap="round"/>' +
-          '<circle cx="' + fmt(p.cx + direction * w * 0.88) + '" cy="' + fmt(y - m.width * 0.39) + '" r="' + fmt(r * 0.3) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx + direction * w * 0.68) + '" cy="' + fmt(y - m.width * 0.43) + '" r="' + fmt(r * 0.22) + '" fill="' + fillFor(p, 'design') + '"/>' +
-          '<path d="M ' + fmt(p.cx - w * 0.82) + ' ' + fmt(y + m.width * 0.32) + ' q ' + fmt(w * 0.32) + ' ' + fmt(-m.width * 0.4) + ' ' + fmt(w * 0.64) + ' ' + fmt(-m.width * 0.04) + ' q ' + fmt(-w * 0.33) + ' ' + fmt(m.width * 0.35) + ' ' + fmt(-w * 0.64) + ' ' + fmt(m.width * 0.04) + 'Z" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
-      });
-    }
-
-    function renderHennaVinework(p) {
-      const m = bandMetrics(p); const y = p.cy - m.mid; const w = clamp(m.width * 0.46, 8, 25); const h = m.width * 0.62;
-      return repeated(p, 0.52, function (i) {
-        const flip = i % 2 ? -1 : 1; let leaves = '';
-        [-0.24, 0.05, 0.32].forEach(function (position, leafIndex) {
-          const lx = p.cx + flip * w * (position + 0.08); const ly = y - h * position;
-          leaves += '<path d="M ' + lx + ' ' + ly + ' q ' + fmt(flip * w * 0.24) + ' ' + fmt(-h * 0.24) + ' ' + fmt(flip * w * 0.46) + ' ' + fmt(-h * 0.03) + ' q ' + fmt(-flip * w * 0.23) + ' ' + fmt(h * 0.25) + ' ' + fmt(-flip * w * 0.46) + ' ' + fmt(h * 0.03) + 'Z" fill="' + fillFor(p, leafIndex % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
-        });
-        return '<path d="M ' + fmt(p.cx - w) + ' ' + fmt(y + h * 0.48) + ' C ' + fmt(p.cx - w * 0.45) + ' ' + fmt(y - h * 0.54) + ' ' + fmt(p.cx + w * 0.35) + ' ' + fmt(y + h * 0.46) + ' ' + fmt(p.cx + w) + ' ' + fmt(y - h * 0.42) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '" stroke-linecap="round"/>' + leaves +
-          '<path d="M ' + fmt(p.cx + w * 0.72) + ' ' + fmt(y - h * 0.23) + ' c ' + fmt(w * 0.38) + ' ' + fmt(-h * 0.34) + ' ' + fmt(w * 0.55) + ' ' + fmt(h * 0.17) + ' ' + fmt(w * 0.2) + ' ' + fmt(h * 0.2) + ' c ' + fmt(-w * 0.25) + ' ' + fmt(h * 0.02) + ' ' + fmt(-w * 0.28) + ' ' + fmt(-h * 0.22) + ' ' + fmt(-w * 0.08) + ' ' + fmt(-h * 0.24) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>' +
-          '<circle cx="' + fmt(p.cx - w * 0.72) + '" cy="' + fmt(y - h * 0.34) + '" r="' + fmt(clamp(m.width * 0.045, 1.2, 2.8)) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx - w * 0.48) + '" cy="' + fmt(y - h * 0.43) + '" r="' + fmt(clamp(m.width * 0.035, 1, 2.2)) + '" fill="' + fillFor(p, 'foreground') + '"/>';
-      });
-    }
-
-    function renderBridalMehndiLace(p) {
-      const m = bandMetrics(p); const y = p.cy - m.mid; const w = clamp(m.width * 0.47, 8, 25); const dot = clamp(m.width * 0.045, 1.1, 2.8);
-      return repeated(p, 0.56, function () {
-        return '<path d="M ' + fmt(p.cx - w) + ' ' + fmt(y + m.width * 0.38) + ' Q ' + p.cx + ' ' + fmt(y - m.width * 0.78) + ' ' + fmt(p.cx + w) + ' ' + fmt(y + m.width * 0.38) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>' +
-          '<path d="M ' + fmt(p.cx - w * 0.78) + ' ' + fmt(y + m.width * 0.32) + ' Q ' + p.cx + ' ' + fmt(y - m.width * 0.51) + ' ' + fmt(p.cx + w * 0.78) + ' ' + fmt(y + m.width * 0.32) + ' M ' + fmt(p.cx - w * 0.56) + ' ' + fmt(y + m.width * 0.25) + ' Q ' + p.cx + ' ' + fmt(y - m.width * 0.29) + ' ' + fmt(p.cx + w * 0.56) + ' ' + fmt(y + m.width * 0.25) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>' +
-          '<path d="M ' + p.cx + ' ' + fmt(y - m.width * 0.34) + ' C ' + fmt(p.cx - w * 0.28) + ' ' + fmt(y - m.width * 0.02) + ' ' + fmt(p.cx - w * 0.2) + ' ' + fmt(y + m.width * 0.35) + ' ' + p.cx + ' ' + fmt(y + m.width * 0.46) + ' C ' + fmt(p.cx + w * 0.2) + ' ' + fmt(y + m.width * 0.35) + ' ' + fmt(p.cx + w * 0.28) + ' ' + fmt(y - m.width * 0.02) + ' ' + p.cx + ' ' + fmt(y - m.width * 0.34) + 'Z" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>' +
-          '<path d="M ' + fmt(p.cx - w * 0.12) + ' ' + fmt(y + m.width * 0.27) + ' C ' + fmt(p.cx + w * 0.25) + ' ' + fmt(y + m.width * 0.17) + ' ' + fmt(p.cx + w * 0.2) + ' ' + fmt(y - m.width * 0.08) + ' ' + p.cx + ' ' + fmt(y + m.width * 0.02) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>' +
-          '<path d="M ' + fmt(p.cx - w * 0.72) + ' ' + fmt(y + m.width * 0.19) + ' q ' + fmt(w * 0.16) + ' ' + fmt(-m.width * 0.25) + ' ' + fmt(w * 0.33) + ' 0 q ' + fmt(-w * 0.17) + ' ' + fmt(m.width * 0.27) + ' ' + fmt(-w * 0.33) + ' 0Z M ' + fmt(p.cx + w * 0.72) + ' ' + fmt(y + m.width * 0.19) + ' q ' + fmt(-w * 0.16) + ' ' + fmt(-m.width * 0.25) + ' ' + fmt(-w * 0.33) + ' 0 q ' + fmt(w * 0.17) + ' ' + fmt(m.width * 0.27) + ' ' + fmt(w * 0.33) + ' 0Z" fill="' + fillFor(p, 'foreground') + '"/>' +
-          '<circle cx="' + fmt(p.cx - w * 0.87) + '" cy="' + fmt(y + m.width * 0.28) + '" r="' + fmt(dot) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx + w * 0.87) + '" cy="' + fmt(y + m.width * 0.28) + '" r="' + fmt(dot) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + p.cx + '" cy="' + fmt(y + m.width * 0.56) + '" r="' + fmt(dot * 1.3) + '" fill="' + fillFor(p, 'foreground') + '"/>';
-      });
-    }
-
-    function renderMangoPaisleyGarland(p) {
-      const m = bandMetrics(p); const y = p.cy - m.mid; const w = clamp(m.width * 0.3, 5, 16); const h = clamp(m.width * 0.64, 11, 35); const bud = clamp(m.width * 0.055, 1.3, 3.2);
-      return repeated(p, 0.46, function (i) {
-        const flip = i % 2 ? -1 : 1;
-        return '<g transform="translate(' + p.cx + ' ' + y + ') scale(' + flip + ' 1) translate(' + (-p.cx) + ' ' + (-y) + ')">' +
-          '<path d="M ' + p.cx + ' ' + fmt(y - h * 0.58) + ' C ' + fmt(p.cx + w * 1.18) + ' ' + fmt(y - h * 0.34) + ' ' + fmt(p.cx + w * 1.4) + ' ' + fmt(y + h * 0.36) + ' ' + fmt(p.cx + w * 0.14) + ' ' + fmt(y + h * 0.57) + ' C ' + fmt(p.cx - w * 0.86) + ' ' + fmt(y + h * 0.48) + ' ' + fmt(p.cx - w * 0.94) + ' ' + fmt(y - h * 0.08) + ' ' + fmt(p.cx - w * 0.1) + ' ' + fmt(y - h * 0.05) + ' C ' + fmt(p.cx + w * 0.42) + ' ' + fmt(y - h * 0.03) + ' ' + fmt(p.cx + w * 0.5) + ' ' + fmt(y - h * 0.36) + ' ' + p.cx + ' ' + fmt(y - h * 0.58) + 'Z" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p, true) + '"/>' +
-          '<path d="M ' + fmt(p.cx - w * 0.2) + ' ' + fmt(y + h * 0.31) + ' C ' + fmt(p.cx + w * 0.7) + ' ' + fmt(y + h * 0.24) + ' ' + fmt(p.cx + w * 0.66) + ' ' + fmt(y - h * 0.08) + ' ' + fmt(p.cx + w * 0.07) + ' ' + fmt(y - h * 0.02) + ' C ' + fmt(p.cx - w * 0.34) + ' ' + fmt(y + h * 0.03) + ' ' + fmt(p.cx - w * 0.27) + ' ' + fmt(y + h * 0.23) + ' ' + fmt(p.cx + w * 0.06) + ' ' + fmt(y + h * 0.15) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>' +
-          '<path d="M ' + fmt(p.cx - w * 0.45) + ' ' + fmt(y + h * 0.08) + ' q ' + fmt(w * 0.42) + ' ' + fmt(-h * 0.3) + ' ' + fmt(w * 0.78) + ' ' + fmt(-h * 0.02) + ' q ' + fmt(-w * 0.37) + ' ' + fmt(h * 0.28) + ' ' + fmt(-w * 0.78) + ' ' + fmt(h * 0.02) + 'Z" fill="' + fillFor(p, 'design') + '"/>' +
-          '<circle cx="' + fmt(p.cx + w * 0.05) + '" cy="' + fmt(y + h * 0.33) + '" r="' + fmt(bud * 1.15) + '" fill="' + fillFor(p, 'design') + '"/>' +
-          '</g><path d="M ' + fmt(p.cx - w * 1.18) + ' ' + fmt(y + h * 0.48) + ' Q ' + p.cx + ' ' + fmt(y + h * 0.76) + ' ' + fmt(p.cx + w * 1.18) + ' ' + fmt(y + h * 0.48) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
-      });
-    }
-
-    function renderJaaliFlowerLattice(p) {
-      const m = bandMetrics(p); const y = p.cy - m.mid; const w = clamp(m.width * 0.34, 6, 18); const h = clamp(m.width * 0.43, 7, 23); const petal = clamp(m.width * 0.08, 1.6, 4.4);
-      return repeated(p, 0.66, function (i) {
-        let flower = '';
-        for (let k = 0; k < 4; k += 1) flower += '<ellipse cx="' + p.cx + '" cy="' + fmt(y - petal * 1.45) + '" rx="' + fmt(petal * 0.62) + '" ry="' + fmt(petal * 1.55) + '" transform="rotate(' + (k * 90) + ' ' + p.cx + ' ' + y + ')" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
-        return '<path d="M ' + p.cx + ' ' + fmt(y - h) + ' L ' + fmt(p.cx + w) + ' ' + y + ' L ' + p.cx + ' ' + fmt(y + h) + ' L ' + fmt(p.cx - w) + ' ' + y + 'Z" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>' +
-          '<path d="M ' + fmt(p.cx - w) + ' ' + y + ' L ' + fmt(p.cx + w) + ' ' + y + ' M ' + p.cx + ' ' + fmt(y - h) + ' L ' + p.cx + ' ' + fmt(y + h) + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>' + flower +
-          '<circle cx="' + p.cx + '" cy="' + y + '" r="' + fmt(petal * 0.6) + '" fill="' + fillFor(p, 'foreground') + '"/><circle cx="' + fmt(p.cx + w) + '" cy="' + y + '" r="' + fmt(petal * 0.38) + '" fill="' + fillFor(p, i % 2 ? 'design' : 'foreground') + '"/>';
-      });
-    }
-
-    function renderRangoliBlossom(p) {
-      const m = bandMetrics(p); const y = p.cy - m.mid; const r = clamp(m.width * 0.095, 1.8, 5.2); const outerH = clamp(m.width * 0.29, 5, 16); const w = clamp(m.width * 0.44, 7, 24);
-      return repeated(p, 0.4, function () {
-        let flower = '';
-        for (let k = 0; k < 8; k += 1) flower += '<path d="M ' + p.cx + ' ' + y + ' Q ' + fmt(p.cx - r * 0.9) + ' ' + fmt(y - outerH * 0.58) + ' ' + p.cx + ' ' + fmt(y - outerH) + ' Q ' + fmt(p.cx + r * 0.9) + ' ' + fmt(y - outerH * 0.58) + ' ' + p.cx + ' ' + y + 'Z" transform="rotate(' + (k * 45) + ' ' + p.cx + ' ' + y + ')" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-        for (let k = 0; k < 4; k += 1) flower += '<ellipse cx="' + p.cx + '" cy="' + fmt(y - outerH * 0.39) + '" rx="' + fmt(r * 0.5) + '" ry="' + fmt(outerH * 0.42) + '" transform="rotate(' + (k * 90 + 22.5) + ' ' + p.cx + ' ' + y + ')" fill="' + fillFor(p, 'design') + '"/>';
-        return flower + '<circle cx="' + p.cx + '" cy="' + y + '" r="' + fmt(r * 0.82) + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>' +
-          '<path d="M ' + fmt(p.cx - w) + ' ' + y + ' L ' + fmt(p.cx - w * 0.83) + ' ' + fmt(y - m.width * 0.12) + ' L ' + fmt(p.cx - w * 0.66) + ' ' + y + ' L ' + fmt(p.cx - w * 0.83) + ' ' + fmt(y + m.width * 0.12) + 'Z M ' + fmt(p.cx + w) + ' ' + y + ' L ' + fmt(p.cx + w * 0.83) + ' ' + fmt(y - m.width * 0.12) + ' L ' + fmt(p.cx + w * 0.66) + ' ' + y + ' L ' + fmt(p.cx + w * 0.83) + ' ' + fmt(y + m.width * 0.12) + 'Z" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>' +
-          '<circle cx="' + fmt(p.cx - w * 0.52) + '" cy="' + fmt(y - m.width * 0.3) + '" r="' + fmt(r * 0.32) + '" fill="' + fillFor(p, 'foreground') + '"/><circle cx="' + fmt(p.cx + w * 0.52) + '" cy="' + fmt(y + m.width * 0.3) + '" r="' + fmt(r * 0.32) + '" fill="' + fillFor(p, 'foreground') + '"/>';
-      });
-    }
-
-    function renderPeacockFeatherGarland(p) {
-      const m = bandMetrics(p); const y = p.cy - m.mid; const w = clamp(m.width * 0.27, 5, 15); const h = clamp(m.width * 0.64, 11, 35);
-      return repeated(p, 0.42, function (i) {
-        const direction = i % 2 ? -1 : 1;
-        return '<path d="M ' + p.cx + ' ' + fmt(y + h * 0.92) + ' Q ' + fmt(p.cx + direction * w * 0.16) + ' ' + fmt(y + h * 0.24) + ' ' + p.cx + ' ' + fmt(y - h * 0.86) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '" stroke-linecap="round"/>' +
-          '<path d="M ' + p.cx + ' ' + fmt(y - h) + ' C ' + fmt(p.cx + w * 1.38) + ' ' + fmt(y - h * 0.58) + ' ' + fmt(p.cx + w * 1.2) + ' ' + fmt(y + h * 0.5) + ' ' + p.cx + ' ' + fmt(y + h * 0.7) + ' C ' + fmt(p.cx - w * 1.2) + ' ' + fmt(y + h * 0.5) + ' ' + fmt(p.cx - w * 1.38) + ' ' + fmt(y - h * 0.58) + ' ' + p.cx + ' ' + fmt(y - h) + 'Z" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p, true) + '"/>' +
-          '<path d="M ' + p.cx + ' ' + fmt(y - h * 0.72) + ' C ' + fmt(p.cx + w * 0.74) + ' ' + fmt(y - h * 0.32) + ' ' + fmt(p.cx + w * 0.72) + ' ' + fmt(y + h * 0.4) + ' ' + p.cx + ' ' + fmt(y + h * 0.54) + ' C ' + fmt(p.cx - w * 0.72) + ' ' + fmt(y + h * 0.4) + ' ' + fmt(p.cx - w * 0.74) + ' ' + fmt(y - h * 0.32) + ' ' + p.cx + ' ' + fmt(y - h * 0.72) + 'Z" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>' +
-          '<ellipse cx="' + p.cx + '" cy="' + fmt(y + h * 0.02) + '" rx="' + fmt(w * 0.55) + '" ry="' + fmt(h * 0.24) + '" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/><ellipse cx="' + p.cx + '" cy="' + fmt(y + h * 0.02) + '" rx="' + fmt(w * 0.28) + '" ry="' + fmt(h * 0.13) + '" fill="' + fillFor(p, 'design') + '"/>' +
-          '<path d="M ' + fmt(p.cx - w * 0.72) + ' ' + fmt(y - h * 0.35) + ' L ' + fmt(p.cx - w * 1.16) + ' ' + fmt(y - h * 0.55) + ' M ' + fmt(p.cx + w * 0.72) + ' ' + fmt(y - h * 0.35) + ' L ' + fmt(p.cx + w * 1.16) + ' ' + fmt(y - h * 0.55) + ' M ' + fmt(p.cx - w * 0.72) + ' ' + fmt(y + h * 0.22) + ' L ' + fmt(p.cx - w * 1.08) + ' ' + fmt(y + h * 0.42) + ' M ' + fmt(p.cx + w * 0.72) + ' ' + fmt(y + h * 0.22) + ' L ' + fmt(p.cx + w * 1.08) + ' ' + fmt(y + h * 0.42) + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>' +
-          '<path d="M ' + fmt(p.cx - w * 1.05) + ' ' + fmt(y + h * 0.74) + ' Q ' + p.cx + ' ' + fmt(y + h * 1.12) + ' ' + fmt(p.cx + w * 1.05) + ' ' + fmt(y + h * 0.74) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
-      });
-    }
-
-    function renderReferenceRosette(p) {
-      const radius = Math.max(8, p.outerRadius - 2); let output = '';
-      const outerCount = clamp(Math.round(8 + p.density / 4), 10, 18);
-      const outerWidth = clamp(radius * 0.19, 4, 15); const outerStart = radius * 0.19; const outerTip = radius * 0.96;
-      for (let i = 0; i < outerCount; i += 1) {
-        const angle = p.rotation + i * 360 / outerCount;
-        output += '<g transform="rotate(' + fmt(angle) + ' ' + p.cx + ' ' + p.cy + ')">' +
-          '<path d="M ' + p.cx + ' ' + fmt(p.cy - outerStart) + ' C ' + fmt(p.cx - outerWidth) + ' ' + fmt(p.cy - radius * 0.43) + ' ' + fmt(p.cx - outerWidth * 0.72) + ' ' + fmt(p.cy - radius * 0.77) + ' ' + p.cx + ' ' + fmt(p.cy - outerTip) + ' C ' + fmt(p.cx + outerWidth * 0.72) + ' ' + fmt(p.cy - radius * 0.77) + ' ' + fmt(p.cx + outerWidth) + ' ' + fmt(p.cy - radius * 0.43) + ' ' + p.cx + ' ' + fmt(p.cy - outerStart) + 'Z" fill="' + fillFor(p, i % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>' +
-          '<path d="M ' + p.cx + ' ' + fmt(p.cy - radius * 0.27) + ' Q ' + fmt(p.cx - outerWidth * 0.42) + ' ' + fmt(p.cy - radius * 0.61) + ' ' + p.cx + ' ' + fmt(p.cy - radius * 0.83) + ' Q ' + fmt(p.cx + outerWidth * 0.42) + ' ' + fmt(p.cy - radius * 0.61) + ' ' + p.cx + ' ' + fmt(p.cy - radius * 0.27) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>' +
-        '</g>';
-      }
-      const innerCount = 8; const innerWidth = clamp(radius * 0.13, 3, 10);
-      for (let i = 0; i < innerCount; i += 1) {
-        const angle = p.rotation + 22.5 + i * 360 / innerCount;
-        output += '<g transform="rotate(' + fmt(angle) + ' ' + p.cx + ' ' + p.cy + ')"><path d="M ' + p.cx + ' ' + fmt(p.cy - radius * 0.08) + ' C ' + fmt(p.cx - innerWidth) + ' ' + fmt(p.cy - radius * 0.21) + ' ' + fmt(p.cx - innerWidth * 0.64) + ' ' + fmt(p.cy - radius * 0.42) + ' ' + p.cx + ' ' + fmt(p.cy - radius * 0.54) + ' C ' + fmt(p.cx + innerWidth * 0.64) + ' ' + fmt(p.cy - radius * 0.42) + ' ' + fmt(p.cx + innerWidth) + ' ' + fmt(p.cy - radius * 0.21) + ' ' + p.cx + ' ' + fmt(p.cy - radius * 0.08) + 'Z" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/></g>';
-      }
-      output += '<circle cx="' + p.cx + '" cy="' + p.cy + '" r="' + fmt(radius * 0.2) + '" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p, true) + '"/><circle cx="' + p.cx + '" cy="' + p.cy + '" r="' + fmt(radius * 0.08) + '" fill="' + fillFor(p, 'design') + '"/>';
-      return output;
-    }
-
-    function renderReferencePetalCrown(p, options) {
-      const o = options || {}; const m = bandMetrics(p); const outerY = p.cy - p.outerRadius + 1.5; const innerY = p.cy - p.innerRadius - 1.5; const length = Math.max(6, innerY - outerY);
-      return repeated(p, o.count || 0.58, function (i, count) {
-        const arc = Math.PI * 2 * Math.max(m.mid, m.half) / count; const half = clamp(arc * 0.53, m.width * 0.42, m.width * (o.wide ? 1.38 : 1.15));
-        const alternating = o.alternate && i % 2; const tipY = outerY + (alternating ? length * 0.13 : 0); const baseY = innerY; let outer = '';
-        if (o.style === 'rounded') {
-          outer = 'M ' + fmt(p.cx - half) + ' ' + baseY + ' C ' + fmt(p.cx - half * 0.96) + ' ' + fmt(baseY - length * 0.34) + ' ' + fmt(p.cx - half * 0.48) + ' ' + fmt(tipY + length * 0.05) + ' ' + p.cx + ' ' + tipY + ' C ' + fmt(p.cx + half * 0.48) + ' ' + fmt(tipY + length * 0.05) + ' ' + fmt(p.cx + half * 0.96) + ' ' + fmt(baseY - length * 0.34) + ' ' + fmt(p.cx + half) + ' ' + baseY + ' Q ' + p.cx + ' ' + fmt(baseY - length * 0.16) + ' ' + fmt(p.cx - half) + ' ' + baseY + 'Z';
-        } else if (o.style === 'flame') {
-          outer = 'M ' + fmt(p.cx - half) + ' ' + baseY + ' C ' + fmt(p.cx - half * 0.82) + ' ' + fmt(baseY - length * 0.46) + ' ' + fmt(p.cx - half * 0.12) + ' ' + fmt(tipY + length * 0.28) + ' ' + p.cx + ' ' + tipY + ' C ' + fmt(p.cx + half * 0.16) + ' ' + fmt(tipY + length * 0.35) + ' ' + fmt(p.cx + half * 0.9) + ' ' + fmt(baseY - length * 0.28) + ' ' + fmt(p.cx + half) + ' ' + baseY + ' Q ' + p.cx + ' ' + fmt(baseY - length * 0.12) + ' ' + fmt(p.cx - half) + ' ' + baseY + 'Z';
-        } else {
-          outer = 'M ' + fmt(p.cx - half) + ' ' + baseY + ' C ' + fmt(p.cx - half * 0.88) + ' ' + fmt(baseY - length * 0.36) + ' ' + fmt(p.cx - half * 0.38) + ' ' + fmt(tipY + length * 0.25) + ' ' + p.cx + ' ' + tipY + ' C ' + fmt(p.cx + half * 0.38) + ' ' + fmt(tipY + length * 0.25) + ' ' + fmt(p.cx + half * 0.88) + ' ' + fmt(baseY - length * 0.36) + ' ' + fmt(p.cx + half) + ' ' + baseY + ' Q ' + p.cx + ' ' + fmt(baseY - length * 0.2) + ' ' + fmt(p.cx - half) + ' ' + baseY + 'Z';
-        }
-        let motif = '<path d="' + outer + '" fill="' + fillFor(p, alternating ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '" stroke-linejoin="round"/>';
-        if ((o.layers || 2) >= 2) {
-          motif += '<path d="M ' + fmt(p.cx - half * 0.61) + ' ' + fmt(baseY - length * 0.08) + ' C ' + fmt(p.cx - half * 0.52) + ' ' + fmt(baseY - length * 0.38) + ' ' + fmt(p.cx - half * 0.2) + ' ' + fmt(tipY + length * 0.27) + ' ' + p.cx + ' ' + fmt(tipY + length * 0.14) + ' C ' + fmt(p.cx + half * 0.2) + ' ' + fmt(tipY + length * 0.27) + ' ' + fmt(p.cx + half * 0.52) + ' ' + fmt(baseY - length * 0.38) + ' ' + fmt(p.cx + half * 0.61) + ' ' + fmt(baseY - length * 0.08) + ' Q ' + p.cx + ' ' + fmt(baseY - length * 0.26) + ' ' + fmt(p.cx - half * 0.61) + ' ' + fmt(baseY - length * 0.08) + 'Z" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-        }
-        if ((o.layers || 2) >= 3) {
-          motif += '<path d="M ' + p.cx + ' ' + fmt(baseY - length * 0.18) + ' C ' + fmt(p.cx - half * 0.24) + ' ' + fmt(baseY - length * 0.43) + ' ' + fmt(p.cx - half * 0.16) + ' ' + fmt(tipY + length * 0.42) + ' ' + p.cx + ' ' + fmt(tipY + length * 0.25) + ' C ' + fmt(p.cx + half * 0.16) + ' ' + fmt(tipY + length * 0.42) + ' ' + fmt(p.cx + half * 0.24) + ' ' + fmt(baseY - length * 0.43) + ' ' + p.cx + ' ' + fmt(baseY - length * 0.18) + 'Z" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
-        }
-        const ribs = o.ribs === undefined ? 2 : o.ribs;
-        for (let k = 1; k <= ribs; k += 1) {
-          const side = k % 2 ? -1 : 1; const rank = Math.ceil(k / 2); const x = p.cx + side * half * Math.min(0.76, 0.22 + rank * 0.17);
-          motif += '<path d="M ' + p.cx + ' ' + fmt(baseY - length * 0.1) + ' Q ' + fmt((p.cx + x) / 2) + ' ' + fmt(baseY - length * 0.42) + ' ' + fmt(x) + ' ' + fmt(tipY + length * (0.42 + rank * 0.05)) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-        }
-        if (o.dots) motif += '<circle cx="' + fmt(p.cx - half * 0.72) + '" cy="' + fmt(baseY - length * 0.1) + '" r="' + fmt(clamp(m.width * 0.045, 1.1, 2.7)) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx + half * 0.72) + '" cy="' + fmt(baseY - length * 0.1) + '" r="' + fmt(clamp(m.width * 0.045, 1.1, 2.7)) + '" fill="' + fillFor(p, 'design') + '"/>';
-        return motif;
-      });
-    }
-
-    function renderReferenceScallopLace(p, options) {
-      const o = options || {}; const m = bandMetrics(p); const outerY = p.cy - p.outerRadius + 2; const innerY = p.cy - p.innerRadius - 2; const length = Math.max(6, innerY - outerY);
-      return repeated(p, o.count || 0.62, function (i, count) {
-        const arc = Math.PI * 2 * Math.max(m.mid, m.half) / count; const half = clamp(arc * 0.51, m.width * 0.46, m.width * 1.28); const topY = outerY + (o.shallow ? length * 0.18 : 0); let motif = '';
-        const outerPath = 'M ' + fmt(p.cx - half) + ' ' + innerY + ' C ' + fmt(p.cx - half * 0.72) + ' ' + fmt(innerY - length * 0.58) + ' ' + fmt(p.cx - half * 0.32) + ' ' + fmt(topY + length * 0.12) + ' ' + p.cx + ' ' + topY + ' C ' + fmt(p.cx + half * 0.32) + ' ' + fmt(topY + length * 0.12) + ' ' + fmt(p.cx + half * 0.72) + ' ' + fmt(innerY - length * 0.58) + ' ' + fmt(p.cx + half) + ' ' + innerY;
-        motif += '<path d="' + outerPath + (o.filled ? ' Q ' + p.cx + ' ' + fmt(innerY - length * 0.12) + ' ' + fmt(p.cx - half) + ' ' + innerY + 'Z' : '') + '" fill="' + (o.filled ? fillFor(p, i % 2 ? 'design' : 'foreground') : 'none') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>';
-        const layers = o.layers || 2;
-        for (let layer = 1; layer <= layers; layer += 1) {
-          const inset = layer / (layers + 2); const localHalf = half * (1 - inset * 0.5); const localTop = topY + length * inset * 0.52; const localBase = innerY - length * inset * 0.05;
-          motif += '<path d="M ' + fmt(p.cx - localHalf) + ' ' + localBase + ' Q ' + p.cx + ' ' + localTop + ' ' + fmt(p.cx + localHalf) + ' ' + localBase + '" fill="none" stroke="' + strokeFor(p, layer % 2 ? 'design' : 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
-        }
-        if (o.fan) {
-          [-0.66, -0.33, 0, 0.33, 0.66].forEach(function (ratio) {
-            motif += '<path d="M ' + p.cx + ' ' + fmt(innerY - length * 0.08) + ' L ' + fmt(p.cx + half * ratio) + ' ' + fmt(topY + length * (0.36 + Math.abs(ratio) * 0.18)) + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-          });
-        }
-        if (o.pendant) {
-          motif += '<path d="M ' + p.cx + ' ' + fmt(topY + length * 0.17) + ' C ' + fmt(p.cx - half * 0.22) + ' ' + fmt(topY + length * 0.42) + ' ' + fmt(p.cx - half * 0.16) + ' ' + fmt(topY + length * 0.7) + ' ' + p.cx + ' ' + fmt(topY + length * 0.78) + ' C ' + fmt(p.cx + half * 0.16) + ' ' + fmt(topY + length * 0.7) + ' ' + fmt(p.cx + half * 0.22) + ' ' + fmt(topY + length * 0.42) + ' ' + p.cx + ' ' + fmt(topY + length * 0.17) + 'Z" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
-        }
-        if (o.beads) {
-          [-0.72, -0.36, 0, 0.36, 0.72].forEach(function (ratio, dotIndex) {
-            motif += '<circle cx="' + fmt(p.cx + half * ratio) + '" cy="' + fmt(innerY - length * (0.12 + (1 - Math.abs(ratio)) * 0.13)) + '" r="' + fmt(clamp(m.width * (dotIndex === 2 ? 0.055 : 0.038), 1, 3.2)) + '" fill="' + fillFor(p, dotIndex % 2 ? 'foreground' : 'design') + '"/>';
-          });
-        }
-        return motif;
-      });
-    }
-
-    function renderReferencePaisleyLace(p, options) {
-      const o = options || {}; const m = bandMetrics(p); const y = p.cy - m.mid; const length = m.width * 0.88;
-      return repeated(p, o.count || 0.5, function (i, count) {
-        const arc = Math.PI * 2 * Math.max(m.mid, m.half) / count; const w = clamp(arc * 0.34, m.width * 0.26, m.width * 0.72); const h = length; const flip = (o.alternate !== false && i % 2) ? -1 : 1;
-        return '<g transform="translate(' + p.cx + ' ' + y + ') scale(' + flip + ' 1) translate(' + (-p.cx) + ' ' + (-y) + ')">' +
-          '<path d="M ' + p.cx + ' ' + fmt(y - h * 0.52) + ' C ' + fmt(p.cx + w * 1.12) + ' ' + fmt(y - h * 0.34) + ' ' + fmt(p.cx + w * 1.28) + ' ' + fmt(y + h * 0.28) + ' ' + fmt(p.cx + w * 0.12) + ' ' + fmt(y + h * 0.51) + ' C ' + fmt(p.cx - w * 0.86) + ' ' + fmt(y + h * 0.47) + ' ' + fmt(p.cx - w * 0.92) + ' ' + fmt(y - h * 0.04) + ' ' + fmt(p.cx - w * 0.08) + ' ' + fmt(y - h * 0.02) + ' C ' + fmt(p.cx + w * 0.45) + ' ' + fmt(y - h * 0.01) + ' ' + fmt(p.cx + w * 0.49) + ' ' + fmt(y - h * 0.34) + ' ' + p.cx + ' ' + fmt(y - h * 0.52) + 'Z" fill="' + fillFor(p, i % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>' +
-          '<path d="M ' + fmt(p.cx - w * 0.2) + ' ' + fmt(y + h * 0.29) + ' C ' + fmt(p.cx + w * 0.66) + ' ' + fmt(y + h * 0.22) + ' ' + fmt(p.cx + w * 0.64) + ' ' + fmt(y - h * 0.06) + ' ' + fmt(p.cx + w * 0.08) + ' ' + fmt(y - h * 0.01) + ' C ' + fmt(p.cx - w * 0.32) + ' ' + fmt(y + h * 0.02) + ' ' + fmt(p.cx - w * 0.27) + ' ' + fmt(y + h * 0.21) + ' ' + fmt(p.cx + w * 0.05) + ' ' + fmt(y + h * 0.15) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>' +
-          '<path d="M ' + fmt(p.cx - w * 0.48) + ' ' + fmt(y + h * 0.12) + ' q ' + fmt(w * 0.45) + ' ' + fmt(-h * 0.34) + ' ' + fmt(w * 0.84) + ' ' + fmt(-h * 0.03) + ' q ' + fmt(-w * 0.4) + ' ' + fmt(h * 0.32) + ' ' + fmt(-w * 0.84) + ' ' + fmt(h * 0.03) + 'Z" fill="' + fillFor(p, 'design') + '"/>' +
-          '<circle cx="' + fmt(p.cx + w * 0.04) + '" cy="' + fmt(y + h * 0.31) + '" r="' + fmt(clamp(m.width * 0.055, 1.2, 3.2)) + '" fill="' + fillFor(p, 'design') + '"/>' +
-          '</g><path d="M ' + fmt(p.cx - arc * 0.48) + ' ' + fmt(y + h * 0.43) + ' Q ' + p.cx + ' ' + fmt(y + h * 0.66) + ' ' + fmt(p.cx + arc * 0.48) + ' ' + fmt(y + h * 0.43) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
-      });
-    }
-
-    function renderReferenceVineLace(p, options) {
-      const o = options || {}; const m = bandMetrics(p); const y = p.cy - m.mid;
-      return repeated(p, o.count || 0.56, function (i, count) {
-        const arc = Math.PI * 2 * Math.max(m.mid, m.half) / count; const half = arc * 0.53; const rise = m.width * 0.34; const leafW = clamp(m.width * 0.18, 3, 9); const leafH = clamp(m.width * 0.34, 6, 18);
-        let motif = '<path d="M ' + fmt(p.cx - half) + ' ' + fmt(y + rise * 0.28) + ' C ' + fmt(p.cx - half * 0.48) + ' ' + fmt(y - rise * 1.18) + ' ' + fmt(p.cx + half * 0.42) + ' ' + fmt(y + rise * 1.12) + ' ' + fmt(p.cx + half) + ' ' + fmt(y - rise * 0.26) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '" stroke-linecap="round"/>';
-        [[-0.48,-0.2,-38],[0,-0.35,34],[0.47,0.18,-34]].forEach(function (leaf, leafIndex) {
-          const lx = p.cx + half * leaf[0]; const ly = y + rise * leaf[1];
-          motif += '<ellipse cx="' + fmt(lx) + '" cy="' + fmt(ly) + '" rx="' + fmt(leafW) + '" ry="' + fmt(leafH) + '" transform="rotate(' + leaf[2] + ' ' + fmt(lx) + ' ' + fmt(ly) + ')" fill="' + fillFor(p, leafIndex % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>' +
-            '<path d="M ' + fmt(lx - leafW * 0.42) + ' ' + fmt(ly + leafH * 0.34) + ' Q ' + fmt(lx) + ' ' + fmt(ly) + ' ' + fmt(lx + leafW * 0.42) + ' ' + fmt(ly - leafH * 0.34) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-        });
-        if (o.curls) motif += '<path d="M ' + fmt(p.cx + half * 0.58) + ' ' + fmt(y - rise * 0.34) + ' c ' + fmt(half * 0.3) + ' ' + fmt(-rise * 0.65) + ' ' + fmt(half * 0.52) + ' ' + fmt(rise * 0.18) + ' ' + fmt(half * 0.18) + ' ' + fmt(rise * 0.26) + ' c ' + fmt(-half * 0.23) + ' ' + fmt(rise * 0.05) + ' ' + fmt(-half * 0.26) + ' ' + fmt(-rise * 0.28) + ' ' + fmt(-half * 0.06) + ' ' + fmt(-rise * 0.29) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-        if (o.dots) motif += '<circle cx="' + fmt(p.cx - half * 0.72) + '" cy="' + fmt(y - rise * 0.58) + '" r="' + fmt(clamp(m.width * 0.045, 1.1, 2.7)) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx - half * 0.54) + '" cy="' + fmt(y - rise * 0.83) + '" r="' + fmt(clamp(m.width * 0.032, 1, 2)) + '" fill="' + fillFor(p, 'foreground') + '"/>';
-        return motif;
-      });
-    }
-
-    function renderReferenceFlowerGarland(p, options) {
-      const o = options || {}; const m = bandMetrics(p); const y = p.cy - m.mid;
-      return repeated(p, o.count || 0.4, function (i, count) {
-        const arc = Math.PI * 2 * Math.max(m.mid, m.half) / count; const petalCount = o.petals || 6; const r = clamp(Math.min(m.width * 0.2, arc * 0.15), 2.5, 9); const petalH = clamp(m.width * (o.long ? 0.4 : 0.34), 6, 21); let petals = '';
-        for (let k = 0; k < petalCount; k += 1) {
-          const angle = fmt(k * 360 / petalCount);
-          petals += '<ellipse cx="' + p.cx + '" cy="' + fmt(y - petalH * 0.67) + '" rx="' + fmt(r * 0.72) + '" ry="' + fmt(petalH) + '" transform="rotate(' + angle + ' ' + p.cx + ' ' + y + ')" fill="' + fillFor(p, k % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>' +
-            '<path d="M ' + p.cx + ' ' + fmt(y - r * 0.35) + ' Q ' + fmt(p.cx - r * 0.2) + ' ' + fmt(y - petalH * 0.7) + ' ' + p.cx + ' ' + fmt(y - petalH * 1.34) + '" transform="rotate(' + angle + ' ' + p.cx + ' ' + y + ')" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-        }
-        return '<path d="M ' + fmt(p.cx - arc * 0.52) + ' ' + fmt(y + m.width * 0.28) + ' Q ' + p.cx + ' ' + fmt(y + m.width * 0.55) + ' ' + fmt(p.cx + arc * 0.52) + ' ' + fmt(y + m.width * 0.28) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>' + petals +
-          '<circle cx="' + p.cx + '" cy="' + y + '" r="' + fmt(r * 0.95) + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/><circle cx="' + p.cx + '" cy="' + y + '" r="' + fmt(r * 0.34) + '" fill="' + fillFor(p, 'foreground') + '"/>' +
-          '<path d="M ' + fmt(p.cx - arc * 0.42) + ' ' + fmt(y + m.width * 0.16) + ' q ' + fmt(arc * 0.12) + ' ' + fmt(-m.width * 0.26) + ' ' + fmt(arc * 0.23) + ' ' + fmt(-m.width * 0.02) + ' q ' + fmt(-arc * 0.11) + ' ' + fmt(m.width * 0.24) + ' ' + fmt(-arc * 0.23) + ' ' + fmt(m.width * 0.02) + 'Z M ' + fmt(p.cx + arc * 0.42) + ' ' + fmt(y + m.width * 0.16) + ' q ' + fmt(-arc * 0.12) + ' ' + fmt(-m.width * 0.26) + ' ' + fmt(-arc * 0.23) + ' ' + fmt(-m.width * 0.02) + ' q ' + fmt(arc * 0.11) + ' ' + fmt(m.width * 0.24) + ' ' + fmt(arc * 0.23) + ' ' + fmt(m.width * 0.02) + 'Z" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>' +
-          (o.dots ? '<circle cx="' + fmt(p.cx - arc * 0.38) + '" cy="' + fmt(y - m.width * 0.31) + '" r="' + fmt(r * 0.34) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx + arc * 0.38) + '" cy="' + fmt(y - m.width * 0.31) + '" r="' + fmt(r * 0.34) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx - arc * 0.3) + '" cy="' + fmt(y - m.width * 0.42) + '" r="' + fmt(r * 0.2) + '" fill="' + fillFor(p, 'foreground') + '"/><circle cx="' + fmt(p.cx + arc * 0.3) + '" cy="' + fmt(y - m.width * 0.42) + '" r="' + fmt(r * 0.2) + '" fill="' + fillFor(p, 'foreground') + '"/>' : '');
-      });
-    }
-
-    function renderReferenceJaliBand(p, options) {
-      const o = options || {}; const m = bandMetrics(p); const y = p.cy - m.mid; const h = m.width * 0.47;
-      return repeated(p, o.count || 0.62, function (i, count) {
-        const arc = Math.PI * 2 * Math.max(m.mid, m.half) / count; const half = arc * 0.52; let motif = '<path d="M ' + p.cx + ' ' + fmt(y - h) + ' L ' + fmt(p.cx + half) + ' ' + y + ' L ' + p.cx + ' ' + fmt(y + h) + ' L ' + fmt(p.cx - half) + ' ' + y + 'Z" fill="' + fillFor(p, o.filled && i % 2 ? 'foreground' : 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>' +
-          '<path d="M ' + p.cx + ' ' + fmt(y - h * 0.68) + ' L ' + fmt(p.cx + half * 0.66) + ' ' + y + ' L ' + p.cx + ' ' + fmt(y + h * 0.68) + ' L ' + fmt(p.cx - half * 0.66) + ' ' + y + 'Z" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-        if (o.hatch) {
-          [-0.45,-0.15,0.15,0.45].forEach(function (ratio) { motif += '<path d="M ' + fmt(p.cx + half * ratio) + ' ' + fmt(y - h * (1 - Math.abs(ratio))) + ' L ' + fmt(p.cx + half * (ratio + 0.28)) + ' ' + fmt(y + h * (0.72 - Math.abs(ratio))) + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>'; });
-        }
-        motif += '<circle cx="' + p.cx + '" cy="' + y + '" r="' + fmt(clamp(m.width * 0.055, 1.3, 3.2)) + '" fill="' + fillFor(p, 'foreground') + '"/>';
-        return motif;
-      });
-    }
-
-    function renderReferencePeacockCrown(p, options) {
-      const o = options || {}; const m = bandMetrics(p); const outerY = p.cy - p.outerRadius + 1.5; const innerY = p.cy - p.innerRadius - 1.5; const length = Math.max(6, innerY - outerY); const y = p.cy - m.mid;
-      return repeated(p, o.count || 0.42, function (i, count) {
-        const arc = Math.PI * 2 * Math.max(m.mid, m.half) / count; const half = clamp(arc * 0.5, m.width * 0.46, m.width * 1.25);
-        let motif = '<path d="M ' + p.cx + ' ' + outerY + ' C ' + fmt(p.cx + half * 0.98) + ' ' + fmt(outerY + length * 0.18) + ' ' + fmt(p.cx + half * 0.92) + ' ' + fmt(innerY - length * 0.12) + ' ' + p.cx + ' ' + innerY + ' C ' + fmt(p.cx - half * 0.92) + ' ' + fmt(innerY - length * 0.12) + ' ' + fmt(p.cx - half * 0.98) + ' ' + fmt(outerY + length * 0.18) + ' ' + p.cx + ' ' + outerY + 'Z" fill="' + fillFor(p, i % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>' +
-          '<path d="M ' + p.cx + ' ' + fmt(outerY + length * 0.16) + ' C ' + fmt(p.cx + half * 0.55) + ' ' + fmt(outerY + length * 0.34) + ' ' + fmt(p.cx + half * 0.52) + ' ' + fmt(innerY - length * 0.23) + ' ' + p.cx + ' ' + fmt(innerY - length * 0.11) + ' C ' + fmt(p.cx - half * 0.52) + ' ' + fmt(innerY - length * 0.23) + ' ' + fmt(p.cx - half * 0.55) + ' ' + fmt(outerY + length * 0.34) + ' ' + p.cx + ' ' + fmt(outerY + length * 0.16) + 'Z" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>' +
-          '<ellipse cx="' + p.cx + '" cy="' + fmt(y + length * 0.06) + '" rx="' + fmt(half * 0.38) + '" ry="' + fmt(length * 0.2) + '" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/><ellipse cx="' + p.cx + '" cy="' + fmt(y + length * 0.06) + '" rx="' + fmt(half * 0.18) + '" ry="' + fmt(length * 0.1) + '" fill="' + fillFor(p, 'design') + '"/>';
-        if (o.barbs !== false) motif += '<path d="M ' + fmt(p.cx - half * 0.6) + ' ' + fmt(y - length * 0.16) + ' L ' + fmt(p.cx - half * 0.94) + ' ' + fmt(y - length * 0.3) + ' M ' + fmt(p.cx + half * 0.6) + ' ' + fmt(y - length * 0.16) + ' L ' + fmt(p.cx + half * 0.94) + ' ' + fmt(y - length * 0.3) + ' M ' + fmt(p.cx - half * 0.6) + ' ' + fmt(y + length * 0.18) + ' L ' + fmt(p.cx - half * 0.9) + ' ' + fmt(y + length * 0.32) + ' M ' + fmt(p.cx + half * 0.6) + ' ' + fmt(y + length * 0.18) + ' L ' + fmt(p.cx + half * 0.9) + ' ' + fmt(y + length * 0.32) + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-        return motif;
-      });
-    }
-
-    const LEGACY_RENDERERS = {
-      'Center Seed': renderReferenceRosette,
-      'Petite Petals': function (p) { return renderReferencePetalCrown(p, { style: 'rounded', count: 0.76, layers: 2, dots: true }); },
-      'Rounded Scallops': function (p) { return renderReferenceScallopLace(p, { count: 0.7, layers: 2, beads: true, shallow: true }); },
-      'Pointed Scallops': function (p) { return renderReferencePetalCrown(p, { style: 'pointed', count: 0.64, layers: 2, alternate: true, dots: true }); },
-      'Lotus Petals': function (p) { return renderReferencePetalCrown(p, { style: 'pointed', count: 0.57, layers: 2, wide: true, ribs: 2 }); },
-      'Layered Lotus Petals': function (p) { return renderReferencePetalCrown(p, { style: 'rounded', count: 0.52, layers: 3, wide: true, ribs: 4 }); },
-      'Teardrop Paisleys': function (p) { return renderReferencePaisleyLace(p, { count: 0.85, alternate: true }); },
-      'Mehndi Arches': function (p) { return renderReferenceScallopLace(p, { count: 0.57, layers: 3, pendant: true, beads: true }); },
-      'Dotted Arches': function (p) { return renderReferenceScallopLace(p, { count: 0.72, layers: 2, beads: true }); },
-      'Beaded Dots': function (p) { return renderReferenceScallopLace(p, { count: 0.86, layers: 1, beads: true, shallow: true }); },
-      'Leaf Fronds': function (p) { return renderReferenceVineLace(p, { count: 0.76, dots: true }); },
-      'Diamond Chain': function (p) { return renderReferenceJaliBand(p, { count: 0.66, filled: true }); },
-      'Triangle Band': function (p) { return renderReferencePetalCrown(p, { style: 'pointed', count: 0.82, layers: 1, alternate: true }); },
-      'Chevron Band': function (p) { return renderReferenceJaliBand(p, { count: 0.78, hatch: true }); },
-      'Lace / Mehndi Band': function (p) { return renderReferenceScallopLace(p, { count: 0.53, layers: 3, fan: true, pendant: true, beads: true }); },
-      'Sunburst Halo': function (p) { return renderReferencePetalCrown(p, { style: 'flame', count: 0.86, layers: 2, alternate: true, ribs: 2 }); },
-      'Dot Constellation': function (p) { return renderReferenceScallopLace(p, { count: 0.92, layers: 2, beads: true, shallow: true }); },
-      'Floral Arch': function (p) { return renderReferenceFlowerGarland(p, { count: 0.82, petals: 6, dots: true }); },
-      'Peacock Eye': function (p) { return renderReferencePeacockCrown(p, { count: 0.76 }); },
-      'Petal-and-Dot Band': function (p) { return renderReferencePetalCrown(p, { style: 'rounded', count: 0.72, layers: 2, dots: true, alternate: true }); },
-      'Mughal Rose Rosette': function (p) { return renderReferenceFlowerGarland(p, { count: 0.72, petals: 10, long: true, dots: true }); },
-      'Jasmine Vine': function (p) { return renderReferenceFlowerGarland(p, { count: 0.84, petals: 5, dots: true }); },
-      'Marigold Garland': function (p) { return renderReferenceFlowerGarland(p, { count: 0.76, petals: 10, dots: true }); },
-      'Hibiscus Bloom': function (p) { return renderReferenceFlowerGarland(p, { count: 0.68, petals: 5, long: true, dots: true }); },
-      'Henna Vinework': function (p) { return renderReferenceVineLace(p, { count: 0.72, curls: true, dots: true }); },
-      'Bridal Mehndi Lace': function (p) { return renderReferenceScallopLace(p, { count: 0.5, layers: 4, fan: true, pendant: true, beads: true, filled: true }); },
-      'Mango Paisley Garland': function (p) { return renderReferencePaisleyLace(p, { count: 0.76, alternate: true }); },
-      'Jaali Flower Lattice': function (p) { return renderReferenceJaliBand(p, { count: 0.58, filled: true, hatch: true }); },
-      'Rangoli Blossom': function (p) { return renderReferencePetalCrown(p, { style: 'flame', count: 0.49, layers: 3, wide: true, ribs: 4, dots: true }); },
-      'Peacock Feather Garland': function (p) { return renderReferencePeacockCrown(p, { count: 0.7, barbs: true }); }
-    };
-
-    function boundedBand(p) {
-      const inset = Math.max(2.2, lineWidth(p, true) * 1.35);
-      const outer = Math.max(5, p.outerRadius - inset);
-      const inner = Math.max(0, p.innerRadius + inset);
-      const span = Math.max(5, outer - inner);
-      return { outer: outer, inner: inner, span: span, mid: (outer + inner) / 2, inset: inset };
-    }
-
-    function boundedRepeat(p, scale, minimum, maximum, make) {
-      const b = boundedBand(p);
-      const natural = (Math.PI * 2 * Math.max(b.mid, b.span * 0.62)) / Math.max(8, b.span * 1.55);
-      const densityScale = 0.82 + p.density / 70;
-      const count = clamp(Math.round(natural * (scale || 1) * densityScale), minimum || 6, maximum || 56);
-      let output = '';
-      for (let i = 0; i < count; i += 1) {
-        const angle = p.rotation + i * 360 / count;
-        const cellArc = Math.PI * 2 * Math.max(b.mid, b.span * 0.62) / count;
-        output += '<g transform="rotate(' + fmt(angle) + ' ' + p.cx + ' ' + p.cy + ')">' + make(i, count, cellArc, b) + '</g>';
-      }
-      return output;
-    }
-
-    function closedPetalPath(cx, baseY, tipY, half, style) {
-      const span = baseY - tipY;
-      if (style === 'round') {
-        return 'M ' + cx + ' ' + baseY + ' C ' + fmt(cx - half * 0.92) + ' ' + fmt(baseY - span * 0.18) + ' ' + fmt(cx - half * 0.72) + ' ' + fmt(tipY + span * 0.12) + ' ' + cx + ' ' + tipY + ' C ' + fmt(cx + half * 0.72) + ' ' + fmt(tipY + span * 0.12) + ' ' + fmt(cx + half * 0.92) + ' ' + fmt(baseY - span * 0.18) + ' ' + cx + ' ' + baseY + 'Z';
-      }
-      if (style === 'fan') {
-        return 'M ' + fmt(cx - half * 0.76) + ' ' + baseY + ' C ' + fmt(cx - half * 0.9) + ' ' + fmt(baseY - span * 0.34) + ' ' + fmt(cx - half * 0.55) + ' ' + fmt(tipY + span * 0.06) + ' ' + cx + ' ' + tipY + ' C ' + fmt(cx + half * 0.55) + ' ' + fmt(tipY + span * 0.06) + ' ' + fmt(cx + half * 0.9) + ' ' + fmt(baseY - span * 0.34) + ' ' + fmt(cx + half * 0.76) + ' ' + baseY + ' Q ' + cx + ' ' + fmt(baseY - span * 0.16) + ' ' + fmt(cx - half * 0.76) + ' ' + baseY + 'Z';
-      }
-      if (style === 'heart') {
-        return 'M ' + cx + ' ' + baseY + ' C ' + fmt(cx - half * 1.02) + ' ' + fmt(baseY - span * 0.18) + ' ' + fmt(cx - half * 0.95) + ' ' + fmt(tipY + span * 0.24) + ' ' + fmt(cx - half * 0.34) + ' ' + fmt(tipY + span * 0.2) + ' C ' + fmt(cx - half * 0.12) + ' ' + fmt(tipY + span * 0.2) + ' ' + fmt(cx - half * 0.04) + ' ' + fmt(tipY + span * 0.05) + ' ' + cx + ' ' + tipY + ' C ' + fmt(cx + half * 0.04) + ' ' + fmt(tipY + span * 0.05) + ' ' + fmt(cx + half * 0.12) + ' ' + fmt(tipY + span * 0.2) + ' ' + fmt(cx + half * 0.34) + ' ' + fmt(tipY + span * 0.2) + ' C ' + fmt(cx + half * 0.95) + ' ' + fmt(tipY + span * 0.24) + ' ' + fmt(cx + half * 1.02) + ' ' + fmt(baseY - span * 0.18) + ' ' + cx + ' ' + baseY + 'Z';
-      }
-      if (style === 'flame') {
-        return 'M ' + cx + ' ' + baseY + ' C ' + fmt(cx - half * 0.84) + ' ' + fmt(baseY - span * 0.25) + ' ' + fmt(cx - half * 0.24) + ' ' + fmt(tipY + span * 0.32) + ' ' + cx + ' ' + tipY + ' C ' + fmt(cx + half * 0.15) + ' ' + fmt(tipY + span * 0.34) + ' ' + fmt(cx + half * 0.9) + ' ' + fmt(baseY - span * 0.23) + ' ' + cx + ' ' + baseY + 'Z';
-      }
-      return 'M ' + cx + ' ' + baseY + ' C ' + fmt(cx - half * 0.86) + ' ' + fmt(baseY - span * 0.22) + ' ' + fmt(cx - half * 0.48) + ' ' + fmt(tipY + span * 0.28) + ' ' + cx + ' ' + tipY + ' C ' + fmt(cx + half * 0.48) + ' ' + fmt(tipY + span * 0.28) + ' ' + fmt(cx + half * 0.86) + ' ' + fmt(baseY - span * 0.22) + ' ' + cx + ' ' + baseY + 'Z';
-    }
-
-    function renderCenterRosette(p, options) {
-      const o = options || {};
-      if (p.innerRadius > 3) return renderFlowerGarland(p, { petals: o.outerPetals || 8, layers: o.layers || 2, scale: 0.7, dots: true, leaves: true });
-      const radius = Math.max(7, p.outerRadius - 3); let output = '';
-      function layer(count, startRadius, endRadius, offset, colorName, widthScale) {
-        const cell = Math.PI * 2 * ((startRadius + endRadius) / 2) / count;
-        const half = Math.min(cell * 0.38, radius * widthScale);
-        for (let i = 0; i < count; i += 1) {
-          const angle = p.rotation + offset + i * 360 / count;
-          const baseY = p.cy - startRadius; const tipY = p.cy - endRadius;
-          output += '<g transform="rotate(' + fmt(angle) + ' ' + p.cx + ' ' + p.cy + ')"><path d="' + closedPetalPath(p.cx, baseY, tipY, half, o.style || 'point') + '" fill="' + fillFor(p, colorName) + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/><path d="M ' + p.cx + ' ' + fmt(baseY - (baseY - tipY) * 0.12) + ' Q ' + fmt(p.cx - half * 0.22) + ' ' + fmt((baseY + tipY) / 2) + ' ' + p.cx + ' ' + fmt(tipY + (baseY - tipY) * 0.16) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/></g>';
-        }
-      }
-      layer(o.outerPetals || 12, radius * 0.34, radius * 0.95, 0, 'foreground', 0.2);
-      layer(o.innerPetals || 8, radius * 0.12, radius * 0.6, o.offset || 22.5, 'design', 0.16);
-      if ((o.layers || 2) > 2) layer(6, radius * 0.05, radius * 0.34, 0, 'foreground', 0.11);
-      output += '<circle cx="' + p.cx + '" cy="' + p.cy + '" r="' + fmt(radius * 0.19) + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/><circle cx="' + p.cx + '" cy="' + p.cy + '" r="' + fmt(radius * 0.07) + '" fill="' + fillFor(p, 'foreground') + '"/>';
-      return output;
-    }
-
-    function renderPetalHalo(p, options) {
-      const o = options || {};
-      return boundedRepeat(p, o.scale || 0.82, o.minimum || 6, o.maximum || 60, function (i, count, cellArc, b) {
-        const outerY = p.cy - b.outer; const innerY = p.cy - b.inner;
-        const half = Math.min(cellArc * 0.41, b.span * (o.wide ? 0.78 : 0.64));
-        const style = o.style || 'point'; const baseY = innerY - b.span * 0.03; const tipY = outerY + b.span * 0.03;
-        let motif = '<path d="' + closedPetalPath(p.cx, baseY, tipY, half, style) + '" fill="' + fillFor(p, o.alternate && i % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '" stroke-linejoin="round"/>';
-        const layers = o.layers || 1;
-        for (let layer = 1; layer < layers; layer += 1) {
-          const inset = layer / (layers + 1);
-          const localBase = baseY - b.span * 0.08 * layer; const localTip = tipY + b.span * 0.14 * layer;
-          motif += '<path d="' + closedPetalPath(p.cx, localBase, localTip, half * (1 - inset * 0.48), style) + '" fill="' + fillFor(p, layer % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-        }
-        const ribs = o.ribs || 0;
-        for (let rib = 1; rib <= ribs; rib += 1) {
-          const side = rib % 2 ? -1 : 1; const rank = Math.ceil(rib / 2);
-          motif += '<path d="M ' + p.cx + ' ' + fmt(baseY - b.span * 0.08) + ' Q ' + fmt(p.cx + side * half * 0.18) + ' ' + fmt(p.cy - b.mid) + ' ' + fmt(p.cx + side * half * Math.min(0.7, 0.24 + rank * 0.16)) + ' ' + fmt(tipY + b.span * (0.38 + rank * 0.05)) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-        }
-        if (o.baseScallop) motif += '<path d="M ' + fmt(p.cx - cellArc * 0.45) + ' ' + fmt(innerY - b.span * 0.08) + ' Q ' + p.cx + ' ' + fmt(innerY - b.span * 0.25) + ' ' + fmt(p.cx + cellArc * 0.45) + ' ' + fmt(innerY - b.span * 0.08) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
-        if (o.dots) motif += '<circle cx="' + fmt(p.cx - half * 0.7) + '" cy="' + fmt(innerY - b.span * 0.13) + '" r="' + fmt(clamp(b.span * 0.038, 1, 2.5)) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx + half * 0.7) + '" cy="' + fmt(innerY - b.span * 0.13) + '" r="' + fmt(clamp(b.span * 0.038, 1, 2.5)) + '" fill="' + fillFor(p, 'design') + '"/>';
-        return motif;
-      });
-    }
-
-    function smallLeafPath(cx, cy, width, height, direction) {
-      const d = direction || 1;
-      return 'M ' + cx + ' ' + cy + ' q ' + fmt(d * width * 0.52) + ' ' + fmt(-height) + ' ' + fmt(d * width) + ' 0 q ' + fmt(-d * width * 0.48) + ' ' + fmt(height) + ' ' + fmt(-d * width) + ' 0Z';
-    }
-
-    function renderFlowerGarland(p, options) {
-      const o = options || {};
-      return boundedRepeat(p, o.scale || 0.65, o.minimum || 6, o.maximum || 44, function (i, count, cellArc, b) {
-        const y = p.cy - b.mid; const safeRadius = Math.min(b.span * 0.43, cellArc * 0.31);
-        const petals = o.petals || 6; const centerR = safeRadius * 0.2; const petalHalf = Math.max(1.8, safeRadius * Math.sin(Math.PI / petals) * 0.78);
-        let motif = '<path d="M ' + fmt(p.cx - cellArc * 0.46) + ' ' + fmt(y + b.span * 0.3) + ' Q ' + p.cx + ' ' + fmt(y + b.span * 0.43) + ' ' + fmt(p.cx + cellArc * 0.46) + ' ' + fmt(y + b.span * 0.3) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>';
-        for (let k = 0; k < petals; k += 1) {
-          const angle = k * 360 / petals;
-          const baseY = y - centerR * 0.45; const tipY = y - safeRadius;
-          motif += '<g transform="rotate(' + fmt(angle) + ' ' + p.cx + ' ' + y + ')"><path d="' + closedPetalPath(p.cx, baseY, tipY, petalHalf, o.petalStyle || 'round') + '" fill="' + fillFor(p, k % 2 && o.alternate ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/><path d="M ' + p.cx + ' ' + fmt(baseY - safeRadius * 0.05) + ' L ' + p.cx + ' ' + fmt(tipY + safeRadius * 0.2) + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/></g>';
-        }
-        if ((o.layers || 1) > 1) {
-          const innerCount = o.innerPetals || Math.max(5, petals - 2); const innerRadius = safeRadius * 0.58;
-          for (let k = 0; k < innerCount; k += 1) {
-            const angle = 180 / innerCount + k * 360 / innerCount;
-            motif += '<g transform="rotate(' + fmt(angle) + ' ' + p.cx + ' ' + y + ')"><path d="' + closedPetalPath(p.cx, y - centerR * 0.2, y - innerRadius, petalHalf * 0.58, 'point') + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/></g>';
-          }
-        }
-        motif += '<circle cx="' + p.cx + '" cy="' + y + '" r="' + fmt(centerR) + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/><circle cx="' + p.cx + '" cy="' + y + '" r="' + fmt(centerR * 0.36) + '" fill="' + fillFor(p, 'foreground') + '"/>';
-        if (o.dots) {
-          for (let dot = 0; dot < petals; dot += 1) {
-            const angle = dot * Math.PI * 2 / petals;
-            motif += '<circle cx="' + fmt(p.cx + Math.sin(angle) * centerR * 1.5) + '" cy="' + fmt(y - Math.cos(angle) * centerR * 1.5) + '" r="' + fmt(clamp(centerR * 0.16, 0.8, 1.8)) + '" fill="' + fillFor(p, 'foreground') + '"/>';
-          }
-        }
-        if (o.leaves) {
-          const leafW = Math.min(cellArc * 0.13, b.span * 0.22); const leafH = b.span * 0.16;
-          const leftLeaf = smallLeafPath(p.cx - cellArc * 0.29, y + b.span * 0.24, leafW, leafH, 1);
-          const rightLeaf = smallLeafPath(p.cx + cellArc * 0.29, y + b.span * 0.24, leafW, leafH, -1);
-          motif += '<path d="' + leftLeaf + ' ' + rightLeaf + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
-        }
-        if (o.dots) motif += '<circle cx="' + fmt(p.cx - cellArc * 0.34) + '" cy="' + fmt(y - b.span * 0.28) + '" r="' + fmt(clamp(b.span * 0.035, 1, 2.4)) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx + cellArc * 0.34) + '" cy="' + fmt(y - b.span * 0.28) + '" r="' + fmt(clamp(b.span * 0.035, 1, 2.4)) + '" fill="' + fillFor(p, 'design') + '"/>';
-        return motif;
-      });
-    }
-
-    function renderPaisleyBand(p, options) {
-      const o = options || {};
-      return boundedRepeat(p, o.scale || 0.68, o.minimum || 6, o.maximum || 42, function (i, count, cellArc, b) {
-        const y = p.cy - b.mid; const h = b.span * 0.78; const w = Math.min(cellArc * 0.28, b.span * 0.4); const flip = i % 2 ? -1 : 1;
-        let motif = '<g transform="translate(' + p.cx + ' ' + y + ') scale(' + flip + ' 1) translate(' + (-p.cx) + ' ' + (-y) + ')"><path d="M ' + p.cx + ' ' + fmt(y - h * 0.5) + ' C ' + fmt(p.cx + w * 1.02) + ' ' + fmt(y - h * 0.28) + ' ' + fmt(p.cx + w) + ' ' + fmt(y + h * 0.3) + ' ' + fmt(p.cx + w * 0.08) + ' ' + fmt(y + h * 0.5) + ' C ' + fmt(p.cx - w * 0.78) + ' ' + fmt(y + h * 0.43) + ' ' + fmt(p.cx - w * 0.82) + ' ' + fmt(y - h * 0.02) + ' ' + fmt(p.cx - w * 0.08) + ' ' + fmt(y - h * 0.02) + ' C ' + fmt(p.cx + w * 0.4) + ' ' + fmt(y - h * 0.02) + ' ' + fmt(p.cx + w * 0.42) + ' ' + fmt(y - h * 0.3) + ' ' + p.cx + ' ' + fmt(y - h * 0.5) + 'Z" fill="' + fillFor(p, o.filled && i % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/><path d="M ' + fmt(p.cx - w * 0.18) + ' ' + fmt(y + h * 0.28) + ' C ' + fmt(p.cx + w * 0.62) + ' ' + fmt(y + h * 0.2) + ' ' + fmt(p.cx + w * 0.6) + ' ' + fmt(y - h * 0.05) + ' ' + fmt(p.cx + w * 0.07) + ' ' + y + ' C ' + fmt(p.cx - w * 0.28) + ' ' + fmt(y + h * 0.02) + ' ' + fmt(p.cx - w * 0.23) + ' ' + fmt(y + h * 0.2) + ' ' + fmt(p.cx + w * 0.04) + ' ' + fmt(y + h * 0.14) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-        if (o.nested) motif += '<path d="' + smallLeafPath(p.cx - w * 0.42, y + h * 0.1, w * 0.72, h * 0.23, 1) + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/><path d="M ' + fmt(p.cx - w * 0.46) + ' ' + fmt(y - h * 0.02) + ' Q ' + fmt(p.cx - w * 0.04) + ' ' + fmt(y - h * 0.28) + ' ' + fmt(p.cx + w * 0.26) + ' ' + fmt(y - h * 0.16) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-        if (o.dots) motif += '<circle cx="' + fmt(p.cx + w * 0.02) + '" cy="' + fmt(y + h * 0.33) + '" r="' + fmt(clamp(b.span * 0.045, 1.1, 2.8)) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx - w * 0.28) + '" cy="' + fmt(y + h * 0.3) + '" r="' + fmt(clamp(b.span * 0.025, 0.9, 1.8)) + '" fill="' + fillFor(p, 'foreground') + '"/><circle cx="' + fmt(p.cx + w * 0.3) + '" cy="' + fmt(y + h * 0.21) + '" r="' + fmt(clamp(b.span * 0.022, 0.8, 1.6)) + '" fill="' + fillFor(p, 'foreground') + '"/><circle cx="' + fmt(p.cx + w * 0.42) + '" cy="' + fmt(y + h * 0.11) + '" r="' + fmt(clamp(b.span * 0.018, 0.7, 1.4)) + '" fill="' + fillFor(p, 'design') + '"/>';
-        motif += '</g><path d="M ' + fmt(p.cx - cellArc * 0.47) + ' ' + fmt(y + b.span * 0.38) + ' Q ' + p.cx + ' ' + fmt(y + b.span * 0.46) + ' ' + fmt(p.cx + cellArc * 0.47) + ' ' + fmt(y + b.span * 0.38) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
-        return motif;
-      });
-    }
-
-    function renderMehndiLace(p, options) {
-      const o = options || {};
-      return boundedRepeat(p, o.scale || 0.74, o.minimum || 6, o.maximum || 52, function (i, count, cellArc, b) {
-        const outerY = p.cy - b.outer; const innerY = p.cy - b.inner; const half = Math.min(cellArc * 0.46, b.span * 0.88); let motif = '';
-        const outer = 'M ' + fmt(p.cx - half) + ' ' + fmt(innerY - b.span * 0.04) + ' Q ' + p.cx + ' ' + fmt(outerY + b.span * 0.04) + ' ' + fmt(p.cx + half) + ' ' + fmt(innerY - b.span * 0.04);
-        motif += '<path d="' + outer + (o.filled ? ' Q ' + p.cx + ' ' + fmt(innerY - b.span * 0.18) + ' ' + fmt(p.cx - half) + ' ' + fmt(innerY - b.span * 0.04) + 'Z' : '') + '" fill="' + (o.filled ? fillFor(p, i % 2 ? 'design' : 'foreground') : 'none') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>';
-        const layers = o.layers || 2;
-        for (let layer = 1; layer <= layers; layer += 1) {
-          const inset = layer / (layers + 2);
-          motif += '<path d="M ' + fmt(p.cx - half * (1 - inset * 0.34)) + ' ' + fmt(innerY - b.span * (0.05 + inset * 0.04)) + ' Q ' + p.cx + ' ' + fmt(outerY + b.span * (0.06 + inset * 0.32)) + ' ' + fmt(p.cx + half * (1 - inset * 0.34)) + ' ' + fmt(innerY - b.span * (0.05 + inset * 0.04)) + '" fill="none" stroke="' + strokeFor(p, layer % 2 ? 'design' : 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
-        }
-        if (o.fan) {
-          [-0.62,-0.31,0,0.31,0.62].forEach(function (ratio) {
-            motif += '<path d="M ' + p.cx + ' ' + fmt(innerY - b.span * 0.1) + ' L ' + fmt(p.cx + half * ratio) + ' ' + fmt(outerY + b.span * (0.36 + Math.abs(ratio) * 0.18)) + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-          });
-        }
-        if (o.pendant) motif += '<path d="' + closedPetalPath(p.cx, outerY + b.span * 0.7, outerY + b.span * 0.2, half * 0.22, o.heart ? 'heart' : 'point') + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
-        if (o.beads) {
-          motif += '<path d="M ' + fmt(p.cx - half * 0.84) + ' ' + fmt(innerY - b.span * 0.14) + ' Q ' + fmt(p.cx - half * 0.56) + ' ' + fmt(innerY - b.span * 0.27) + ' ' + fmt(p.cx - half * 0.28) + ' ' + fmt(innerY - b.span * 0.14) + ' Q ' + p.cx + ' ' + fmt(innerY - b.span * 0.3) + ' ' + fmt(p.cx + half * 0.28) + ' ' + fmt(innerY - b.span * 0.14) + ' Q ' + fmt(p.cx + half * 0.56) + ' ' + fmt(innerY - b.span * 0.27) + ' ' + fmt(p.cx + half * 0.84) + ' ' + fmt(innerY - b.span * 0.14) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-          [-0.72,-0.36,0,0.36,0.72].forEach(function (ratio, index) {
-            motif += '<circle cx="' + fmt(p.cx + half * ratio) + '" cy="' + fmt(innerY - b.span * (0.2 + (1 - Math.abs(ratio)) * 0.1)) + '" r="' + fmt(clamp(b.span * (index === 2 ? 0.045 : 0.03), 1, 2.6)) + '" fill="' + fillFor(p, index % 2 ? 'foreground' : 'design') + '"/>';
-          });
-        }
-        return motif;
-      });
-    }
-
-    function renderJaliBand(p, options) {
-      const o = options || {};
-      return boundedRepeat(p, o.scale || 0.82, o.minimum || 6, o.maximum || 60, function (i, count, cellArc, b) {
-        const y = p.cy - b.mid; const half = Math.min(cellArc * 0.44, b.span * 0.84); const h = b.span * 0.44; let motif = '';
-        if (o.style === 'chevron') {
-          motif = '<path d="M ' + fmt(p.cx - half) + ' ' + fmt(y + h) + ' L ' + p.cx + ' ' + fmt(y - h) + ' L ' + fmt(p.cx + half) + ' ' + fmt(y + h) + ' M ' + fmt(p.cx - half * 0.68) + ' ' + fmt(y + h) + ' L ' + p.cx + ' ' + fmt(y - h * 0.45) + ' L ' + fmt(p.cx + half * 0.68) + ' ' + fmt(y + h) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/>';
-        } else if (o.style === 'temple') {
-          motif = '<path d="M ' + fmt(p.cx - half) + ' ' + fmt(y + h) + ' L ' + fmt(p.cx - half * 0.84) + ' ' + fmt(y - h * 0.08) + ' Q ' + p.cx + ' ' + fmt(y - h * 1.1) + ' ' + fmt(p.cx + half * 0.84) + ' ' + fmt(y - h * 0.08) + ' L ' + fmt(p.cx + half) + ' ' + fmt(y + h) + 'Z" fill="' + fillFor(p, i % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/><path d="M ' + fmt(p.cx - half * 0.58) + ' ' + fmt(y + h * 0.7) + ' Q ' + p.cx + ' ' + fmt(y - h * 0.64) + ' ' + fmt(p.cx + half * 0.58) + ' ' + fmt(y + h * 0.7) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-        } else {
-          motif = '<path d="M ' + p.cx + ' ' + fmt(y - h) + ' L ' + fmt(p.cx + half) + ' ' + y + ' L ' + p.cx + ' ' + fmt(y + h) + ' L ' + fmt(p.cx - half) + ' ' + y + 'Z" fill="' + fillFor(p, o.filled && i % 2 ? 'foreground' : 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/><path d="M ' + p.cx + ' ' + fmt(y - h * 0.66) + ' L ' + fmt(p.cx + half * 0.64) + ' ' + y + ' L ' + p.cx + ' ' + fmt(y + h * 0.66) + ' L ' + fmt(p.cx - half * 0.64) + ' ' + y + 'Z" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-          if (o.lotus) motif += '<path d="' + closedPetalPath(p.cx, y + h * 0.48, y - h * 0.54, half * 0.28, 'round') + '" fill="' + fillFor(p, 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
-        }
-        if (o.hatch) [-0.46,-0.16,0.16,0.46].forEach(function (ratio) { motif += '<path d="M ' + fmt(p.cx + half * ratio) + ' ' + fmt(y - h * (0.72 - Math.abs(ratio))) + ' L ' + fmt(p.cx + half * (ratio + 0.22)) + ' ' + fmt(y + h * (0.62 - Math.abs(ratio))) + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>'; });
-        return motif;
-      });
-    }
-
-    function renderPeacockBand(p, options) {
-      const o = options || {};
-      return boundedRepeat(p, o.scale || 0.68, o.minimum || 6, o.maximum || 44, function (i, count, cellArc, b) {
-        const outerY = p.cy - b.outer; const innerY = p.cy - b.inner; const y = p.cy - b.mid; const half = Math.min(cellArc * 0.4, b.span * 0.68); const span = innerY - outerY;
-        let motif = '<path d="' + closedPetalPath(p.cx, innerY - b.span * 0.04, outerY + b.span * 0.04, half, 'point') + '" fill="' + fillFor(p, i % 2 && o.alternate ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/><path d="M ' + p.cx + ' ' + fmt(innerY - b.span * 0.06) + ' L ' + p.cx + ' ' + fmt(outerY + b.span * 0.18) + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/><ellipse cx="' + p.cx + '" cy="' + fmt(y - span * 0.05) + '" rx="' + fmt(half * 0.34) + '" ry="' + fmt(span * 0.17) + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/><ellipse cx="' + p.cx + '" cy="' + fmt(y - span * 0.05) + '" rx="' + fmt(half * 0.16) + '" ry="' + fmt(span * 0.08) + '" fill="' + fillFor(p, 'foreground') + '"/>';
-        if (o.barbs) motif += '<path d="M ' + fmt(p.cx - half * 0.28) + ' ' + fmt(y - span * 0.25) + ' L ' + fmt(p.cx - half * 0.7) + ' ' + fmt(y - span * 0.34) + ' M ' + fmt(p.cx + half * 0.28) + ' ' + fmt(y - span * 0.25) + ' L ' + fmt(p.cx + half * 0.7) + ' ' + fmt(y - span * 0.34) + ' M ' + fmt(p.cx - half * 0.3) + ' ' + fmt(y + span * 0.2) + ' L ' + fmt(p.cx - half * 0.66) + ' ' + fmt(y + span * 0.3) + ' M ' + fmt(p.cx + half * 0.3) + ' ' + fmt(y + span * 0.2) + ' L ' + fmt(p.cx + half * 0.66) + ' ' + fmt(y + span * 0.3) + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-        return motif;
-      });
-    }
-
-    function renderBotanicalVine(p, options) {
-      const o = options || {};
-      return boundedRepeat(p, o.scale || 0.76, o.minimum || 6, o.maximum || 54, function (i, count, cellArc, b) {
-        const y = p.cy - b.mid; const half = cellArc * 0.47; const rise = b.span * 0.24; const leafW = Math.min(cellArc * 0.12, b.span * 0.2); const leafH = b.span * 0.17;
-        let motif = '<path d="M ' + fmt(p.cx - half) + ' ' + fmt(y + rise * 0.25) + ' C ' + fmt(p.cx - half * 0.52) + ' ' + fmt(y - rise * 1.1) + ' ' + fmt(p.cx + half * 0.42) + ' ' + fmt(y + rise * 1.08) + ' ' + fmt(p.cx + half) + ' ' + fmt(y - rise * 0.25) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '" stroke-linecap="round"/>';
-        [[-0.5,-0.15,1],[0,-0.3,-1],[0.48,0.16,1]].forEach(function (leaf, index) {
-          const lx = p.cx + half * leaf[0]; const ly = y + rise * leaf[1];
-          motif += '<path d="' + smallLeafPath(lx, ly, leafW, leafH, leaf[2]) + '" fill="' + fillFor(p, index % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
-        });
-        if (o.curls) motif += '<path d="M ' + fmt(p.cx + half * 0.57) + ' ' + fmt(y - rise * 0.28) + ' c ' + fmt(half * 0.25) + ' ' + fmt(-rise * 0.58) + ' ' + fmt(half * 0.43) + ' ' + fmt(rise * 0.16) + ' ' + fmt(half * 0.15) + ' ' + fmt(rise * 0.22) + ' c ' + fmt(-half * 0.2) + ' ' + fmt(rise * 0.04) + ' ' + fmt(-half * 0.22) + ' ' + fmt(-rise * 0.23) + ' ' + fmt(-half * 0.05) + ' ' + fmt(-rise * 0.24) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-        if (o.dots) motif += '<circle cx="' + fmt(p.cx - half * 0.72) + '" cy="' + fmt(y - rise * 0.78) + '" r="' + fmt(clamp(b.span * 0.035, 1, 2.3)) + '" fill="' + fillFor(p, 'design') + '"/>';
-        return motif;
-      });
-    }
-
-    function renderDropletFringe(p, options) {
-      const o = options || {};
-      return boundedRepeat(p, o.scale || 0.72, o.minimum || 6, o.maximum || 48, function (i, count, cellArc, b) {
-        const y = p.cy - b.mid; const half = Math.min(cellArc * 0.38, b.span * 0.62); const dropH = b.span * 0.36;
-        let motif = '<path d="' + closedPetalPath(p.cx, y + dropH, y - dropH, half * 0.48, 'flame') + '" fill="' + fillFor(p, i % 2 ? 'design' : 'foreground') + '" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p, true) + '"/><path d="' + closedPetalPath(p.cx, y + dropH * 0.62, y - dropH * 0.58, half * 0.24, 'flame') + '" fill="' + fillFor(p, 'design') + '" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/><path d="M ' + fmt(p.cx - half * 0.2) + ' ' + fmt(y + dropH * 0.72) + ' C ' + fmt(p.cx + half * 0.42) + ' ' + fmt(y + dropH * 0.52) + ' ' + fmt(p.cx + half * 0.38) + ' ' + fmt(y - dropH * 0.04) + ' ' + p.cx + ' ' + fmt(y + dropH * 0.08) + '" fill="none" stroke="' + strokeFor(p, 'design') + '" stroke-width="' + lineWidth(p) + '"/>';
-        if (o.curls) motif += '<path d="M ' + fmt(p.cx - half) + ' ' + fmt(y + b.span * 0.25) + ' q ' + fmt(half * 0.42) + ' ' + fmt(-b.span * 0.42) + ' ' + fmt(half * 0.76) + ' ' + fmt(-b.span * 0.08) + ' M ' + fmt(p.cx + half) + ' ' + fmt(y + b.span * 0.25) + ' q ' + fmt(-half * 0.42) + ' ' + fmt(-b.span * 0.42) + ' ' + fmt(-half * 0.76) + ' ' + fmt(-b.span * 0.08) + '" fill="none" stroke="' + strokeFor(p, 'foreground') + '" stroke-width="' + lineWidth(p) + '"/>';
-        if (o.dots) motif += '<circle cx="' + fmt(p.cx - half * 0.78) + '" cy="' + fmt(y - b.span * 0.28) + '" r="' + fmt(clamp(b.span * 0.032, 1, 2.2)) + '" fill="' + fillFor(p, 'design') + '"/><circle cx="' + fmt(p.cx + half * 0.78) + '" cy="' + fmt(y - b.span * 0.28) + '" r="' + fmt(clamp(b.span * 0.032, 1, 2.2)) + '" fill="' + fillFor(p, 'design') + '"/>';
-        return motif;
-      });
-    }
-
-    const RENDERERS = {
-      'Eight-Petal Lotus Center': function (p) { return renderCenterRosette(p, { outerPetals: 8, innerPetals: 8, layers: 2, style: 'point', offset: 22.5 }); },
-      'Twelve-Petal Daisy Center': function (p) { return renderCenterRosette(p, { outerPetals: 12, innerPetals: 6, layers: 2, style: 'round', offset: 30 }); },
-      'Layered Gardenia Rosette': function (p) { return renderCenterRosette(p, { outerPetals: 14, innerPetals: 9, layers: 3, style: 'round', offset: 20 }); },
-      'Double Lotus Crown': function (p) { return renderPetalHalo(p, { style: 'point', scale: 0.78, layers: 2, ribs: 2, wide: true, baseScallop: true }); },
-      'Scalloped Petal Halo': function (p) { return renderPetalHalo(p, { style: 'round', scale: 0.88, layers: 2, baseScallop: true, dots: true }); },
-      'Pointed Leaf Halo': function (p) { return renderPetalHalo(p, { style: 'point', scale: 0.94, layers: 1, ribs: 2, alternate: true }); },
-      'Fan-Petal Sunburst': function (p) { return renderPetalHalo(p, { style: 'fan', scale: 1.04, layers: 1, ribs: 4, alternate: true, dots: true }); },
-      'Nested Teardrop Crown': function (p) { return renderPetalHalo(p, { style: 'flame', scale: 0.72, layers: 3, ribs: 2, wide: true, dots: true }); },
-      'Daisy Vine Garland': function (p) { return renderFlowerGarland(p, { petals: 8, layers: 1, scale: 0.7, leaves: true, dots: true }); },
-      'Jasmine Leaf Garland': function (p) { return renderFlowerGarland(p, { petals: 5, layers: 1, scale: 0.78, leaves: true, petalStyle: 'point' }); },
-      'Marigold Bead Garland': function (p) { return renderFlowerGarland(p, { petals: 12, layers: 2, innerPetals: 8, scale: 0.62, dots: true }); },
-      'Henna Rose Garland': function (p) { return renderFlowerGarland(p, { petals: 9, layers: 2, innerPetals: 5, scale: 0.66, leaves: true, dots: true, alternate: true }); },
-      'Paisley Leaf Garland': function (p) { return renderPaisleyBand(p, { scale: 0.76, nested: true }); },
-      'Mango Paisley Lace': function (p) { return renderPaisleyBand(p, { scale: 0.68, nested: true, dots: true, filled: true }); },
-      'Spiral Paisley Border': function (p) { return renderPaisleyBand(p, { scale: 0.84, nested: false, dots: true }); },
-      'Bridal Mehndi Arch': function (p) { return renderMehndiLace(p, { scale: 0.72, layers: 3, fan: true, pendant: true, beads: true }); },
-      'Beaded Henna Scallops': function (p) { return renderMehndiLace(p, { scale: 0.9, layers: 2, beads: true }); },
-      'Shell Fan Lace': function (p) { return renderMehndiLace(p, { scale: 0.78, layers: 2, fan: true, filled: true }); },
-      'Heart-Petal Lace': function (p) { return renderMehndiLace(p, { scale: 0.7, layers: 3, pendant: true, heart: true, beads: true }); },
-      'Stippled Floral Lace': function (p) { return renderMehndiLace(p, { scale: 0.86, layers: 4, pendant: true, beads: true, filled: true }); },
-      'Woven Diamond Jaali': function (p) { return renderJaliBand(p, { scale: 0.86, filled: true, hatch: true }); },
-      'Chevron Petal Jaali': function (p) { return renderJaliBand(p, { style: 'chevron', scale: 1.02, hatch: true }); },
-      'Temple Arch Lattice': function (p) { return renderJaliBand(p, { style: 'temple', scale: 0.76, hatch: true }); },
-      'Lotus Window Lattice': function (p) { return renderJaliBand(p, { scale: 0.72, lotus: true, filled: true }); },
-      'Peacock Feather Crown': function (p) { return renderPeacockBand(p, { scale: 0.72, barbs: true }); },
-      'Plume-Eye Garland': function (p) { return renderPeacockBand(p, { scale: 0.86, barbs: false, alternate: true }); },
-      'Rangoli Flame Crown': function (p) { return renderPetalHalo(p, { style: 'flame', scale: 0.86, layers: 2, ribs: 4, alternate: true, dots: true, baseScallop: true }); },
-      'Mughal Floral Crown': function (p) { return renderPetalHalo(p, { style: 'heart', scale: 0.7, layers: 3, ribs: 2, wide: true, dots: true }); },
-      'Botanical Filigree Vine': function (p) { return renderBotanicalVine(p, { scale: 0.82, curls: true, dots: true }); },
-      'Droplet Curl Fringe': function (p) { return renderDropletFringe(p, { scale: 0.8, curls: true, dots: true }); }
-    };
-
-    function renderGoldDetails(p) {
-      if (p.mode !== 'color' || !p.goldEnabled) return '';
-      let rings = '<circle cx="' + p.cx + '" cy="' + p.cy + '" r="' + fmt(Math.max(1, p.outerRadius - 1.5)) + '" fill="none" stroke="url(#' + p.mode + '-gold)" stroke-width="2"/>';
-      if (p.innerRadius > 2) rings += '<circle cx="' + p.cx + '" cy="' + p.cy + '" r="' + fmt(p.innerRadius + 1.5) + '" fill="none" stroke="url(#' + p.mode + '-gold)" stroke-width="1.4"/>';
-      return rings;
-    }
-
-    function buildSvgContent(mode) {
-      const cx = 500; const cy = 500; const geometry = computeGeometry();
-      const title = mode === 'pencil' ? 'Pencil guide for the current ten-ring mandala' : 'Colored masterpiece for the current ten-ring mandala';
-      let defs = '<defs>' +
-        '<linearGradient id="' + mode + '-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8F6425"/><stop offset="0.42" stop-color="#E3C66F"/><stop offset="0.72" stop-color="#B88935"/><stop offset="1" stop-color="#F0D990"/></linearGradient>' +
-        '<radialGradient id="' + mode + '-paper" cx="48%" cy="42%" r="68%"><stop offset="0" stop-color="#FFFCF5"/><stop offset="1" stop-color="#F4EBDD"/></radialGradient>';
-      geometry.forEach(function (g, index) { defs += '<clipPath id="' + mode + '-clip-' + index + '"><path d="' + annulusPath(cx, cy, g.innerRadius, g.outerRadius) + '" fill-rule="evenodd" clip-rule="evenodd"/></clipPath>'; });
-      defs += '</defs>';
-      let svg = '<title>' + title + '</title>' + defs + '<rect width="1000" height="1000" fill="' + (mode === 'pencil' ? 'url(#' + mode + '-paper)' : '#FFF8E8') + '"/>';
-      if (mode === 'pencil') {
-        svg += '<g opacity="0.2" stroke="#6F6A64" stroke-width="1" stroke-dasharray="8 8"><line x1="55" y1="500" x2="945" y2="500"/><line x1="500" y1="55" x2="500" y2="945"/></g>';
-      }
-      geometry.forEach(function (g, index) {
-        const ring = state.rings[index];
-        if (!ring.visible) return;
-        const p = { cx: cx, cy: cy, innerRadius: g.innerRadius, outerRadius: g.outerRadius, density: ring.density, rotation: ring.rotation, mode: mode, colors: { background: ring.background, foreground: ring.foreground, design: ring.design }, goldEnabled: ring.gold };
-        const band = annulusPath(cx, cy, g.innerRadius, g.outerRadius);
-        svg += '<g id="' + mode + '-ring-' + (index + 1) + '" data-pattern="' + ring.pattern.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '">';
-        svg += '<path d="' + band + '" fill="' + (mode === 'pencil' ? 'none' : ring.background) + '" fill-rule="evenodd" stroke="' + (mode === 'pencil' ? '#5A5652' : ring.foreground) + '" stroke-width="' + (mode === 'pencil' ? '1.35' : '1.2') + '"/>';
-        svg += '<g clip-path="url(#' + mode + '-clip-' + index + ')">' + RENDERERS[ring.pattern](p) + renderGoldDetails(p) + '</g></g>';
-      });
-      svg += '<circle cx="500" cy="500" r="430" fill="none" stroke="' + (mode === 'pencil' ? '#4D4A47' : 'url(#' + mode + '-gold)') + '" stroke-width="2"/>';
-      return svg;
-    }
-
-    function renderPreviews() {
-      document.getElementById('pencilPreview').innerHTML = buildSvgContent('pencil');
-      document.getElementById('colorPreview').innerHTML = buildSvgContent('color');
-      saveState();
-    }
-
-    function syncRingControls(index) {
-      const ring = state.rings[index];
-      const panel = document.getElementById('ring-panel-' + index);
-      if (!panel) return;
-      panel.querySelector('[data-field="pattern"]').value = ring.pattern;
-      ['background', 'foreground', 'design'].forEach(function (field) {
-        panel.querySelector('[data-color="' + field + '"]').value = ring[field];
-        panel.querySelector('[data-hex="' + field + '"]').value = ring[field];
-        document.getElementById('ring-' + index + '-' + field + '-swatch').style.background = ring[field];
-        document.getElementById('ring-' + index + '-' + field + '-error').textContent = '';
-      });
-      panel.querySelector('[data-field="visible"]').checked = ring.visible;
-      panel.querySelector('[data-field="gold"]').checked = ring.gold;
-      ['width', 'density', 'rotation'].forEach(function (field) {
-        panel.querySelector('[data-field="' + field + '"]').value = ring[field];
-        document.getElementById('ring-' + index + '-' + field + '-output').textContent = ring[field] + (field === 'rotation' ? 'Â°' : '');
-      });
-    }
-    function syncAllControls() { state.rings.forEach(function (_, index) { syncRingControls(index); }); }
-
-    function selectRing(index) {
-      state.selectedRing = clamp(index, 0, 9);
-      document.querySelectorAll('[data-ring-tab]').forEach(function (tab) {
-        const active = Number(tab.dataset.ringTab) === state.selectedRing;
-        tab.setAttribute('aria-selected', String(active));
-      });
-      document.querySelectorAll('.ring-panel').forEach(function (panel, i) { panel.hidden = i !== state.selectedRing; });
-      saveState();
-    }
-
-    function showStatus(message, isError) {
-      const el = document.getElementById('status');
-      el.textContent = message;
-      el.classList.toggle('error', Boolean(isError));
-      clearTimeout(statusTimer);
-      statusTimer = setTimeout(function () { el.textContent = ''; el.classList.remove('error'); }, 6000);
-    }
-
-    const PRESETS = {
-      'modern-boho': {
-        patterns: ['Eight-Petal Lotus Center','Scalloped Petal Halo','Double Lotus Crown','Daisy Vine Garland','Bridal Mehndi Arch','Mango Paisley Lace','Mughal Floral Crown','Woven Diamond Jaali','Botanical Filigree Vine','Droplet Curl Fringe'],
-        palette: ['#F6E8D0','#6E3E35','#C88C91','#E7B7AE','#734E45','#F8E7D2','#EFF0DE','#5E745B','#B88A37','#A8C0B5','#345E5B','#F1E3CC','#C76F55','#5E3330','#F4D6B7']
-      },
-      'jewel-temple': {
-        patterns: ['Layered Gardenia Rosette','Nested Teardrop Crown','Temple Arch Lattice','Henna Rose Garland','Paisley Leaf Garland','Bridal Mehndi Arch','Beaded Henna Scallops','Peacock Feather Crown','Stippled Floral Lace','Rangoli Flame Crown'],
-        palette: ['#26364E','#E0BA5C','#7A345B','#376D69','#F0D17B','#26364E','#6D294E','#E7C063','#2E385A','#345D59','#D1A94E','#F4E7D1','#4C315F','#E3BD64','#28364F']
-      },
-      'soft-desert': {
-        patterns: ['Twelve-Petal Daisy Center','Scalloped Petal Halo','Jasmine Leaf Garland','Daisy Vine Garland','Double Lotus Crown','Beaded Henna Scallops','Shell Fan Lace','Botanical Filigree Vine','Pointed Leaf Halo','Fan-Petal Sunburst'],
-        palette: ['#FFF4E3','#9C6552','#D7A388','#F2DDC6','#A96552','#E7B5A4','#E8C7AC','#7F695B','#C88C78','#F6E8D2','#8A6C5D','#D9AA8C','#E1B0A3','#744F47','#F9EAD4']
-      },
-      'teal-terracotta': {
-        patterns: ['Eight-Petal Lotus Center','Chevron Petal Jaali','Scalloped Petal Halo','Mango Paisley Lace','Woven Diamond Jaali','Bridal Mehndi Arch','Botanical Filigree Vine','Plume-Eye Garland','Heart-Petal Lace','Rangoli Flame Crown'],
-        palette: ['#F5E7CF','#3E7773','#C66C4F','#B5C9BA','#315E5C','#E8C486','#D27B5D','#5A302C','#F2D8B5','#6F9890','#1E5052','#C79A49','#E9C2A8','#3B716F','#7F3F35']
-      },
-      'plum-gold': {
-        patterns: ['Layered Gardenia Rosette','Double Lotus Crown','Marigold Bead Garland','Henna Rose Garland','Lotus Window Lattice','Peacock Feather Crown','Bridal Mehndi Arch','Nested Teardrop Crown','Stippled Floral Lace','Droplet Curl Fringe'],
-        palette: ['#F5E7D5','#69445B','#C5A04E','#D8B4B0','#754C68','#F5DEB6','#4C354F','#DBB75F','#EBD6C4','#886179','#F4DDAF','#A77E34','#E2C1B5','#5F3D55','#CEAA59']
-      },
-      'black-gold': {
-        patterns: ['Eight-Petal Lotus Center','Woven Diamond Jaali','Pointed Leaf Halo','Peacock Feather Crown','Chevron Petal Jaali','Beaded Henna Scallops','Temple Arch Lattice','Mughal Floral Crown','Shell Fan Lace','Fan-Petal Sunburst'],
-        palette: ['#F7EEDB','#1E1B1A','#B88A37','#2A2623','#E2C16E','#F7EEDB','#D8BD7E','#24201E','#A6792E','#F5E6C2','#161515','#D5AF58','#332D28','#F9EFD8','#B88A37']
-      }
-    };
-
-    function applyPreset(name) {
-      const preset = PRESETS[name];
-      if (!preset) return;
-      state.rings = state.rings.map(function (ring, index) {
-        const offset = (index * 3) % preset.palette.length;
-        return Object.assign({}, ring, {
-          pattern: preset.patterns[index],
-          background: preset.palette[offset],
-          foreground: preset.palette[(offset + 1) % preset.palette.length],
-          design: preset.palette[(offset + 2) % preset.palette.length],
-          visible: true,
-          gold: true
-        });
-      });
-      syncAllControls(); renderPreviews(); showStatus('Applied the ' + name.replace(/-/g, ' ') + ' preset to all ten rings.');
-    }
-
-    function randomPattern(exclude) {
-      let next = PATTERNS[Math.floor(Math.random() * PATTERNS.length)];
-      while (next === exclude && PATTERNS.length > 1) next = PATTERNS[Math.floor(Math.random() * PATTERNS.length)];
-      return next;
-    }
-    function randomColor(exclude) {
-      let next = CURATED_COLORS[Math.floor(Math.random() * CURATED_COLORS.length)];
-      while (next === exclude && CURATED_COLORS.length > 1) next = CURATED_COLORS[Math.floor(Math.random() * CURATED_COLORS.length)];
-      return next;
-    }
-
-    function svgDocument(mode, size) {
-      return '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 1000 1000">' + buildSvgContent(mode) + '</svg>';
-    }
-    function triggerDownload(blob, filename) {
-      const url = URL.createObjectURL(blob);
-      const anchor = document.createElement('a');
-      anchor.href = url; anchor.download = filename; anchor.rel = 'noopener';
-      document.body.appendChild(anchor);
-      if ('download' in anchor) anchor.click(); else window.open(url, '_blank', 'noopener');
-      anchor.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 45000);
-    }
-    function exportPng(mode, filename) {
-      showStatus('Rendering the high-resolution ' + (mode === 'pencil' ? 'pencil' : 'masterpiece') + ' PNGâ€¦');
-      const source = svgDocument(mode, 2400);
-      const sourceUrl = URL.createObjectURL(new Blob([source], { type: 'image/svg+xml;charset=utf-8' }));
-      const image = new Image();
-      image.onload = function () {
-        const canvas = document.createElement('canvas'); canvas.width = 2400; canvas.height = 2400;
-        const context = canvas.getContext('2d');
-        context.drawImage(image, 0, 0, 2400, 2400);
-        URL.revokeObjectURL(sourceUrl);
-        canvas.toBlob(function (blob) {
-          if (!blob) { showStatus('This browser could not finish the PNG. Try the SVG export instead.', true); return; }
-          triggerDownload(blob, filename); showStatus('Exported ' + filename + ' at 2400 Ã— 2400 pixels.');
-        }, 'image/png');
-      };
-      image.onerror = function () { URL.revokeObjectURL(sourceUrl); showStatus('The PNG renderer could not read the SVG preview.', true); };
-      image.src = sourceUrl;
-    }
-    function exportBothSvg() {
-      const content = '<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1000" viewBox="0 0 2000 1000"><title>Pencil and colored versions of the current ten-ring mandala</title><svg x="0" y="0" width="1000" height="1000" viewBox="0 0 1000 1000">' + buildSvgContent('pencil') + '</svg><svg x="1000" y="0" width="1000" height="1000" viewBox="0 0 1000 1000">' + buildSvgContent('color') + '</svg></svg>';
-      triggerDownload(new Blob([content], { type: 'image/svg+xml;charset=utf-8' }), 'mandala-pencil-and-masterpiece.svg');
-      showStatus('Exported both editable vector previews in one SVG file.');
-    }
-    function exportJson() {
-      const payload = JSON.stringify({ app: 'Modern Boho / Indian Mandala Studio', version: 1, rings: state.rings }, null, 2);
-      triggerDownload(new Blob([payload], { type: 'application/json;charset=utf-8' }), 'mandala-configuration.json');
-      showStatus('Saved all ten ring settings to JSON.');
-    }
-    function importJson(file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function () {
-        try {
-          const parsed = JSON.parse(String(reader.result));
-          if (!parsed || !Array.isArray(parsed.rings) || parsed.rings.length !== 10 || !parsed.rings.every(isRingShape)) throw new Error('The file must contain exactly ten valid rings.');
-          const defaults = defaultRings();
-          state.rings = parsed.rings.map(function (ring, i) { return sanitizeRing(ring, defaults[i]); });
-          syncAllControls(); renderPreviews(); showStatus('Loaded all ten rings from ' + file.name + '.');
-        } catch (error) { showStatus('Could not load configuration: ' + error.message, true); }
-        document.getElementById('loadJson').value = '';
-      };
-      reader.onerror = function () { showStatus('The configuration file could not be read.', true); };
-      reader.readAsText(file);
-    }
-
-    function attachEvents() {
-      document.getElementById('ringTabs').addEventListener('click', function (event) {
-        const tab = event.target.closest('[data-ring-tab]'); if (!tab) return; selectRing(Number(tab.dataset.ringTab));
-      });
-      document.getElementById('ringPanels').addEventListener('input', function (event) {
-        const target = event.target; const index = Number(target.dataset.index); if (!Number.isInteger(index)) return;
-        if (target.dataset.color) {
-          const field = target.dataset.color; const value = normalizeHex(target.value); if (!value) return;
-          state.rings[index][field] = value;
-          document.querySelector('[data-index="' + index + '"][data-hex="' + field + '"]').value = value;
-          document.getElementById('ring-' + index + '-' + field + '-swatch').style.background = value;
-          document.getElementById('ring-' + index + '-' + field + '-error').textContent = '';
-          renderPreviews(); return;
-        }
-        if (target.dataset.hex) {
-          const field = target.dataset.hex; target.value = target.value.toUpperCase(); const value = normalizeHex(target.value);
-          const error = document.getElementById('ring-' + index + '-' + field + '-error');
-          if (!value) { target.setAttribute('aria-invalid', 'true'); error.textContent = 'Enter #RGB or #RRGGBB.'; return; }
-          target.removeAttribute('aria-invalid'); error.textContent = ''; state.rings[index][field] = value;
-          document.querySelector('[data-index="' + index + '"][data-color="' + field + '"]').value = value;
-          document.getElementById('ring-' + index + '-' + field + '-swatch').style.background = value;
-          renderPreviews(); return;
-        }
-        const field = target.dataset.field;
-        if (field === 'width' || field === 'density' || field === 'rotation') {
-          state.rings[index][field] = Number(target.value);
-          document.getElementById('ring-' + index + '-' + field + '-output').textContent = target.value + (field === 'rotation' ? 'Â°' : '');
-          renderPreviews();
-        }
-      });
-      document.getElementById('ringPanels').addEventListener('change', function (event) {
-        const target = event.target; const index = Number(target.dataset.index); if (!Number.isInteger(index)) return;
-        const field = target.dataset.field;
-        if (field === 'pattern') { state.rings[index].pattern = target.value; renderPreviews(); }
-        else if (field === 'visible' || field === 'gold') { state.rings[index][field] = target.checked; renderPreviews(); }
-      });
-      document.getElementById('ringPanels').addEventListener('focusout', function (event) {
-        const target = event.target; if (!target.dataset.hex) return;
-        const index = Number(target.dataset.index); const field = target.dataset.hex; const value = normalizeHex(target.value);
-        if (value) { target.value = value; target.removeAttribute('aria-invalid'); }
-        else { target.value = state.rings[index][field]; target.removeAttribute('aria-invalid'); document.getElementById('ring-' + index + '-' + field + '-error').textContent = ''; }
-      });
-      document.getElementById('ringPanels').addEventListener('click', function (event) {
-        const copy = event.target.closest('[data-copy-ring]');
-        const paste = event.target.closest('[data-paste-ring]');
-        if (copy) {
-          copiedRing = clone(state.rings[Number(copy.dataset.copyRing)]);
-          document.querySelectorAll('[data-paste-ring]').forEach(function (button) { button.disabled = false; });
-          showStatus('Copied settings from ' + ringLabel(Number(copy.dataset.copyRing)) + '.');
-        }
-        if (paste && copiedRing) {
-          const index = Number(paste.dataset.pasteRing); state.rings[index] = clone(copiedRing); syncRingControls(index); renderPreviews(); showStatus('Pasted settings into ' + ringLabel(index) + '.');
-        }
-      });
-      document.getElementById('presetButtons').addEventListener('click', function (event) { const button = event.target.closest('[data-preset]'); if (button) applyPreset(button.dataset.preset); });
-      document.getElementById('randomPatterns').addEventListener('click', function () {
-        let previous = null; state.rings.forEach(function (ring) { ring.pattern = randomPattern(previous); previous = ring.pattern; }); syncAllControls(); renderPreviews(); showStatus('Randomized all patterns without identical adjacent rings.');
-      });
-      document.getElementById('randomColors').addEventListener('click', function () {
-        state.rings.forEach(function (ring) { ring.background = randomColor(null); ring.foreground = randomColor(ring.background); ring.design = randomColor(ring.foreground); }); syncAllControls(); renderPreviews(); showStatus('Randomized all ring colors from the curated palette.');
-      });
-      document.getElementById('resetRing').addEventListener('click', function () { state.rings[state.selectedRing] = defaultRings()[state.selectedRing]; syncRingControls(state.selectedRing); renderPreviews(); showStatus('Reset ' + ringLabel(state.selectedRing) + ' to its original design.'); });
-      document.getElementById('resetAll').addEventListener('click', function () { state.rings = defaultRings(); syncAllControls(); renderPreviews(); showStatus('Reset the complete ten-ring mandala.'); });
-      document.getElementById('resetSaved').addEventListener('click', function () { try { localStorage.removeItem(STORAGE_KEY); } catch (error) {} state.rings = defaultRings(); state.selectedRing = 0; syncAllControls(); selectRing(0); renderPreviews(); showStatus('Cleared the saved design and restored the original mandala.'); });
-      document.getElementById('exportPencil').addEventListener('click', function () { exportPng('pencil', 'mandala-pencil-2400.png'); });
-      document.getElementById('exportColor').addEventListener('click', function () { exportPng('color', 'mandala-masterpiece-2400.png'); });
-      document.getElementById('exportSvg').addEventListener('click', exportBothSvg);
-      document.getElementById('saveJson').addEventListener('click', exportJson);
-      document.getElementById('loadJson').addEventListener('change', function (event) { importJson(event.target.files && event.target.files[0]); });
-    }
-
-    buildEditor();
-    attachEvents();
-    renderPreviews();
-  </script>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover"/><link rel="stylesheet" href="/interactive-10-ring-mandala-studio/_next/static/css/d5646fd5be93e6d1.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/interactive-10-ring-mandala-studio/_next/static/chunks/webpack-cb31902f77a353af.js"/><script src="/interactive-10-ring-mandala-studio/_next/static/chunks/4bd1b696-194982627a5646d8.js" async=""></script><script src="/interactive-10-ring-mandala-studio/_next/static/chunks/684-c9b0475e0feff6c2.js" async=""></script><script src="/interactive-10-ring-mandala-studio/_next/static/chunks/main-app-3f6c429c40ea0570.js" async=""></script><script src="/interactive-10-ring-mandala-studio/_next/static/chunks/164f4fb6-c8e97efd506635df.js" async=""></script><script src="/interactive-10-ring-mandala-studio/_next/static/chunks/535-617a483ec3ba7ae8.js" async=""></script><script src="/interactive-10-ring-mandala-studio/_next/static/chunks/157-552dcab6e0d5c073.js" async=""></script><script src="/interactive-10-ring-mandala-studio/_next/static/chunks/389-bf768cf1c1963984.js" async=""></script><script src="/interactive-10-ring-mandala-studio/_next/static/chunks/861-396150b11a49ebc6.js" async=""></script><script src="/interactive-10-ring-mandala-studio/_next/static/chunks/app/page-1566cefc79849a88.js" async=""></script><meta name="theme-color" content="#f4ead9"/><title>Mandala Atelier</title><meta name="description" content="A collision-aware procedural SVG mandala design studio."/><script src="/interactive-10-ring-mandala-studio/_next/static/chunks/polyfills-42372ed130431b0a.js" noModule=""></script></head><body><div class="studio"><header class="toolbar" aria-label="Studio toolbar"><div class="brand"><div class="brand-mark" aria-hidden="true">âœ¦</div><div class="brand-copy"><strong>Mandala Atelier</strong><span>Precision ornament studio</span></div></div><div class="toolbar-group"><button class="icon-button" type="button" aria-label="New project"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-plus2"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M3 15h6"></path><path d="M6 12v6"></path></svg></button><button class="icon-button" type="button" aria-label="Open project"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folder-open"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg></button><button class="tool-button" type="button" aria-label="Save project"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-save"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg><span class="button-label optional">Save</span></button></div><div class="toolbar-group"><button class="icon-button" type="button" aria-label="Undo" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-undo2"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"></path></svg></button><button class="icon-button" type="button" aria-label="Redo" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-redo2"><path d="m15 14 5-5-5-5"></path><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"></path></svg></button><button class="icon-button desktop-only" type="button" aria-label="Fit to screen"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" x2="14" y1="3" y2="10"></line><line x1="3" x2="10" y1="21" y2="14"></line></svg></button></div><div class="toolbar-spacer"></div><div class="toolbar-group desktop-only"><button class="tool-button" type="button" aria-label="Preview mode" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg><span class="button-label optional">Preview</span></button><button class="tool-button" type="button" aria-label="Construction mode" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-grid3x3"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path><path d="M9 3v18"></path><path d="M15 3v18"></path></svg><span class="button-label optional">Construction</span></button></div><button class="secondary-button" type="button" aria-label="Generate mandala"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg><span class="button-label optional">Generate</span></button><button class="primary-button" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg><span class="button-label">Export</span></button></header><div class="workspace"><aside class="panel left-panel " aria-label="Document and motif controls"><section class="panel-section"><div class="panel-heading"><h2>Composition</h2><span class="eyebrow">Document</span></div><div class="field-grid"><div class="field full"><label for="document-title">Title</label><input id="document-title" value="Bright Festival Mandala"/></div><div class="field full"><label for="composition-type">Composition</label><select id="composition-type"><option value="full-circle" selected="">Full Circle</option><option value="hollow-center">Hollow Center</option><option value="left-half">Left Half</option><option value="right-half">Right Half</option><option value="top-half">Top Half</option><option value="bottom-half">Bottom Half</option><option value="top-left-quarter">Top-Left Quarter</option><option value="top-right-quarter">Top-Right Quarter</option><option value="bottom-left-quarter">Bottom-Left Quarter</option><option value="bottom-right-quarter">Bottom-Right Quarter</option><option value="side-border">Side Border</option><option value="horizontal-border">Horizontal Border</option><option value="framed-page">Framed Page</option><option value="off-center-crop">Off-Center Crop</option><option value="free-position">Free Position</option></select></div><div class="field"><label for="canvas-width">Width</label><input id="canvas-width" type="number" min="200" max="10000" value="1000"/></div><div class="field"><label for="canvas-height">Height</label><input id="canvas-height" type="number" min="200" max="10000" value="1000"/></div><div class="field"><label for="center-x">Center X</label><input id="center-x" type="number" value="500"/></div><div class="field"><label for="center-y">Center Y</label><input id="center-y" type="number" value="500"/></div></div></section><section class="panel-section"><div class="panel-heading"><h2>Rings</h2><button class="icon-button" type="button" aria-label="Add ring"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button></div><div class="ring-list" role="listbox" aria-label="Mandala rings"><div class="ring-row" role="option" aria-selected="false"><button type="button" aria-label="Hide Ring 1 â€” Floral Rosette"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg></button><button class="ring-info" type="button"><strong>Ring 1 â€” Floral Rosette</strong><span>13<!-- --> Ã— <!-- -->Floral Rosette</span></button><div class="ring-actions"><button type="button" aria-label="Lock Ring 1 â€” Floral Rosette"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock-open"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg></button><button type="button" aria-label="Duplicate Ring 1 â€” Floral Rosette"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button><button type="button" aria-label="Delete Ring 1 â€” Floral Rosette"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash2"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" x2="10" y1="11" y2="17"></line><line x1="14" x2="14" y1="11" y2="17"></line></svg></button></div></div><div class="ring-row" role="option" aria-selected="false"><button type="button" aria-label="Hide Ring 2 â€” Tulip Petal"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg></button><button class="ring-info" type="button"><strong>Ring 2 â€” Tulip Petal</strong><span>20<!-- --> Ã— <!-- -->Tulip-Shaped Petal</span></button><div class="ring-actions"><button type="button" aria-label="Lock Ring 2 â€” Tulip Petal"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock-open"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg></button><button type="button" aria-label="Duplicate Ring 2 â€” Tulip Petal"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button><button type="button" aria-label="Delete Ring 2 â€” Tulip Petal"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash2"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" x2="10" y1="11" y2="17"></line><line x1="14" x2="14" y1="11" y2="17"></line></svg></button></div></div><div class="ring-row" role="option" aria-selected="false"><button type="button" aria-label="Hide Ring 3 â€” Teardrop"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg></button><button class="ring-info" type="button"><strong>Ring 3 â€” Teardrop</strong><span>27<!-- --> Ã— <!-- -->Teardrop</span></button><div class="ring-actions"><button type="button" aria-label="Lock Ring 3 â€” Teardrop"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock-open"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg></button><button type="button" aria-label="Duplicate Ring 3 â€” Teardrop"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button><butt×_{ãKh‘éì¶»§q«^uÈNÌÌHÈÈNÌHLNÌLÍHÈMÈˆLÍHLˆLNLÈÈLŒˆÈLŽMMÈMHÈLÎHLŒHLLÈLLLLˆÈLMLLLHLÍÈMˆˆš[HˆÑ‘ŒÍHˆÝ›ÚÙOHˆÑNÑNÈˆÝ›ÚÙK]ÚYHŒˆˆÝ›ÚÙK[[™XØ\Hœ›Ý[™ˆÝ›ÚÙK[[™Z›Ú[Hœ›Ý[™ˆÜXÚ]OHŒŽMˆ‹ÏÈÛ\\]H\›
+Û[ÝY‹XÛ\XÙ[\ŠH]H“HHLÈHMˆÝ›ÚÙOHˆÌ‘PÍˆˆÝ›ÚÙK]ÚYHŒKŒHˆš[H››Û™HˆÝ›ÚÙK[[™XØ\Hœ›Ý[™ˆÝ›ÚÙK[[™Z›Ú[Hœ›Ý[™‹ÏÙÏÙÏÙÏÈYH™Y]Ü‹]˜[Y][Ûˆˆš[Hœ™Ø˜JNMËN‹ŒLÊHˆÝ›ÚÙOHˆÐL‘ŒÐHˆÝ›ÚÙK]ÚYHŒˆˆÝ›ÚÙKY\Ú\œ˜^OHHÙÏÜÝ™ÏÙ]Ù]]ˆÛ\ÜÏH™›Ø][™Ë\[™[Èˆ\šXKZY[H™˜[ÙH]ÛˆÛ\ÜÏH™›Ø]X]Ûˆ›Ø][Yˆ\OH˜]Ûˆˆ\šXK[X™[H’YHY[™[Ý™È[œÏHš‹ËÝÝÝËÌË›Ü™ËÌŒÜÝ™ÈˆÚYHŒNˆZYÚHŒNˆšY]Ð›ÞHŒˆš[H››Û™HˆÝ›ÚÙOH˜Ý\œ™[ÛÛÜˆˆÝ›ÚÙK]ÚYHŒˆˆÝ›ÚÙK[[™XØ\Hœ›Ý[™ˆÝ›ÚÙK[[™Z›Ú[Hœ›Ý[™ˆÛ\ÜÏH›XÚYHXÚYKXÚ]œ›Û‹[Y]H›LMHNM‹Mˆ‹MˆÜ]ÜÝ™ÏØ]Û]ÛˆÛ\ÜÏH™›Ø]X]Ûˆ›Ø]\šYÚˆ\OH˜]Ûˆˆ\šXK[X™[H’YHšYÚ[™[Ý™È[œÏHš‹ËÝÝÝËÌË›Ü™ËÌŒÜÝ™ÈˆÚYHŒNˆZYÚHŒNˆšY]Ð›ÞHŒˆš[H››Û™HˆÝ›ÚÙOH˜Ý\œ™[ÛÛÜˆˆÝ›ÚÙK]ÚYHŒˆˆÝ›ÚÙK[[™XØ\Hœ›Ý[™ˆÝ›ÚÙK[[™Z›Ú[Hœ›Ý[™ˆÛ\ÜÏH›XÚYHXÚYKXÚ]œ›Û‹\šYÚ]H›NHN‹M‹M‹MˆÜ]ÜÝ™ÏØ]Û]ˆÛ\ÜÏHž›ÛÛKYØÚÈˆ\šXK[X™[H–›ÛÛHÛÛ›ÛÈ]Ûˆ\OH˜]Ûˆˆ\šXK[X™[H–›ÛÛHÝ]Ý™È[œÏHš‹ËÝÝÝËÌË›Ü™ËÌŒÜÝ™ÈˆÚYHŒMˆˆZYÚHŒMˆˆšY]Ð›ÞHŒˆš[H››Û™HˆÝ›ÚÙOH˜Ý\œ™[ÛÛÜˆˆÝ›ÚÙK]ÚYHŒˆˆÝ›ÚÙK[[™XØ\Hœ›Ý[™ˆÝ›ÚÙK[[™Z›Ú[Hœ›Ý[™ˆÛ\ÜÏH›XÚYHXÚYK[Z[\È]H“MHLšMÜ]ÜÝ™ÏØ]ÛÜ[ÍKKHKO‰OÜÜ[]Ûˆ\OH˜]Ûˆˆ\šXK[X™[H–›ÛÛH[ˆÝ™È[œÏHš‹ËÝÝÝËÌË›Ü™ËÌŒÜÝ™ÈˆÚYHŒMˆˆZYÚHŒMˆˆšY]Ð›ÞHŒˆš[H››Û™HˆÝ›ÚÙOH˜Ý\œ™[ÛÛÜˆˆÝ›ÚÙK]ÚYHŒˆˆÝ›ÚÙK[[™XØ\Hœ›Ý[™ˆÝ›ÚÙK[[™Z›Ú[Hœ›Ý[™ˆÛ\ÜÏH›XÚYHXÚYK\\È]H“MHLšMÜ]]H“LLˆ]ŒMÜ]ÜÝ™ÏØ]Û]Ûˆ\OH˜]Ûˆˆ\šXK[X™[H‘š]ÈØÜ™Y[ˆÝ™È[œÏHš‹ËÝÝÝËÌË›Ü™ËÌŒÜÝ™ÈˆÚYHŒMˆˆZYÚHŒMˆˆšY]Ð›ÞHŒˆš[H››Û™HˆÝ›ÚÙOH˜Ý\œ™[ÛÛÜˆˆÝ›ÚÙK]ÚYHŒˆˆÝ›ÚÙK[[™XØ\Hœ›Ý[™ˆÝ›ÚÙK[[™Z›Ú[Hœ›Ý[™ˆÛ\ÜÏH›XÚYHXÚYK[X^[Z^™LˆÛ[[™HÚ[ÏHŒMHÈŒHÈŒHHÜÛ[[™OÛ[[™HÚ[ÏHŽHŒHÈŒHÈMHÜÛ[[™O[™HOHŒŒHˆHŒMˆLOHŒÈˆLHŒLÛ[™O[™HOHŒÈˆHŒLˆLOHŒŒHˆLHŒMÛ[™OÜÝ™ÏØ]ÛÙ]Ù]ÛXZ[\ÚYHÛ\ÜÏHœ[™[šYÚ\[™[ˆ\šXK[X™[H”Ù[XÝY[[Y[›Ü\Y\ÈÙXÝ[ÛˆÛ\ÜÏHœ[™[\ÙXÝ[Ûˆ]ˆÛ\ÜÏHœ[™[ZXY[™È“X[™[H›Ü\Y\ÏÚÜ[ˆÛ\ÜÏH™^YXœ›ÝÈ™ØÝ[Y[ÜÜ[Ù]ÜÙXÝ[ÛÙXÝ[ÛˆÛ\ÜÏHœ[™[\ÙXÝ[Ûˆ]ˆÛ\ÜÏHœ[™[ZXY[™ÈÏ‘ÛØ˜[˜[œÙ›Ü›OÚÏÜ[ˆÛ\ÜÏH™^YXœ›ÝÈÛÛ\ÜÚ][ÛÜÜ[Ù]]ˆÛ\ÜÏH™šY[YÜšY]ˆÛ\ÜÏH™šY[[X™[›ÜH™ÛØ˜[\ØØ[H‘ÛØ˜[ØØ[OÜ[ˆÛ\ÜÏH™šY[]˜[YHŒOKKHKO°åÏÜÜ[ÛX™[[œ]YH™ÛØ˜[\ØØ[Hˆ\OHœ˜[™ÙHˆZ[HŒŒHˆX^HŒ‹HˆÝ\HŒŒHˆ˜[YOHŒH‹ÏÙ]]ˆÛ\ÜÏH™šY[[X™[›ÜH™ÛØ˜[\›Ý][Ûˆ‘ÛØ˜[›Ý][ÛÜ[ˆÛ\ÜÏH™šY[]˜[YHŒKKHKO°¬ÜÜ[ÛX™[[œ]YH™ÛØ˜[\›Ý][Ûˆˆ\OHœ˜[™ÙHˆZ[H‹LNˆX^HŒNˆÝ\HŒHˆ˜[YOHŒ‹ÏÙ]]ˆÛ\ÜÏH™šY[[X™[›ÜH™ÛØ˜[\Þ[[Y]žH”Þ[[Y]žOÜ[ˆÛ\ÜÏH™šY[]˜[YHŒLÜÜ[ÛX™[[œ]YH™ÛØ˜[\Þ[[Y]žHˆ\OHœ˜[™ÙHˆZ[HŒˆˆX^HˆÝ\HŒHˆ˜[YOHŒLˆ‹ÏÙ]Ù]ÜÙXÝ[ÛÙXÝ[ÛˆÛ\ÜÏHœ[™[\ÙXÝ[Ûˆ]ˆÛ\ÜÏHœ[™[ZXY[™ÈÏ”Ý›ÚÙH	˜[\È]Z[ÚÏÜ[ˆÛ\ÜÏH™^YXœ›ÝÈ”Ý[OÜÜ[Ù]]ˆÛ\ÜÏH™šY[YÜšY]ˆÛ\ÜÏH™šY[[X™[›ÜH™˜]Ú[™Ë\Ý[H‘˜]Ú[™ÈÝ[OÛX™[Ù[XÝYH™˜]Ú[™Ë\Ý[HÜ[Ûˆ˜[YOH˜ÛÛœÝXÝ[Û‹\[˜Ú[ÛÛœÝXÝ[Ûˆ[˜Ú[ÛÜ[ÛÜ[Ûˆ˜[YOH˜ÛX[‹\[˜Ú[ÛX[ˆ[˜Ú[ÛÜ[ÛÜ[Ûˆ˜[YOH™š[™K[[™\‹Z[šÈ‘š[™KS[™\ˆ[šÏÛÜ[ÛÜ[Ûˆ˜[YOH˜›ÛZ[šÈ›Û[šÏÛÜ[ÛÜ[Ûˆ˜[YOH˜ÛÛÜš[™ËX›ÛÚÈÛÛÜš[™È›ÛÚÏÛÜ[ÛÜ[Ûˆ˜[YOH˜ÛÛÜ™Y\[˜Ú[ÛÛÜ™Y[˜Ú[ÛÜ[ÛÜ[Ûˆ˜[YOH›X\šÙ\ˆˆÙ[XÝYHˆ“X\šÙ\ÛÜ[ÛÜ[Ûˆ˜[YOH™›]]™XÝÜˆ‘›]™XÝÜÛÜ[ÛÜ[Ûˆ˜[YOHš[™Z[šÙY[Ü™Ø[šXÈ’[™R[šÙYÜ™Ø[šXÏÛÜ[ÛÜ[Ûˆ˜[YOH™ÛÛYš[YÜ™YH‘ÛÛš[YÜ™YOÛÜ[ÛÜÙ[XÝÙ]]ˆÛ\ÜÏH™šY[[X™[›ÜHœÝ›ÚÙK]ÚY”Ý›ÚÙHÚYÜ[ˆÛ\ÜÏH™šY[]˜[YHŒÜÜ[ÛX™[[œ]YHœÝ›ÚÙK]ÚYˆ\OHœ˜[™ÙHˆZ[HŒŒHˆX^HŒLˆˆÝ\HŒŒHˆ˜[YOHŒˆ‹ÏÙ]]ˆÛ\ÜÏH™šY[[X™[›ÜH™]Z[]\H’[\›˜[]Z[ÛX™[Ù[XÝYH™]Z[]\HÜ[Ûˆ˜[YOH››Û™H“›Û™OÛÜ[ÛÜ[Ûˆ˜[YOHœ\˜[[Z]Ú[™È”\˜[[]Ú[™ÏÛÜ[ÛÜ[Ûˆ˜[YOH˜Ý\™YZ]Ú[™ÈÝ\™Y]Ú[™ÏÛÜ[ÛÜ[Ûˆ˜[YOH˜Ü›ÜÜÚ]Ú[™ÈÜ›ÜÜÚ]Ú[™ÏÛÜ[ÛÜ[Ûˆ˜[YOH›™\ÝY[Ý][™\È“™\ÝYÝ][™\ÏÛÜ[ÛÜ[Ûˆ˜[YOH˜Ù[\‹]™Z[ˆˆÙ[XÝYHˆÙ[\ˆ™Z[ÛÜ[ÛÜ[Ûˆ˜[YOHœÚYK]™Z[œÈ”ÚYH™Z[œÏÛÜ[ÛÜ[Ûˆ˜[YOH™ÝYšY[‘ÝšY[ÛÜ[ÛÜ[Ûˆ˜[YOH™Ü˜YX]YYÝÈ‘Ü˜YX]YÝÏÛÜ[ÛÜ[Ûˆ˜[YOH˜[\›˜][™Ë\Ýš\\È[\›˜][™ÈÝš\\ÏÛÜ[ÛÜ[Ûˆ˜[YOHœÛX[X\˜Ú\È”ÛX[\˜Ú\ÏÛÜ[ÛÜ[Ûˆ˜[YOHœØØ[\È”ØØ[\ÏÛÜ[ÛÜ[Ûˆ˜[YOH›Z[šK\][È“Z[šH][ÏÛÜ[ÛÜ[Ûˆ˜[YOHœÙYY[X\šÜÈ”ÙYYX\šÜÏÛÜ[ÛÜ[Ûˆ˜[YOH˜Ú]œ›Û‹Yš[Ú]œ›Ûˆš[ÛÜ[ÛÜÙ[XÝÙ]]ˆÛ\ÜÏH™šY[[X™[›ÜH™]Z[Y[œÚ]H‘]Z[[œÚ]OÜ[ˆÛ\ÜÏH™šY[]˜[YHÏÜÜ[ÛX™[[œ]YH™]Z[Y[œÚ]Hˆ\OHœ˜[™ÙHˆZ[HŒˆX^HŒŒˆÝ\HŒHˆ˜[YOHÈ‹ÏÙ]]ˆÛ\ÜÏH™šY[[X™[›ÜH™]Z[]ÙZYÚ‘]Z[ÙZYÚÜ[ˆÛ\ÜÏH™šY[]˜[YHŒKŒOÜÜ[ÛX™[[œ]YH™]Z[]ÙZYÚˆ\OHœ˜[™ÙHˆZ[HŒŒHˆX^HˆˆÝ\HŒŒHˆ˜[YOHŒKŒH‹ÏÙ]]ˆÛ\ÜÏH™šY[[X™[›ÜH™Ü˜Z[ˆ”\\ˆÜ˜Z[Ü[ˆÛ\ÜÏH™šY[]˜[YHŒŒÍÜÜ[ÛX™[[œ]YH™Ü˜Z[ˆˆ\OHœ˜[™ÙHˆZ[HŒˆX^HŒHˆÝ\HŒŒHˆ˜[YOHŒŒÍˆ‹ÏÙ]]ˆÛ\ÜÏH™šY[[X™[›ÜH›[™K]˜\šX][Ûˆ“[™H˜\šX][ÛÜ[ˆÛ\ÜÏH™šY[]˜[YHŒŒOÜÜ[ÛX™[[œ]YH›[™K]˜\šX][Ûˆˆ\OHœ˜[™ÙHˆZ[HŒˆX^HŒŒHˆÝ\HŒŒHˆ˜[YOHŒŒH‹ÏÙ]Ù]ÜÙXÝ[ÛÙXÝ[ÛˆÛ\ÜÏHœ[™[\ÙXÝ[Ûˆ]ˆÛ\ÜÏH˜[Y][Û‹X›Þ˜[Yˆ›ÛOHœÝ]\Èˆ\šXK[]™OHœÛ]H]ˆÛ\ÜÏH˜[Y][Û‹]]HÝ™È[œÏHš‹ËÝÝÝËÌË›Ü™ËÌŒÜÝ™ÈˆÚYHŒMÈˆZYÚHŒMÈˆšY]Ð›ÞHŒˆš[H››Û™HˆÝ›ÚÙOH˜Ý\œ™[ÛÛÜˆˆÝ›ÚÙK]ÚYHŒˆˆÝ›ÚÙK[[™XØ\Hœ›Ý[™ˆÝ›ÚÙK[[™Z›Ú[Hœ›Ý[™ˆÛ\ÜÏH›XÚYHXÚYKXÚ\˜ÛKXÚXÚÈÚ\˜ÛHÞHŒLˆˆÞOHŒLˆˆHŒLØÚ\˜ÛO]H›NHLˆˆˆMÜ]ÜÝ™Ï”™XYH›Üˆ^ÜÙ]]ˆÝ[OH˜ÛÛÜŽ˜\ŠK[]]Y
+NÙ›Û\Ú^™NŒL\ŒÌKKHKOˆ[ÝYˆ[œÝ[˜Ù\ÈÚXÚÙYÙ]Ù]ÜÙXÝ[ÛØ\ÚYOÙ]›ÛÝ\ˆÛ\ÜÏHœÝ]\Ø˜\ˆˆ\šXK[X™[H‘ØÝ[Y[Ý]\ÈÜ[ˆÛ\ÜÏHœÝ]\ËZ][HŒLKKHKOˆ0åÈKKHKOŒLKKHKOˆKKHKOœÜÜ[Ü[ˆÛ\ÜÏHœÝ]\ËZ][H–›ÛÛHKKHKOÍKKHKO‰OÜÜ[Ü[ˆÛ\ÜÏHœÝ]\ËZ][H”Ù[XÝYˆKKHKO“X[™[OÜÜ[Ü[ˆÛ\ÜÏHœÝ]\ËZ][H”Þ[[Y]žNˆKKHKOŒLKKHKO‹Y›ÛÜÜ[Ü[ˆÛ\ÜÏHœÝ]\ËZ][HÝ]\ËYÛÛÙÝ™È[œÏHš‹ËÝÝÝËÌË›Ü™ËÌŒÜÝ™ÈˆÚYHŒLˆˆZYÚHŒLˆˆšY]Ð›ÞHŒˆš[H››Û™HˆÝ›ÚÙOH˜Ý\œ™[ÛÛÜˆˆÝ›ÚÙK]ÚYHŒˆˆÝ›ÚÙK[[™XØ\Hœ›Ý[™ˆÝ›ÚÙK[[™Z›Ú[Hœ›Ý[™ˆÛ\ÜÏH›XÚYHXÚYKXÚ\˜ÛKXÚXÚÈÚ\˜ÛHÞHŒLˆˆÞOHŒLˆˆHŒLØÚ\˜ÛO]H›NHLˆˆˆMÜ]ÜÝ™Ï“›ÈÛÛ\Ú[ÛœÏÜÜ[Ü[ˆÛ\ÜÏHœÝ]\ËZ][HÝ™È[œÏHš‹ËÝÝÝËÌË›Ü™ËÌŒÜÝ™ÈˆÚYHŒLˆˆZYÚHŒLˆˆšY]Ð›ÞHŒˆš[H››Û™HˆÝ›ÚÙOH˜Ý\œ™[ÛÛÜˆˆÝ›ÚÙK]ÚYHŒˆˆÝ›ÚÙK[[™XØ\Hœ›Ý[™ˆÝ›ÚÙK[[™Z›Ú[Hœ›Ý[™ˆÛ\ÜÏH›XÚYHXÚYK\Ø]™H]H“LMKŒˆØLˆˆHK›ËŽËŽLˆˆHˆKŒNXLˆˆKLˆ’XLˆˆKL‹L•XLˆˆH‹LžˆÜ]]H“LMÈŒ]‹MØLHHLKLRLHHLH]ÈÜ]]H“MÈÝLHHHZÈÜ]ÜÝ™Ï”Ø]™YØØ[OÜÜ[Ü[ˆÛ\ÜÏHœÝ]\ËZ][H”ÙYYˆKKHKO˜œšYÚY™\Ý]˜[ÜÜ[Ù›ÛÝ\˜]ˆÛ\ÜÏH›[Øš[K]XœÈˆ\šXK[X™[H“[Øš[HY]ÜˆÙXÝ[ÛœÈ]Ûˆ\OH˜]Ûˆˆ\šXK\™\ÜÙYHYHÝ™È[œÏHš‹ËÝÝÝËÌË›Ü™ËÌŒÜÝ™ÈˆÚYHŒˆZYÚHŒˆšY]Ð›ÞHŒˆš[H››Û™HˆÝ›ÚÙOH˜Ý\œ™[ÛÛÜˆˆÝ›ÚÙK]ÚYHŒˆˆÝ›ÚÙK[[™XØ\Hœ›Ý[™ˆÝ›ÚÙK[[™Z›Ú[Hœ›Ý[™ˆÛ\ÜÏH›XÚYHXÚYK[^Y\œÈ]H“LL‹ŽÈ‹ŒNLˆˆLKˆ‹ˆ‹ŒLHHKŽÛNËŽLXLˆˆKˆNLËŽXLHHLKŽÞˆÜ]]H“LˆL˜LHHNŽL[ˆËŽLXLˆˆKHNLËŽPLHHŒˆLˆÜ]]H“LˆMØLHHNŽL[ˆËŽLXLˆˆKHNLËŽPLHHŒˆMÈÜ]ÜÝ™ÏÜ[”ÝXÝ\™OÜÜ[Ø]Û]Ûˆ\OH˜]Ûˆˆ\šXK\™\ÜÙYH™˜[ÙHÝ™È[œÏHš‹ËÝÝÝËÌË›Ü™ËÌŒÜÝ™ÈˆÚYHŒˆZYÚHŒˆšY]Ð›ÞHŒˆš[H››Û™HˆÝ›ÚÙOH˜Ý\œ™[ÛÛÜˆˆÝ›ÚÙK]ÚYHŒˆˆÝ›ÚÙK[[™XØ\Hœ›Ý[™ˆÝ›ÚÙK[[™Z›Ú[Hœ›Ý[™ˆÛ\ÜÏH›XÚYHXÚYKY›ÝÙ\Œˆ]H“LLˆXLÈÈHHÈÛKLËLØLÈÈHLÈÛLËLÝŒSNHLÈÈHÈÓNH[MHLÈÈHKLÈÛLËLÚL[KLˆÝ‹LHÜ]Ú\˜ÛHÞHŒLˆˆÞOHŽˆHŒˆØÚ\˜ÛO]H“LLˆLŒLˆÜ]]H“LLˆŒ˜ÍŒˆËLKÈËMKMŒˆMÈKËMÈVˆÜ]]H“LLˆŒ˜ËMŒˆMËLKËMËMHŒˆÈKÈÈVˆÜ]ÜÝ™ÏÜ[“[ÝYœÏÜÜ[Ø]Û]Ûˆ\OH˜]Ûˆˆ\šXK\™\ÜÙYH™˜[ÙHÝ™È[œÏHš‹ËÝÝÝËÌË›Ü™ËÌŒÜÝ™ÈˆÚYHŒˆZYÚHŒˆšY]Ð›ÞHŒˆš[H››Û™HˆÝ›ÚÙOH˜Ý\œ™[ÛÛÜˆˆÝ›ÚÙK]ÚYHŒˆˆÝ›ÚÙK[[™XØ\Hœ›Ý[™ˆÝ›ÚÙK[[™Z›Ú[Hœ›Ý[™ˆÛ\ÜÏH›XÚYHXÚYK\[]HÚ\˜ÛHÞHŒLËHˆÞOH‹HˆH‹Hˆš[H˜Ý\œ™[ÛÛÜˆØÚ\˜ÛOÚ\˜ÛHÞHŒMËHˆÞOHŒLHˆH‹Hˆš[H˜Ý\œ™[ÛÛÜˆØÚ\˜ÛOÚ\˜ÛHÞHŽHˆÞOHËHˆH‹Hˆš[H˜Ý\œ™[ÛÛÜˆØÚ\˜ÛOÚ\˜ÛHÞH‹HˆÞOHŒL‹HˆH‹Hˆš[H˜Ý\œ™[ÛÛÜˆØÚ\˜ÛO]H“LLˆÍ‹Hˆˆ‹HˆLœÍHLLLËŽLˆKKÍˆKLKŽKÍËKŒNKŽÍKKÍËLKŒLKKŒŽKKŒŽKKÎKL‹KÎLKŒLXLKKHKŽLKŽKŽNM˜ÌËŒLHKMMKL‹LÈKMMKMKMMÌŒKŽMH‹ŒLˆMËŒHˆLˆžˆÜ]ÜÝ™ÏÜ[ÛÛÜÜÜ[Ø]Û]Ûˆ\OH˜]Ûˆˆ\šXK\™\ÜÙYH™˜[ÙHÝ™È[œÏHš‹ËÝÝÝËÌË›Ü™ËÌŒÜÝ™ÈˆÚYHŒˆZYÚHŒˆšY]Ð›ÞHŒˆš[H››Û™HˆÝ›ÚÙOH˜Ý\œ™[ÛÛÜˆˆÝ›ÚÙK]ÚYHŒˆˆÝ›ÚÙK[[™XØ\Hœ›Ý[™ˆÝ›ÚÙK[[™Z›Ú[Hœ›Ý[™ˆÛ\ÜÏH›XÚYHXÚYK\[‹]ÛÛ]H“LMKÌÈŒKŒŽLØLHHKLKMLKN‹LKN˜LHHHLKMKN‹MKN˜LHHHKMKNˆKN˜LHHHKMˆÜ]]H›LNLËLKŒÍÍKM‹ŽÍLHHKÍ‹KÍÍ“ËŒŒÍH‹ŒŽLHHLKŒŒÈKŒŒÓKŒÍHMKŽÎXLHHÍÍ‹Í“LÈNÜ]]H›L‹ŒÈ‹ŒÈËŒŽˆËŒŽˆÜ]Ú\˜ÛHÞHŒLHˆÞOHŒLHˆHŒˆØÚ\˜ÛOÜÝ™ÏÜ[”Ý[OÜÜ[Ø]Û]Ûˆ\OH˜]Ûˆˆ\šXK\™\ÜÙYH™˜[ÙHÝ™È[œÏHš‹ËÝÝÝËÌË›Ü™ËÌŒÜÝ™ÈˆÚYHŒˆZYÚHŒˆšY]Ð›ÞHŒˆš[H››Û™HˆÝ›ÚÙOH˜Ý\œ™[ÛÛÜˆˆÝ›ÚÙK]ÚYHŒˆˆÝ›ÚÙK[[™XØ\Hœ›Ý[™ˆÝ›ÚÙK[[™Z›Ú[Hœ›Ý[™ˆÛ\ÜÏH›XÚYHXÚYKYÝÛ›ØY]H“LŒHM]LˆˆKLˆ’XLˆˆKL‹L‹MÜ]Û[[™HÚ[ÏHÈLLˆMHMÈLÜÛ[[™O[™HOHŒLˆˆHŒLˆˆLOHŒMHˆLHŒÈÛ[™OÜÝ™ÏÜ[‘^ÜÜÜ[Ø]ÛÛ˜]Ù]ØÜš\Ü˜ÏH‹Ú[\˜XÝ]™KLL\š[™Ë[X[™[K\ÝY[Ë×Û™^ÜÝ]XËØÚ[šÜËÝÙXœXÚËXØŒÌNL™ÍØLÍLØY‹šœÈˆ\Þ[˜ÏHˆÜØÜš\ØÜš\ŠÙ[‹—×Û™^Ù\Ù[‹—×Û™^ÙŸ×JKœ\Ú
+ÌJOÜØÜš\ØÜš\œÙ[‹—×Û™^Ù‹œ\Ú
+ÌKŒN—‰Ü™XXÝ™œ˜YÛY[—ŒŽ’VÎÍMMK×K——WŒÎ’VÌÌLŽMK×K——W’VÍ‹×ŽLÌ‹œÝ]XËØÚ[šÜËÌM˜‹XÎNMÙY™LŒÍY‹šœ×‹LÍW‹œÝ]XËØÚ[šÜËÍLÍKMŒMØMÙXÌØ˜MØYNšœ×‹ŒMM×‹œÝ]XËØÚ[šÜËÌMMËMML™ØX™LXÌÌËšœ×‹ŒÎW‹œÝ]XËØÚ[šÜËÌÎKX™ÍŽÙŒXÌNMŒÎNšœ×‹ŽŒW‹œÝ]XËØÚ[šÜËÎŒKLÎMŒMLŒLXMYX˜Í‹šœ×‹ŽMÍ‹œÝ]XËØÚ[šÜËØ\ÜYÙKLMM˜ÙY˜ÍÎNXNšœ×—K”ÝY[ÔÚ[—WN’VÍNMK×K“Ý]]›Ý[™\žW—WŽ’VÍNMK×K•šY]ÜÜ›Ý[™\žW—W˜N’VÍNMK×K“Y]Y]P›Ý[™\žW—W˜Î’VÌŒM×K——WŽ’×‹Ú[\˜XÝ]™KLL\š[™Ë[X[™[K\ÝY[Ë×Û™^ÜÝ]XËØÜÜËÙM™™X™NLÙM™K˜ÜÜ×‹œÝ[W—Wˆ—JOÜØÜš\ØÜš\œÙ[‹—×Û™^Ù‹œ\Ú
+ÌKŒž×”Ž›[˜—Ž—”ZÓU–•’ÙŽZTš]Ö›[—‹œŽ—‹Ú[\˜XÝ]™KLL\š[™Ë[X[™[K\ÝY[×‹˜×Ž–×—‹——KšWŽ™˜[ÙK™—Ž–ÖÖ×—‹×˜Ú[™[—Ž–×—×ÔQÑW××‹ßW_K‰[™Yš[™Y‹‰[™Yš[™Y‹YWK×—‹×‰‹‰W‹˜×‹×˜Ú[™[—Ž–ÖÖ×‰‹›[š×‹Œ‹×œ™[Ž—œÝ[\ÚY]‹š™Y—Ž—‹Ú[\˜XÝ]™KLL\š[™Ë[X[™[K\ÝY[Ë×Û™^ÜÝ]XËØÜÜËÙM™™X™NLÙM™K˜ÜÜ×‹œ™XÙY[˜ÙWŽ—›™^‹˜Ü›ÜÜÓÜšYÚ[—Ž—‰[™Yš[™Y‹››Û˜ÙWŽ—‰[™Yš[™YŸWWK×‰‹š[‹[×›[™×Ž—™[—‹˜Ú[™[—Ž–×‰‹˜›ÙW‹[×˜Ú[™[—Ž–×‰‹‰—‹[×œ\˜[[›Ý]\’Ù^WŽ—˜Ú[™[—‹™\œ›Ü—Ž—‰[™Yš[™Y‹™\œ›Ü”Ý[\×Ž—‰[™Yš[™Y‹™\œ›Ü”ØÜš\×Ž—‰[™Yš[™Y‹[\]WŽ–×‰‹‰×‹[ßWK[\]TÝ[\×Ž—‰[™Yš[™Y‹[\]TØÜš\×Ž—‰[™Yš[™Y‹››Ý›Ý[™Ž–ÖÖ×‰‹]W‹[×˜Ú[™[—Ž—ˆ\ÈYÙHÛÝ[›Ý™H›Ý[™—ŸWK×‰‹™]—‹[×œÝ[WŽž×™›Û˜[Z[WŽ—œÞ\Ý[K]ZK”ÙYÛÙHRW‹›Ø›ÝË[™]XØK\šX[Ø[œË\Ù\šY‹\HÛÛÜˆ[[ÚšW‹”ÙYÛÙHRH[[ÚšW—‹šZYÚŽ—ŒLš‹^[YÛ—Ž—˜Ù[\—‹™\Ü^WŽ—™›^‹™›^\™XÝ[Û—Ž—˜ÛÛ[[—‹˜[YÛ’][\×Ž—˜Ù[\—‹š\ÝYžPÛÛ[Ž—˜Ù[\—ŸK˜Ú[™[—Ž–×‰‹™]—‹[×˜Ú[™[—Ž–Ö×‰‹œÝ[W‹[×™[™Ù\›Ý\ÛTÙ][›™\’SŽž×—×Ú[Ž—˜›Ù^ØÛÛÜŽˆÌØ˜XÚÙÜ›Ý[™ˆÙ™™ŽÛX\™Ú[ŽŒK›™^Y\œ›Ü‹Z^Ø›Ü™\‹\šYÚŒ\ÛÛY™Ø˜JŒÊ_PYYXH
+™Y™\œËXÛÛÜ‹\ØÚ[YN™\šÊ^Ø›Ù^ØÛÛÜŽˆÙ™™ŽØ˜XÚÙÜ›Ý[™ˆÌK›™^Y\œ›Ü‹Z^Ø›Ü™\‹\šYÚŒ\ÛÛY™Ø˜JMKMKMKŒÊ__WŸ_WK×‰‹šW‹[×˜Û\ÜÓ˜[YWŽ—›™^Y\œ›Ü‹ZW‹œÝ[WŽž×™\Ü^WŽ—š[›[™KX›ØÚ×‹›X\™Ú[—Ž—ŒŒ‹œY[™×Ž—ŒŒÜ‹™›ÛÚ^™WŽŒ™›ÛÙZYÚŽL™\XØ[[YÛ—Ž—Ü‹›[™RZYÚŽ—\ŸK˜Ú[™[—ŽWK×‰‹™]—‹[×œÝ[WŽž×™\Ü^WŽ—š[›[™KX›ØÚ×ŸK˜Ú[™[—Ž–×‰‹š—‹[×œÝ[WŽž×™›ÛÚ^™WŽŒM™›ÛÙZYÚŽ›[™RZYÚŽ—\‹›X\™Ú[—ŽŒK˜Ú[™[—Ž—•\ÈYÙHÛÝ[›Ý™H›Ý[™—ŸW_WW_W_WWK×WK™›Ü˜šY[—Ž—‰[™Yš[™Y‹[˜]]Üš^™YŽ—‰[™Yš[™YŸW_W_WW_WK×˜Ú[™[—Ž–×—×ÔQÑW××‹×‰‹‰W‹˜×‹×˜Ú[™[—Ž–Ö×‰‹‰‹[ßWK‰[™Yš[™Y‹[×‰‹‰W‹[×˜Ú[™[—Ž–×‰—‹‰×‹[_WW_WKßK[˜[ÙW_K[˜[ÙWK×‰‹‰W‹š‹×˜Ú[™[—Ž–Û[×‰‹‰W‹•LÍR”‹MLÕ˜•SW‹×˜Ú[™[—Ž–Ö×‰‹‰‹[×˜Ú[™[—Ž—‰WŸWK[_WK×‰‹‰W‹[×˜Ú[™[—Ž—‰—ŸWW_WK˜[ÙWWK›WŽ—‰[™Yš[™Y‹‘×Ž–×‰×‹‰[™Yš[™Y—Kœ×Ž™˜[ÙK”×ŽY_Wˆ—JOÜØÜš\ØÜš\œÙ[‹—×Û™^Ù‹œ\Ú
+ÌKŽN–Ö×‰‹›Y]W‹Œ‹×˜Ú\”Ù]Ž—]‹NŸWK×‰‹›Y]W‹ŒW‹×›˜[YWŽ—šY]ÜÜ‹˜ÛÛ[Ž—ÚYY]šXÙK]ÚY[š]X[\ØØ[OLKX^[][K\ØØ[OMKšY]ÜÜYš]XÛÝ™\—ŸWK×‰‹›Y]W‹Œ—‹×›˜[YWŽ—[YKXÛÛÜ—‹˜ÛÛ[Ž—ˆÙXYWŸWWWŽ›[ˆ—JOÜØÜš\ØÜš\œÙ[‹—×Û™^Ù‹œ\Ú
+ÌKÎ›[˜Ž–Ö×‰‹]W‹Œ‹×˜Ú[™[—Ž—“X[™[H][Y\—ŸWK×‰‹›Y]W‹ŒW‹×›˜[YWŽ—™\ØÜš\[Û—‹˜ÛÛ[Ž—HÛÛ\Ú[Û‹X]Ø\™H›ØÙY\˜[Õ‘ÈX[™[H\ÚYÛˆÝY[Ë—ŸWWWˆ—JOÜØÜš\Ø›ÙOÚ[
